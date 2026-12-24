@@ -1,101 +1,68 @@
-# CAD Skills · 1.8.2 Preview
+# CAD Skills · 1.8.3 Preview
 
-**从三维模型出图，再用独立证据校核投影、尺寸和打印效果。**
+[English](README_EN.md) · [下载安装包](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) · [安装与更新](docs/INSTALL.md) · [实测记录](reports/1.8.3.md)
 
-[English](#english) · [项目贡献](#contributors) · [绘图与校核流程](cad/cad-draw-2d/references/review182.md) · [本轮实测](reports/1.8.2.md) · [SolidWorks 特征树与配合](reports/tree-1.8.2.md)
+在 **Codex 或 Claude Code** 中描述零件、提供模型或交付一张旧图。CAD Skills 把需求整理成尺寸与约束，调用本机绘图工具，再将保存后的图纸和模型逐项核对。
 
-CAD Skills 为 AutoCAD 和 SolidWorks 提供六个技能入口。输入设计要求、已有模型或图纸，AI 可按任务选择建模、投影、出图和校核工具。
+## 第一次使用
 
-## 从一句需求开始
+1. 在 Windows x64 上[下载 ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)，完整解压到本地短路径。
+2. 双击 **`Install.cmd`**。默认给两个客户端各装六个技能，共用一套 Python 环境和工程 Token 审图引擎。已有同名技能时，按 `Y` 备份并迁移，按 `N` 取消。
+3. 重新打开助手，新建会话，试着发送下面这句话。
 
-**程序校核和 AI 复审默认开启。人工复核按需开启。**
+> 用 cad-draw-2d 运行内置孔板样例，输出到当前项目的新目录。打开 DXF，核对中心孔直径和外形尺寸，告诉我有哪些检查还缺依据。
 
-| 你说 | 助手执行 |
-|---|---|
-| 帮我画一张 A3 零件图 | 先建模再出图，回读尺寸和轮廓，由 AI 独立核对图面 |
-| 帮我审图 | 对照现有图纸和可用设计依据，列出差异和位置 |
-| 画完后给我人工复核 | 完成自动检查，另外生成一份人工复核清单 |
+样例的中心孔为 ⌀34 mm，外形 140 × 88 mm。它自带二维尺寸，能验证出图、文件回读和审图任务生成。缺少模型或打印依据的部分会显示 `HOLD`。
 
-AI 助手默认接收图块和尺寸任务。单独运行脚本时，`PENDING` 表示等待 AI 回执。将图纸发给外部服务或写入修复副本前，分别确认授权。[查看流程和命令](cad/cad-draw-2d/references/review181.md)
+可以只装 [Codex 或 Claude Code](docs/INSTALL.md#clients)，也可以[准备离线环境](docs/INSTALL.md#offline)。本机有兼容的 AutoCAD、SolidWorks 时，安装器会自动编译对应接口。只有 Python 环境也可以生成 DXF、读取 STEP 和检查几何。
 
-## 为什么还要看打印图
+## 从手头的资料开始
 
-这根凸轮轴的隐藏圆弧在 DWG 里使用虚线图层。由于曲线被切成很多短段，每段都从实线起笔，打印时弧线看起来连成了一整条。现在生成端延续虚线间隔，检查端从打印页复核实际空隙。
-
-| 首轮打印 · Before | 重新出图 · After |
-|---|---|
-| ![短段重新起笔导致隐藏圆弧看起来连续](docs/cam-before.png) | ![重新打印后可见圆弧虚线间隔](docs/cam-after.png) |
-
-## 实测范围
-
-| 试验 | 本轮结果 | 仍需复核 |
+| 你有的资料 | 可以这样提要求 | 主要结果 |
 |---|---|---|
-| 七套机械配置与五个外来模型 | 36 张原生 DWG，24 处注入错误全部检出，9/12 张错图修复通过 | 3 张外来图有 10 条隐线难以辨认，已输出独立放大图并保留主图告警 |
-| 历史投影差异 | 551 项中 514 项有等价或显示依据，37 项为圆弧近似超限 | 修正只用于独立导出副本 |
-| 只提供残缺 DWG | 12 份损坏图中恢复 10 份，9 份未改图均未补线 | 12 份损坏图取自 4 张原图，恢复结果集中在 2 张 |
-| SolidWorks | 53 张草图完全约束，两个装配恢复 20 个配合 | 部分销套仍可绕轴转动，重开需要检查重建警告 |
+| 尺寸或任务书 | “按国标画这块转接板，给我可改的三维零件和 A3 图。” | 需求清单、受支持结构的原生模型、投影视图 |
+| 现有 STEP 或 SolidWorks 模型 | “选合适的剖切位置，放大密集孔区，检查有没有漏线。” | 视图与剖面、原生尺寸、纸面可读性检查 |
+| 一张陌生 DWG | “找缺线、重线和尺寸覆盖，先列出修改依据。” | 定位结果、证据和修复预案 |
+| 模型和图纸 | “核对孔位、曲线、隐藏边和标注，按风险列出差异。” | 图元和视图级差异、程序结果与 AI 复审记录 |
 
-中国、ISO、欧洲、德国、英国、美国和日本七个机械配置各验证一种结构。实测页标注外廓尺寸，完整加工尺寸与地区标准符合性另行核对。`HOLD` 表示存在差异或缺少依据，`REVIEW` 表示所列检查未发现待核项。
+机械任务先确定三维结构再投影。仅有图纸时，系统依据已知尺寸、剖视和几何关系提出候选。原始图纸保留，修改落在授权副本上。
 
-## 开始使用
+![实际打印的法兰壳体阶梯剖与尺寸](cad/docs/images/offset.png)
 
-保留完整目录，特别是 `shared/` 和 `cad/cad-draw-2d/scripts/`。在 Windows 上使用 Python 3.11 或兼容版本。PDF 核对需要 Poppler 的 `pdfinfo`、`pdftotext` 和 `pdftoppm`。原生 DWG 与 SolidWorks 功能分别依赖本机软件和相应的 API，本轮验证环境为 AutoCAD 2024、SolidWorks 2025。
+*自制法兰壳体的 AutoCAD 打印页。左侧标注外廓和剖切路径，右侧显示阶梯剖。图中公差用于软件试验。*
 
-```powershell
-git clone https://github.com/MEspeace/CAD-Skills.git
-Set-Location CAD-Skills
-python -m venv .venv
-$python = ".\.venv\Scripts\python.exe"
-& $python -m pip install -r cad/requirements-advanced.txt
-& $python cad/tools/check_package.py
-& $python cad/cad-draw-2d/review.py --help
-& $python tests/test_engine182.py
-```
+## 六个技能如何分工
 
-用自带样例出图，第二次额外生成供人查看的清单。两次都执行同样的程序校核，并为 AI 生成逐项复审任务。
-
-```powershell
-$draw = "cad/cad-draw-2d/scripts/cad.py"
-$job = "cad/cad-draw-2d/assets/part.json"
-& $python $draw $job --out demo-draft
-& $python $draw $job --out demo-human --human-review
-```
-
-打开 `demo-draft/drawing.dxf` 查看图纸，`review181/visual.json` 包含 AI 任务。第二次输出还包含 `demo-human/review181/human-review.md`。该样例只提供二维几何，文件可以回读，缺少三维和打印依据的检查项仍为 `HOLD`。
-
-| 入口 | 用途 |
+| 技能 | 负责什么 |
 |---|---|
-| [cad-plan-2d](cad/cad-plan-2d/SKILL.md) · [cad-designer](cad/cad-designer/SKILL.md) | 需求、标准、图纸配置和表达方案 |
-| [cad-draw-2d](cad/cad-draw-2d/SKILL.md) · [cad-automation](cad/cad-automation/SKILL.md) | 投影、原生出图、重开、纸面核对与副本修复 |
-| [sw-designer](sw/sw-designer/SKILL.md) · [solidworks-automation](sw/solidworks-automation/SKILL.md) | 参数化建模、特征树、装配配合和原生工程图 |
-| [审图命令](cad/cad-draw-2d/references/review181.md) · [1.8.2 增量说明](cad/cad-draw-2d/references/review182.md) | 动态检查清单、证据绑定、预览和回滚 |
+| [cad-plan-2d](cad/cad-plan-2d/SKILL.md) | 选择地区规则、单位、图幅、线型和标题栏 |
+| [cad-designer](cad/cad-designer/SKILL.md) | 安排基准、尺寸链、剖切和局部放大 |
+| [cad-draw-2d](cad/cad-draw-2d/SKILL.md) | 从设计数据生成可编辑二维图，回读几何和尺寸 |
+| [cad-automation](cad/cad-automation/SKILL.md) | 调用 AutoCAD 重开 DWG、打印并验证修复副本 |
+| [sw-designer](sw/sw-designer/SKILL.md) | 规划特征树、尺寸驱动与装配自由度 |
+| [solidworks-automation](sw/solidworks-automation/SKILL.md) | 建立原生零件、装配和工程图，重建后检查实际变化 |
 
-本仓库保留内部标识 `1.8.2-local`。原生集成测试需要自备 CAD 软件、字体和模型，公开仓库提供源码、测试脚本及自制示例。
+[14 套中英文规则卡](cad/cad-plan-2d/references/index.md)覆盖中国、ISO、欧洲 EN、德国、英国、美国和日本的机械与建筑制图。可在任务中指定配置，例如 `CN-M` 或 `US-M`。跨单位核对时保留原值，内部使用毫米。
 
-## English
+## 为什么还要查看打印图
 
-CAD Skills builds and checks mechanical drawings with AutoCAD and SolidWorks. **Program checks and independent AI review are on by default. Human review is optional.** Ask for a human review or pass `--human-review` to add a checklist. The SolidWorks tree command uses `-HumanReview`.
+下面是同一根凸轮轴。原图的隐藏圆弧由许多短段组成，每段都重新起笔，打印时连成实线。AI 从图块中发现问题后，生成端改用连续虚线，程序也增加了纸面空隙检查。
 
-The calling AI checks the tasks in `visual.json`. A standalone script records `PENDING` until an AI returns its observations. Use the [review guide](cad/cad-draw-2d/references/review181.md) to connect an authorized reviewer. External transfers and edits to copies require separate permissions.
+| 首次打印 | 重绘后 |
+|---|---|
+| ![隐藏圆弧印成实线](docs/cam-before.png) | ![修正后虚线间隔可见](docs/cam-after.png) |
 
-The 1.8.2 preview covers seven mechanical profiles and five additional models. The test set contained 36 native DWG sheets. The checker detected 24 injected changes. Nine of twelve edited copies passed the full repair check. Three remained on hold because ten hidden paths were difficult to read at the printed scale. Enlarged diagnostic views preserve these findings. Separate single-sheet trials recovered 10 of 12 damaged cases. These are development measurements on a limited sample.
+**程序校核与 AI 复审默认开启，人工复核按需添加。** [工程 Token](shared/README.md)把视图、图元、尺寸和图块绑定到当前版次。助手逐项检查后提交回执。命令行单独运行时，`PENDING` 表示等待 AI 返回结果。需要人工清单时说“请再给我人工复核清单”。向外部模型发送资料前要获得授权。
 
-See the [bilingual workflow](cad/cad-draw-2d/references/review182.md), [SolidWorks instructions](sw/solidworks-automation/scripts/tree190/refine182/README.md) and [projection evidence](reports/equivalence-1.8.2.md). The local test environment used AutoCAD 2024 and SolidWorks 2025. The public repository includes source code, tests and original examples.
+## 实测与使用范围
+
+[1.8.3 安装验证](reports/1.8.3.md)覆盖双客户端、离线依赖、原生编译和回滚。[上一轮绘图试验](reports/1.8.2.md)中，36 张 DWG 共注入 24 处改动，全部检出。12 张错图中 9 张修复通过，其余 3 张有 10 条隐线在主图上难以辨认，保留告警并另出放大图。SolidWorks 试件中 53 张草图达到完全约束，两个装配体恢复 20 个配合。
+
+[二维绘图与建筑](cad/README.md) · [SolidWorks 使用说明](sw/README.md) · [审图命令](cad/cad-draw-2d/references/review181.md) · [版本记录](CHANGELOG.md)
 
 <a id="contributors"></a>
-## 项目贡献 · Contributors
+## 项目贡献与来源
 
-**[MEspeace](https://github.com/MEspeace)** 负责项目方向、工程需求和使用反馈。以下 AI 工具参与了开发与验证。
+**[MEspeace](https://github.com/MEspeace)** 负责项目方向、工程需求和使用反馈。**Claude** 参与算法讨论、视觉复审、安装架构和文案核查。**Codex** 负责工具开发、自动化集成、实机测试和版本管理。
 
-| AI 协作者 | 主要贡献 |
-|---|---|
-| **Claude** · Anthropic | 算法讨论、工程图视觉复核、异常定位与反例设计 |
-| **Codex** · OpenAI | 绘图和建模工具开发、审图引擎集成、原生测试与版本维护 |
-
-Claude contributed to algorithm reviews, visual inspection and fault-case design. Codex contributed to implementation, integration, native testing and release preparation. See the [contribution guide](cad/CONTRIBUTING.md).
-
-## 来源与许可 · Attribution
-
-基于 [Delancy / cad-skills](https://github.com/delancy827/cad-skills) 的工作继续开发。保留 [CAD 来源和许可范围](cad/ATTRIBUTION.md)、[CAD 许可](cad/LICENSE)、[SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) 与 [设计技能许可](sw/sw-designer/LICENSE)。标准编号与独立编写的规则卡仅作项目配置参考。第三方资料适用各自的许可条款。
-
-This project builds on Delancy's work. The linked component notices and upstream MIT licenses are retained. Third-party standards, products and sample sources remain subject to their respective terms.
+本项目基于 [Delancy 的 cad-skills](https://github.com/delancy827/cad-skills) 继续开发。[来源与许可](cad/ATTRIBUTION.md) · [CAD 许可](cad/LICENSE) · [SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) · [设计技能许可](sw/sw-designer/LICENSE) · [参与开发](cad/CONTRIBUTING.md)

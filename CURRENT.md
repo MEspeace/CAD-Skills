@@ -1,7 +1,7 @@
-# 1.8.2 · 阶段性成果 / Preview
+# CAD Skills 1.8.3 Preview
 
-[项目入口 / Start here](README.md) · [实际核验 / Test report](reports/1.8.2.md) · [中英文操作说明 / Guide](cad/cad-draw-2d/references/review182.md)
+[中文首页](README.md) · [English](README_EN.md) · [安装](docs/INSTALL.md) · [Installation](docs/INSTALL_EN.md)
 
-当前默认运行程序校核和 AI 复审。需要人工清单时，告诉助手“请给我人工复核”，或使用 `--human-review`。[参数与示例](cad/cad-draw-2d/references/review181.md)
+下载 main 分支并完整解压，双击 `Install.cmd`。默认安装六个技能与共用的工程 Token 引擎。安装实测见[1.8.3 报告](reports/1.8.3.md)，绘图与建模范围见[1.8.2 报告](reports/1.8.2.md)。
 
-The current branch runs automated checks and AI review by default. Human review is optional. The original preview tag identifies the first public snapshot.
+Extract the main branch and double-click `Install.cmd`. Both clients share a versioned runtime. Program checks and AI review stay active. Human review is optional.

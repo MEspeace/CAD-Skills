@@ -1,4 +1,4 @@
-"""CAD Skills 1.8.2. Host CLI only. Fixed input evidence, separate workspaces, no write-back."""
+"""CAD Skills 1.8.3. Host CLI only. Fixed input evidence, separate workspaces, no write-back."""
 import argparse,json,sys,tempfile,os
 from pathlib import Path
 HERE=Path(__file__).resolve().parent

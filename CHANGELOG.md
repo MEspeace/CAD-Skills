@@ -1,5 +1,12 @@
 # 版本记录
 
+## 1.8.3 Preview · 一键安装 / One-click installation
+
+- 支持 Codex 与 Claude Code 同时安装或单独安装。六个技能共享一套 Python、工程 Token 和原生接口。
+- 自动检测环境、安装依赖和编译兼容接口。支持离线准备、更新、旧版备份与事务回滚。
+- SolidWorks 矩形特征改为按端点显式设置水平、垂直驱动。保留重建与尺寸复验。
+- [中文安装](docs/INSTALL.md) · [Installation guide](docs/INSTALL_EN.md) · [Test record](reports/1.8.3.md)
+
 ## 1.8.2 Preview · 人工复核按需开启
 
 程序校核和 AI 复审随出图默认启动。需要人工复核时，使用 `--human-review` 或 `-HumanReview` 生成清单。修正了上一版将开关作用于独立审图引擎的问题。文档保留实测范围、故障数据和未解决项，合并重复说明。

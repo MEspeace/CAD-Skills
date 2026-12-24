@@ -1,13 +1,19 @@
 ---
 name: solidworks-automation
-description: "用户需要用 Python/C#/VBA 连接 SolidWorks API 自动建模、装配、工程图、仿真等时调用本技能。"
+description: "在本机 SolidWorks 创建和验证零件、装配及工程图，重建受支持的 STEP 特征。Build and verify native SolidWorks parts, assemblies and drawings."
 metadata:
   category: engineering-cad
-  version: 5.5.0-local.7
+  version: "1.8.3-preview"
   author: Delancy
 ---
 
-**1.8.2 · [投影与单图恢复 / Projection and recovery](../../cad/cad-draw-2d/references/review182.md)**
+# 创建并重开可修改的三维文件
+
+从任务书或受支持的 STEP 生成原生特征。重建后核对驱动尺寸、引用、实体差异和装配位置。
+
+Build native features and compare reopened geometry, parameters, references and component placement.
+
+**[投影与单图恢复 / Projection and recovery](../../cad/cad-draw-2d/references/review182.md)**
 
 按[全约束及配合恢复说明](scripts/tree190/refine182/README.md)验证可编辑尺寸、配合自由度、保存重开和变更响应。原生视图、配置和导出须来自同一批次。未经证实的历史和运动约束保持未知。 Reopen and verify sketch status, mates, revisions and view evidence before review.
 

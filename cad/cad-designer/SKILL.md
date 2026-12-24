@@ -1,11 +1,17 @@
 ---
 name: cad-designer
-description: CAD 设计规划与检查，用于本地机械与建筑项目的工程审图交接。Local engineering review integration for CAD designer.
+description: "整理任务书和旧图中的基准、视图关系与尺寸链，规划工程图表达。Plan views, datums, sections and dimension chains."
 metadata:
-  version: "1.8.2-local"
+  version: "1.8.3-preview"
 ---
 
-**1.8.2 · [投影与单图恢复 / Projection and recovery](../cad-draw-2d/references/review182.md)**
+# 决定一张图该表达什么
+
+把功能要求转成视图、基准、剖切和尺寸链。遇到密集结构，先决定局部放大或拆页，再交给绘图技能。
+
+Turn the brief into a drawing plan with traceable datums, sections and dimensions.
+
+**[投影与单图恢复 / Projection and recovery](../cad-draw-2d/references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.
 

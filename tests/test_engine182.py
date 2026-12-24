@@ -80,8 +80,8 @@ class Recover(unittest.TestCase):
     def test_revision_binding(self):
         self.panel();self.check()
         out=self.p/'audit';review(out,dxf=self.src)
-        report,_=load(out);self.assertEqual(report['version'],'1.8.2-local')
-        target=out/'report.json';target.write_text(target.read_text('utf8').replace('1.8.2-local','1.8.1-local'),'utf8')
+        report,_=load(out);self.assertEqual(report['version'],'1.8.3-preview')
+        target=out/'report.json';target.write_text(target.read_text('utf8').replace('1.8.3-preview','1.8.1-local'),'utf8')
         with self.assertRaisesRegex(ValueError,'REVISION'):load(out)
     def test_batch_limit(self):
         for b in (True,0,17):

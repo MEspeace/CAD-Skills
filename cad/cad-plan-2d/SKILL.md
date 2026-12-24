@@ -1,11 +1,17 @@
 ---
 name: cad-plan-2d
-description: 规划或审查二维 CAD 图样。用户需要从文字、草图、旧图或项目标准整理机械与建筑视图、尺寸依据、版次、图层及待确认项时使用。Use for 2D CAD drafting plans, drawing requirements and standards review.
+description: "选定机械或建筑图纸的地区标准、单位、图幅、投影与标注规则。Set drawing standards, units, sheet size, projection and annotation rules."
 metadata:
-  version: "1.8.2-local"
+  version: "1.8.3-preview"
 ---
 
-**1.8.2 · [投影与单图恢复 / Projection and recovery](references/review182.md)**
+# 先确定图纸采用哪套规则
+
+读取与项目所在地、专业和版次相符的规则卡。输出一份提供给绘图端的配置，写清图幅、单位、投影、线型、字体和缺少的依据。
+
+Choose a regional profile and document the units, layout and evidence needed by the drafting tools.
+
+**[投影与单图恢复 / Projection and recovery](references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.
 

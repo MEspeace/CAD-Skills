@@ -1,3 +1,9 @@
+# CAD Skills 1.8.3 Preview
+
+双击根目录的 `Install.cmd`，将四个 CAD 技能、两个 SolidWorks 技能与工程 Token 引擎安装到同一环境。支持单客户端、项目安装、离线依赖及回滚。旧版两技能安装方法见[便携版说明](docs/SETUP.md)。
+
+Run `Install.cmd` at the repository root for all six skills and the shared engineering review engine. Select one client or both, prepare an offline kit and roll back the latest update.
+
 # CAD Skills 1.8.2-local
 
 [投影、纸面与单图恢复 / Projection, print and recovery](cad-draw-2d/references/review182.md)

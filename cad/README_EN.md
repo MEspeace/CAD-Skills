@@ -1,8 +1,8 @@
-# CAD Skills 1.8.2 · Planning and drawing
+# CAD Skills 1.8.3 · AutoCAD and 2D drafting
 
-[中文](README.md) · [Review workflow](cad-draw-2d/references/review181.md) · [Projection and recovery](cad-draw-2d/references/review182.md) · [Changes](CHANGELOG.md)
+[中文](README.md) · [Review workflow](cad-draw-2d/references/review181.md) · [Projection and recovery](cad-draw-2d/references/review182.md) · [Portable setup](docs/SETUP.md)
 
-Choose a profile, supply the design inputs, then build and reopen the drawing. **Program checks and AI review are active by default.** The assistant checks the evidence in `visual.json`. When running scripts alone, `PENDING` means the reviewer has yet to return answers. Add `--human-review` for a checklist.
+From the complete ZIP, double-click `Install.cmd` one level above this folder. The four CAD skills cover the project brief, sheet and view design, DXF output and native AutoCAD operations. They share the same review engine as the two SolidWorks skills.
 
 ![Offset section of an original flanged housing, plotted from AutoCAD](docs/images/offset.png)
 
@@ -13,6 +13,8 @@ Choose a profile, supply the design inputs, then build and reopen the drawing. *
 | Directory | Use it for | Requirements |
 |---|---|---|
 | [cad-plan-2d](cad-plan-2d/SKILL.md) | Identify applicable standards, units, projections, revisions and open questions | Markdown, with optional standard-library Python preflight |
+| [cad-designer](cad-designer/SKILL.md) | Select views, sections, details and dimension chains | Project inputs |
+| [cad-automation](cad-automation/SKILL.md) | Reopen native files and verify DWG content | AutoCAD and compiled bridge |
 | [cad-draw-2d](cad-draw-2d/SKILL.md) | Turn a JSON job into DXF, verify dimensions and layers, render SVG | Basic Python environment |
 | [Advanced drawing workflow](cad-draw-2d/references/manual.en.md) | Propose STEP sections, add native tolerance frames and hierarchical parts lists, reopen DWG and plot | Advanced Python environment. Native output also requires Windows and AutoCAD 2024 |
 
@@ -20,31 +22,15 @@ The [14 detailed bilingual cards](cad-plan-2d/references/index.md) cover mechani
 
 ## First drawing
 
-Run from the `cad` directory of this repository. Python 3.12 is recommended. Planning alone needs no drawing environment.
+Open a new session and ask the assistant to use `cad-draw-2d` to draw the bundled plate, read it back and report any missing evidence. The center bore should measure 34 mm.
 
-~~~powershell
-python tools/setup_env.py
-.\.venv\Scripts\python.exe tools/doctor.py basic
-.\.venv\Scripts\python.exe cad-draw-2d/scripts/cad.py cad-draw-2d/assets/part.json --out artifacts/first
-.\.venv\Scripts\python.exe cad-draw-2d/scripts/preview.py artifacts/first/drawing.dxf artifacts/first/preview.svg
-~~~
+```powershell
+$run = "$HOME\.agents\skills\cad-draw-2d\run.cmd"
+& $run sample "$HOME\plate-01"
+& $run preview "$HOME\plate-01\drawing.dxf" "$HOME\plate-01\preview.svg"
+```
 
-Open `preview.svg`, edit `drawing.dxf` and inspect `audit.json`. Choose a fresh destination for every run. Use `.venv/bin/python` on Linux and macOS. Initial installation uses a Python package index or prepared local wheels.
-
-### Install the portable skills
-
-These commands install the planning and drawing skills. For cross-application review, keep the complete repository with `shared`.
-
-Choose the command for your host. These commands target the current project and refuse to overwrite an existing skill.
-
-~~~text
-python tools/install_skills.py codex --project .
-python tools/install_skills.py claude --project .
-~~~
-
-Add `--skill plan` or `--skill draw` to install just one. Tell your assistant to use the Python environment created above and resolve paths from the installed skill directory. See [project and user installation](docs/SETUP.md).
-
-> Use cad-plan-2d and cad-draw-2d with CN-M for my hole plate. Record the datums and sources of hole sizes and spacing. Draw at actual size in millimetres, then verify the geometry and displayed dimensions. Leave unsupported tolerances blank and list the decisions I need to make.
+For Claude Code, use `.claude` in place of `.agents`. The sample generates DXF geometry and a review task list. Use the full native workflow with AutoCAD to check a plotted DWG.
 
 ## Drawing checks
 

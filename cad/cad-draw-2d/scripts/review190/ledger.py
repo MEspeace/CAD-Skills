@@ -77,7 +77,7 @@ def load(out):
     require(file_hash(out/'evidence.et.json')==result['et_sha256'] and file_hash(out/'visual.json')==result['visual_sha256'],'STALE_LEDGER')
     doc=unpack(read(out/'evidence.et.json'));rows={k:x['data'] for k,x in doc['nodes'].items() if k!='policy'}
     require(result['checks']==len(rows) and doc['files']==result['files'],'BROKEN_BINDING')
-    require(result.get('version') in {VERSION,'1.8.1-local'} and digest([result['version'],doc['files'],result['scope']])==result['revision'],'REVISION')
+    require(result.get('version') in {VERSION,'1.8.1-local','1.8.2-local'} and digest([result['version'],doc['files'],result['scope']])==result['revision'],'REVISION')
     for k,field in [('FLAG','flags'),('UNKNOWN','unknown')]:
         require(sorted(result[field])==sorted(i for i,x in rows.items() if x['status']==k),'VERDICT_CHANGED')
     require(result['approved'] is False and result['status']==('HOLD' if result['flags'] or result['unknown'] else 'REVIEW'),'RELEASE_FORBIDDEN')

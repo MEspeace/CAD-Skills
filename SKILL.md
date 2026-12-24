@@ -1,11 +1,17 @@
 ---
 name: mechanical-studio
-description: 依据机械尺寸新建可编辑 SolidWorks 零件，从陌生等截面 STEP 重建特征并跟随保存更新，或从单件与多实体模型生成 AutoCAD 阶梯剖并独立核对漏线、曲面与多轴尺寸。
+description: "协调机械需求、三维建模、二维投影、程序校核和 AI 复审。Coordinate mechanical modeling, drafting and drawing review."
 metadata:
-  version: "1.8.2-local"
+  version: "1.8.3-preview"
 ---
 
-**1.8.2 · [投影与单图恢复 / Review and recovery](cad/cad-draw-2d/references/review182.md)**
+# 机械建模与制图工作流
+
+先分清任务是从零设计、已有模型出图，还是旧图反建。按输入选择技能，保留任务书、模型和图纸的独立依据。
+
+Choose a route from the available brief, model and drawing, and verify each output at its source.
+
+**[投影与单图恢复 / Review and recovery](cad/cad-draw-2d/references/review182.md)**
 
 统一核对模型、图纸及原始依据。
 

@@ -1,11 +1,17 @@
 ---
 name: cad-draw-2d
-description: 根据文字、尺寸、草图、表格或旧图生成和验证二维机械、建筑及自定义 CAD 图形。用于创建 DXF、可选 DWG 转换、图层和尺寸检查、同源文件回读。Use to draft and verify editable 2D CAD geometry.
+description: "根据尺寸、STEP 或旧图生成和核对 DXF、DWG 与打印页。Draft and check DXF, DWG and plots from dimensions or a model."
 metadata:
-  version: "1.8.2-local"
+  version: "1.8.3-preview"
 ---
 
-**1.8.2 · [投影与单图恢复 / Projection and recovery](references/review182.md)**
+# 从设计输入生成可编辑图纸
+
+有源模型时先投影，只有尺寸时先核对结构和单位。图形和打印效果分别检查，重点关注断线、重合、剖切和尺寸文字。
+
+Project the model, create editable geometry, then compare native measurements and plotted views.
+
+**[投影与单图恢复 / Projection and recovery](references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.
 

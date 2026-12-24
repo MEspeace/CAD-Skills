@@ -1,8 +1,8 @@
-# CAD Skills 1.8.2 · 规划与绘图
+# CAD Skills 1.8.3 · AutoCAD 与二维制图
 
-[English](README_EN.md) · [审图流程](cad-draw-2d/references/review181.md) · [投影与单图恢复](cad-draw-2d/references/review182.md) · [版本记录](CHANGELOG.md)
+[English](README_EN.md) · [审图流程](cad-draw-2d/references/review181.md) · [投影与修复](cad-draw-2d/references/review182.md) · [便携版配置](docs/SETUP.md)
 
-选择地区规则，提供模型或尺寸，生成图纸并回读。**程序校核和 AI 复审默认运行。** AI 助手通过 `visual.json` 逐项复审，单独运行脚本时 `PENDING` 表示等待 AI 返回结果。需要人工清单时加 `--human-review`。
+解压完整项目后双击上级目录的 `Install.cmd`。本目录有四个 CAD 技能，分别负责地区规则、视图方案、二维出图和 AutoCAD 原生操作。它们与两项 SolidWorks 技能共用工程 Token 引擎。
 
 ![自制法兰壳体的阶梯剖、原生尺寸与公差框，AutoCAD 实际打印页](docs/images/offset.png)
 
@@ -13,38 +13,24 @@
 | 目录 | 适用任务 | 需要的环境 |
 |---|---|---|
 | [cad-plan-2d](cad-plan-2d/SKILL.md) | 整理图纸要求、标准、单位、视图关系、版次与待确认项 | 可直接阅读，程序预检仅用 Python 标准库 |
+| [cad-designer](cad-designer/SKILL.md) | 选择视图、剖面、局部表达和尺寸链 | 任务要求、模型或原图 |
+| [cad-automation](cad-automation/SKILL.md) | 操作 AutoCAD、回读 DWG 并核对实际打印页 | AutoCAD 与本机编译接口 |
 | [cad-draw-2d](cad-draw-2d/SKILL.md) | 从任务 JSON 生成 DXF，回读尺寸和图层，导出 SVG 预览 | 基础 Python 环境 |
 | [绘图技能的高级路径](cad-draw-2d/references/advanced.md) | 从 STEP 推导候选剖面，写原生公差框和分层明细表，重开 DWG 核对并打印 | 高级 Python 环境。原生输出另需 Windows 和 AutoCAD 2024 |
 
 中国、ISO、欧洲 EN、德国、英国、美国、日本各有机械与建筑卡，共 [14 套完整双语规则卡](cad-plan-2d/references/index.md)。[28 张中英文样图的核验结果与复跑方法](docs/REGIONS.md)可按配置查阅。配置用于选版和检查输入。原生公差框与装配明细的实测范围为 **CN-M、毫米、A3 横向**。EN-A、DE-A、UK-A 仍需复核项目适用版次。
 
-## 第一次运行
+## 第一张图
 
-在仓库的 `cad` 目录打开终端。推荐 Python 3.12。只用规划技能可跳过绘图环境安装。
+新建会话，告诉助手“使用 cad-draw-2d 画内置孔板，回读中心孔直径并列出待核项”。也可以用下面的命令直接生成图纸。中心孔应为 34 mm。
 
-~~~powershell
-python tools/setup_env.py
-.\.venv\Scripts\python.exe tools/doctor.py basic
-.\.venv\Scripts\python.exe cad-draw-2d/scripts/cad.py cad-draw-2d/assets/part.json --out artifacts/first
-.\.venv\Scripts\python.exe cad-draw-2d/scripts/preview.py artifacts/first/drawing.dxf artifacts/first/preview.svg
-~~~
+```powershell
+$run = "$HOME\.agents\skills\cad-draw-2d\run.cmd"
+& $run sample "$HOME\plate-01"
+& $run preview "$HOME\plate-01\drawing.dxf" "$HOME\plate-01\preview.svg"
+```
 
-打开生成的 `preview.svg` 查看图面，使用 `drawing.dxf` 继续编辑，核对结果在 `audit.json`。重复运行请换一个新目录。macOS 和 Linux 使用 `.venv/bin/python`。首次安装需要正常的 Python 包源或已准备的离线 wheel。
-
-### 安装便携技能
-
-以下命令只安装规划和绘图两个技能。跨软件复审需要完整仓库和 `shared` 依赖。
-
-按需要选择一条。以下命令只写当前项目，不覆盖已有同名技能。
-
-~~~text
-python tools/install_skills.py codex --project .
-python tools/install_skills.py claude --project .
-~~~
-
-可加入 `--skill plan` 或 `--skill draw` 单独安装。提示助手使用上面创建的 Python 环境，工作路径以实际安装位置为准。详见[项目级和用户级安装](docs/SETUP.md)。
-
-> 使用 cad-plan-2d 和 cad-draw-2d，按 CN-M 处理我提供的孔板尺寸。先列基准、孔径和孔距依据。用毫米按实尺画 DXF，回读实际尺寸和图面文字。没有授权的公差留空，另外列出需要我决定的地方。
+Claude Code 用户把 `.agents` 改成 `.claude`。样例生成 DXF 和复审清单。需要验证打印线型时，用 AutoCAD 原生流程重新打开 DWG 并对照打印页。
 
 ## 图纸检查示例
 

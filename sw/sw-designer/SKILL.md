@@ -1,13 +1,19 @@
 ---
 name: sw-designer
-description: "用户需要 SolidWorks 参数化设计、建模策略、设计审查、装配/工程图规范或工艺可行性检查时调用本技能。"
+description: "规划 SolidWorks 零件与装配的特征顺序、约束、参数和配合。Plan editable features, sketch constraints and assembly mates."
 metadata:
   category: engineering-cad
-  version: 2.7.0-local.7
+  version: "1.8.3-preview"
   author: Delancy
 ---
 
-**1.8.2 · [投影与单图恢复 / Projection and recovery](../../cad/cad-draw-2d/references/review182.md)**
+# 把尺寸与功能转成建模方案
+
+区分驱动尺寸、从属尺寸与装配自由度。先写出特征顺序及变更预期，再用原生建模验证。
+
+Define which dimensions drive the model and how each feature or mate should respond to changes.
+
+**[投影与单图恢复 / Projection and recovery](../../cad/cad-draw-2d/references/review182.md)**
 
 按[全约束及配合恢复说明](../solidworks-automation/scripts/tree190/refine182/README.md)验证可编辑尺寸、配合自由度、保存重开和变更响应。原生视图、配置和导出须来自同一批次。未经证实的历史和运动约束保持未知。 Reopen and verify sketch status, mates, revisions and view evidence before review.
 

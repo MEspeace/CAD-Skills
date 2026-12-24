@@ -13,7 +13,8 @@ param(
  [string]$Route,
  [string]$Title='OFFSET REVIEW',
  [switch]$Probe,
- [switch]$Occlusion
+ [switch]$Occlusion,
+ [switch]$InstalledBridge
 )
 $ErrorActionPreference='Stop'
 if (-not $Python) {
@@ -36,10 +37,14 @@ if ($Mode -in @('route','section')) {
  if ($Occlusion) { $callArgs+=@('--occlusion') }
  if ($Mode -eq 'route') { $callArgs+='--plan-only' }
  else {
-   $bin=Join-Path $PSScriptRoot ('runs/1.5.7/compiler-'+$stamp)
-   $options=@{OutDir=$bin}
-   if ($CadInstall) { $options.CadDir=$CadInstall }
-   & (Join-Path $draw 'native/build.ps1') @options
+   if ($InstalledBridge) {
+     $bin=Join-Path $draw 'native/build'
+   } else {
+     $bin=Join-Path $PSScriptRoot ('runs/1.5.7/compiler-'+$stamp)
+     $options=@{OutDir=$bin}
+     if ($CadInstall) { $options.CadDir=$CadInstall }
+     & (Join-Path $draw 'native/build.ps1') @options
+   }
    $callArgs+=@('--dll',(Join-Path $bin 'CadReview14.dll'))
  }
  Write-Output "Output $OutDir"
@@ -51,6 +56,7 @@ if ($Mode -in @('route','section')) {
  Write-Output "Output $OutDir"
  $callArgs=@('-B',$entry,$Mode,$InputPath,'--out',$OutDir)
  if ($Mode -eq 'build') {
+   if ($InstalledBridge) { $callArgs+='--installed-bridge' }
    if ($SwInstall) { $callArgs+=@('--sw-install',$SwInstall) }
    if ($CadInstall) { $callArgs+=@('--cad-install',$CadInstall) }
  }
@@ -71,11 +77,11 @@ try {
 if ($Mode -eq 'section' -and $result -eq 2) {
  $status=Get-Content -LiteralPath (Join-Path $OutDir 'status.json') -Raw -Encoding utf8 | ConvertFrom-Json
  if ($status.status -ne 'NATIVE_REVIEW') { throw 'Missing native verification' }
- Write-Output "REVIEW (approval pending) $OutDir/audit.json"
+ Write-Output "REVIEW (program checks) $OutDir/audit.json"
 }
 if ($Mode -eq 'build' -and $result -eq 2) {
  $status=Get-Content -LiteralPath (Join-Path $OutDir 'status.json') -Raw -Encoding utf8 | ConvertFrom-Json
- if ($status.stage -eq 'REVIEW') { Write-Output "REVIEW (approval pending) $OutDir/index.html" }
+ if ($status.stage -eq 'REVIEW') { Write-Output "REVIEW (program checks) $OutDir/index.html" }
  else { throw 'Build did not reach review.' }
 }
 exit $result

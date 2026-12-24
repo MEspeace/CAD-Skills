@@ -17,7 +17,7 @@ def command(args,log):
         task=subprocess.run(list(map(str,args)),cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'))
     require(task.returncode==0,'SEE '+str(log))
 
-def build(source,out,swroot=None,cadroot=None):
+def build(source,out,swroot=None,cadroot=None,installed_bridge=False):
     from drawing155 import run
     from verify155 import verify
     from report155 import report
@@ -36,16 +36,23 @@ def build(source,out,swroot=None,cadroot=None):
         scratch.mkdir()
         sw=['-Install',swroot] if swroot else []
         acad=['-CadDir',cadroot] if cadroot else []
-        command([shell,'-NoProfile','-File',ROOT/'native/build.ps1','-OutDir',scratch/'sw',*sw],scratch/'compile-sw.log')
-        command([shell,'-NoProfile','-File',engine/'native/build.ps1','-OutDir',scratch/'acad',*acad],scratch/'compile-acad.log')
+        if installed_bridge:
+            sw_exe=ROOT/'native/bin/Studio.exe'
+            cad_dll=engine/'native/build/CadReview14.dll'
+            require(sw_exe.is_file() and cad_dll.is_file(),'BRIDGES_REQUIRED')
+        else:
+            command([shell,'-NoProfile','-File',ROOT/'native/build.ps1','-OutDir',scratch/'sw',*sw],scratch/'compile-sw.log')
+            command([shell,'-NoProfile','-File',engine/'native/build.ps1','-OutDir',scratch/'acad',*acad],scratch/'compile-acad.log')
+            sw_exe=scratch/'sw/Studio.exe'
+            cad_dll=scratch/'acad/CadReview14.dll'
         if cadroot:os.environ['AUTOCAD_CORE']=str(Path(cadroot)/'accoreconsole.exe')
         record('SOLIDWORKS')
-        command([scratch/'sw/Studio.exe',out/'jobs.json',out/'models',cards],out/'native.log')
+        command([sw_exe,out/'jobs.json',out/'models',cards],out/'native.log')
         record('DRAW')
         for j in jobs:
             for ix,state in enumerate(j['states']):
                 name=j['id']+('_B' if ix else '_A')
-                sample=run(j,ix,out/'models',out/'drawings'/name,scratch/'acad/CadReview14.dll')
+                sample=run(j,ix,out/'models',out/'drawings'/name,cad_dll)
                 require(not sample['issues'],'SW_CHECK '+name)
         record('AUDIT')
         verify(out,generate=True)
@@ -61,6 +68,7 @@ def main():
     for n in ('plan','build'):
         cmd=sub.add_parser(n);cmd.add_argument('spec',type=Path);cmd.add_argument('--out',type=Path,required=True)
         if n=='build':
+            cmd.add_argument('--installed-bridge',action='store_true')
             cmd.add_argument('--sw-install',type=Path);cmd.add_argument('--cad-install',type=Path)
     sub.add_parser('verify').add_argument('folder',type=Path)
     a=parser.parse_args()
@@ -73,7 +81,7 @@ def main():
         if (a.folder/'validation.json').is_file() and json.loads((a.folder/'validation.json').read_text('utf8'))['version']=='1.5.5-local':
             raise ValueError('Legacy 1.5.5 evidence lacks independent section verification. Regenerate with 1.5.6.')
         verify(a.folder);return 0
-    return build(a.spec,a.out,a.sw_install,a.cad_install)
+    return build(a.spec,a.out,a.sw_install,a.cad_install,a.installed_bridge)
 
 if __name__=='__main__':
     try:sys.exit(main())

@@ -40,6 +40,22 @@ internal partial class Native {
     }
     Near(d.SystemValue*1000,value,name);
  }
+ static void Span170(string name,ISketchSegment edge,bool horizontal,double x,double y){
+    // A smart dimension on a single edge can infer the same axis twice.
+    // Select both endpoints and explicitly constrain the intended direction.
+    var line=(ISketchLine)edge;
+    m.ClearSelection2(true);
+    Pick((ISketchPoint)line.GetStartPoint2(),false);
+    Pick((ISketchPoint)line.GetEndPoint2(),true);
+    var display=horizontal?(IDisplayDimension)m.AddHorizontalDimension2(x/1000,y/1000,0):
+                           (IDisplayDimension)m.AddVerticalDimension2(x/1000,y/1000,0);
+    Check(display!=null,"dimension "+name);
+    var dim=(IDimension)display.GetDimension2(0);
+    Check(dim!=null&&!dim.ReadOnly,"editable "+name);
+    dim.Name=name;
+    Log("param "+dim.Name+"="+dim.SystemValue*1000);
+    m.ClearSelection2(true);
+ }
  static void Box170(string name,double x,double y,double a,double b,double t=0){
     Begin(); sm.CreateCornerRectangle(x/1000,y/1000,0,(x+a)/1000,(y+b)/1000,0);
     ISketchPoint pt=null;ISketchSegment top=null,left=null;
@@ -50,7 +66,7 @@ internal partial class Native {
       foreach(var u in new[]{p,q})if(Math.Abs(u.X*1000-x)+Math.Abs(u.Y*1000-y)<1e-5)pt=u;
     }
     Check(pt!=null&&top!=null&&left!=null,"rectangle");
-    Locate170(pt,x,y);Dim("SpanX",top,x+a/2,y+b+9);Dim("SpanY",left,x-11,y+b/2);
+    Locate170(pt,x,y);Span170("SpanX",top,true,x+a/2,y+b+9);Span170("SpanY",left,false,x-11,y+b/2);
     Drive170("SpanX",a);Drive170("SpanY",b);
     foreach(ISketchSegment seg in (object[])sk.GetSketchSegments()){
        var ln=(ISketchLine)seg;

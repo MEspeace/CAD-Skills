@@ -25,7 +25,7 @@ def setup():
     else:
         directory.mkdir(parents=True,exist_ok=False)
         venv.EnvBuilder(with_pip=True).create(str(directory))
-        marker.write_text('CAD Skills 1.5.4-local\n','ascii')
+        marker.write_text('CAD Skills private environment\n','ascii')
     env={k:v for k,v in os.environ.items() if k not in ('PYTHONPATH','PYTHONHOME')}
     cmd=[str(python),'-I','-m','pip','install','--disable-pip-version-check','--only-binary=:all:']
     if args.wheels:cmd+=['--no-index','--find-links',str(args.wheels.resolve())]

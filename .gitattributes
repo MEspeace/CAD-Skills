@@ -3,3 +3,4 @@
 *.zip binary
 *.dwg binary
 *.pdf binary
+*.cmd text eol=crlf

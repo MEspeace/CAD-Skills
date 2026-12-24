@@ -1,10 +1,10 @@
-# 安装和运行 / Setup and usage
+# 两技能便携安装 / Portable setup for two skills
 
 [中文主页](../README.md) · [English home](../README_EN.md) · [实机验收 / Verification](VERIFICATION.md)
 
-所有命令从仓库根目录执行。先解压软件包。建议在独立工程使用 Python 3.12 x64。使用已有环境时请核对版本。不要把试运行的模型、结果和本地资料库提交到仓库。
+完整套件请双击仓库根目录的 `Install.cmd`。本页仅介绍两技能便携版，以下命令从 `cad` 目录执行。先解压软件包。建议在独立工程使用 Python 3.12 x64。使用已有环境时请核对版本。不要把试运行的模型、结果和本地资料库提交到仓库。
 
-Run all commands from the extracted repository root. Use a dedicated Python 3.12 x64 environment where possible. Keep test runs and private libraries out of version control.
+For all six skills, run `Install.cmd` at the repository root. Run the portable commands below from `cad`. Use a dedicated Python 3.12 x64 environment where possible. Keep test runs and private libraries out of version control.
 
 | 模式 / Mode | 环境 / Environment | 入口 / Entry |
 |---|---|---|

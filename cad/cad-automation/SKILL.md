@@ -1,11 +1,17 @@
 ---
 name: cad-automation
-description: AutoCAD 自动化执行与回读，用于本地机械与建筑项目的工程审图交接。Local engineering review integration for CAD automation.
+description: "调用本机 AutoCAD 生成、重开、打印及修复 DWG 副本。Use AutoCAD to create, reopen, plot or repair a DWG copy."
 metadata:
-  version: "1.8.2-local"
+  version: "1.8.3-preview"
 ---
 
-**1.8.2 · [投影与单图恢复 / Projection and recovery](../cad-draw-2d/references/review182.md)**
+# 用 AutoCAD 核对真实文件
+
+将绘图结果写入新文件，重开读取原生图元、尺寸和图框。需要修改时先生成预案，通过复验后再交付副本。
+
+Create a separate drawing, read back native objects and verify changes against the source.
+
+**[投影与单图恢复 / Projection and recovery](../cad-draw-2d/references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.
 

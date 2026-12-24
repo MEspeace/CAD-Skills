@@ -11,7 +11,7 @@ def check():
     for root in (P,D):
         content=(root/'SKILL.md').read_text('utf-8-sig')
         header=content.split('---',2)[1] if content.startswith('---\n') else ''
-        if not re.search('^name: '+root.name+'$',header,re.M) or not re.search('^description: .+',header,re.M) or '1.8.2-local' not in header:
+        if not re.search('^name: '+root.name+'$',header,re.M) or not re.search('^description: .+',header,re.M) or '1.8.3-preview' not in header:
             errors.append(str(root.name)+' frontmatter')
         if (root/'LICENSE.txt').read_text('utf-8-sig')!=(ROOT/'LICENSE').read_text('utf-8-sig'):
             errors.append('license '+root.name)
