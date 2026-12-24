@@ -504,6 +504,7 @@ cad/使用与验证.md
 docs/INPUT.md
 docs/INSTALL.md
 docs/INSTALL_EN.md
+docs/README.md
 docs/cam-after.png
 docs/cam-before.png
 examples/bridge156.txt
@@ -529,6 +530,7 @@ reports/1.8.0.md
 reports/1.8.1.md
 reports/1.8.2.md
 reports/1.8.3.md
+reports/README.md
 reports/brief-1.6.1.md
 reports/chain-1.6.1.md
 reports/checkpoint-1.8.0.md
