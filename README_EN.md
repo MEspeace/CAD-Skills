@@ -1,73 +1,100 @@
 # CAD Skills · 1.8.3 Preview
 
-[中文](README.md) · [Download ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) · [Installation guide](docs/INSTALL_EN.md) · [Validation notes](reports/1.8.3.md) · [Documentation](docs/README.md) · [All reports](reports/README.md)
+[中文](README.md) · **[Download ZIP for Windows](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)** · [Setup](docs/INSTALL_EN.md)
 
-Describe a part in **Codex or Claude Code**, supply a STEP model, or open an existing drawing. Six skills turn those inputs into drafting instructions, call the local CAD tools and check the saved files against the design inputs.
+Use **Codex or Claude Code** to turn dimensions, STEP files or old drawings into editable DXF/DWG sheets or SolidWorks parts, then reopen them to check dimensions, missing lines and plots.
 
-## Start on Windows
+<a id="draw-a-flange-on-one-a3-sheet"></a>
+<p align="center">
+  <a href="docs/FLANGE_EN.md"><img src="docs/flange-a3.png" width="460" alt="A3 flange drawing with an axial section and end view. Open the tutorial"></a><br>
+  <a href="docs/FLANGE_EN.md">Draw a flange on one A3 sheet</a>
+</p>
 
-1. [Download the source ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) and extract it into a short local path on Windows x64.
-2. Double-click **`Install.cmd`**. Both clients receive six entries. They share one Python environment and one engineering Token engine. For existing skills, press `Y` to back up and migrate or `N` to cancel.
-3. Open a new assistant session and try this request.
+## Software requirements
 
-> Use cad-draw-2d to draw the bundled plate in a new folder. Reopen the DXF, verify the bore diameter and overall dimensions, and list anything that still needs evidence.
+| Tested setup | What you can do |
+|---|---|
+| Windows x64 + Python | Create DXFs, read STEP and check geometry |
+| Add AutoCAD (2024) | Reopen and plot DWGs, repair authorized copies |
+| Add SolidWorks (2025) | Build editable parts, assemblies and drawings |
 
-The plate measures 140 × 88 mm and has a Ø34 mm center bore. Expect the DXF readback to succeed. Model and print checks remain on hold because this sample provides only 2D data.
+Install and sign in to Codex or Claude Code. Setup can install Python and its dependencies. You supply the commercial software and licenses you need.
 
-The installer finds compatible CAD software and compiles the appropriate bridges. You can also install for [one client or a single project](docs/INSTALL_EN.md#clients), or [prepare an offline kit](docs/INSTALL_EN.md#offline). DXF, STEP and the review engine work without running either commercial application.
+<a id="start-on-windows"></a>
+## Install and draw your first part
 
-## Draw a flange on one A3 sheet
+1. [Download the ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) and select **Extract All**.
+2. Double-click **`Install.cmd`**. By default, both clients get all six skills. If a skill already exists, press `Y` to back it up and migrate, or `N` to cancel.
+3. Restart your assistant, open a new session and try this request.
 
-[Follow the worked example](docs/FLANGE_EN.md) · [Input](examples/flange-cn.txt) · [Sheet script](examples/flange_a3.py)
+> Draw the sample plate as a DXF in a new folder. Reopen it, check the center bore and overall dimensions, and tell me which checks still need evidence.
 
-Build an editable SolidWorks part from eight inputs. Place the axial section and end view in first-angle projection, then check the DWG and its A3 print. The guide includes a prompt, commands and recorded results.
+`ROUNDTRIP_OK` means the file passed the readback check. A check marked `HOLD` still lacks evidence or has an unresolved issue. For example, the plate sample has no 3D model to compare against. `PENDING` means the AI reviewer has yet to return its findings.
 
-[![A3 flange drawing with axial section, end view and Chinese title block](docs/flange-a3.png)](docs/FLANGE_EN.md)
+[Install for one client or project](docs/INSTALL_EN.md#clients) · [Prepare an offline kit](docs/INSTALL_EN.md#offline)
 
 ## Pick the input you have
 
-| Starting point | Example request | Output |
+| Starting point | Example request | What you get |
 |---|---|---|
-| Brief or dimensions | “Create an editable adapter plate and an A3 drawing.” | Structured dimensions, native features for supported parts and projected views |
-| STEP or native model | “Choose sections, enlarge the dense area and check hidden edges.” | Views, dimensions and a plot review |
-| Unfamiliar DWG | “Locate missing strokes and overridden dimensions. Show the evidence first.” | Findings and a proposed repair on a separate copy |
-| Model and drawing | “Check bore positions, curves, line visibility and annotations.” | Differences by entity and view, program findings and AI observations |
+| Brief or dimensions | Model this adapter plate and give me an A3 drawing to Chinese drafting standards. | A dimension list, supported native features and projected views |
+| STEP or SolidWorks model | Choose a section, enlarge the crowded holes and check for missing edges. | Views, sections, dimensions and a plot check |
+| Unfamiliar DWG | Find missing or duplicate lines and overridden dimensions. Show me the evidence first. | Locations, evidence and a proposed repair |
+| Model and drawing | Check bore locations, curves, hidden edges and callouts. Rank discrepancies by risk. | Differences by view and entity, program results and AI findings |
 
-![Native AutoCAD plot with an offset section](cad/docs/images/offset.png)
+For mechanical work, establish the 3D geometry before projecting views. With a drawing alone, the assistant uses known dimensions, sections and geometry to suggest possible interpretations. Originals stay read-only. Sharing files externally and writing a repaired copy each require permission.
 
-*Offset section of an original flanged housing. Tolerances in this fixture exercise annotation handling.*
-
-## Six skills, one workflow
+<a id="six-skills-one-workflow"></a>
+## What the six skills do
 
 | Skill | Role |
 |---|---|
-| [cad-plan-2d](cad/cad-plan-2d/SKILL.md) | Set standards, units, sheets, lines and title blocks |
-| [cad-designer](cad/cad-designer/SKILL.md) | Choose datums, dimension chains, sections and details |
-| [cad-draw-2d](cad/cad-draw-2d/SKILL.md) | Draw editable geometry and read back the results |
-| [cad-automation](cad/cad-automation/SKILL.md) | Create, reopen and plot DWG files with AutoCAD |
-| [sw-designer](sw/sw-designer/SKILL.md) | Specify editable features, parameters and assembly motion |
-| [solidworks-automation](sw/solidworks-automation/SKILL.md) | Build and validate native parts, assemblies and drawings |
+| [cad-plan-2d](cad/cad-plan-2d/SKILL.md) | Set the regional profile, units, sheet size, line types and title block |
+| [cad-designer](cad/cad-designer/SKILL.md) | Choose datums, dimension chains, cutting planes and detail views |
+| [cad-draw-2d](cad/cad-draw-2d/SKILL.md) | Create editable drawings and read back geometry and dimensions |
+| [cad-automation](cad/cad-automation/SKILL.md) | Reopen and plot DWGs in AutoCAD and verify repaired copies |
+| [sw-designer](sw/sw-designer/SKILL.md) | Plan the feature tree, driving dimensions and assembly motion |
+| [solidworks-automation](sw/solidworks-automation/SKILL.md) | Build native parts, assemblies and drawings, then verify changes after a rebuild |
 
-The [14 bilingual profiles](cad/cad-plan-2d/references/index.md) cover mechanical and architectural drafting for China, ISO, European EN, Germany, the UK, the US and Japan. The review engine retains original units and normalizes length to millimeters.
+[Bilingual profiles](cad/cad-plan-2d/references/index.md) cover mechanical and architectural drafting for China, ISO, European EN, Germany, the UK, the US and Japan. Length checks use millimeters and retain the original values and units.
 
 ## Why check the plotted sheet?
 
-The camshaft on the left used the right hidden-line layer, but short segments kept restarting the dashes. The AI reviewer noticed what looked like a solid arc. The revised drawing preserves dash continuity and the checker now examines printed gaps.
+On the first plot, a hidden curve on the camshaft looked solid. The dash pattern restarted at every short segment, leaving no visible gaps. The first program check missed it. Claude spotted it on the plot. The revised drawing carries the dash pattern across segments, and the program now checks the printed gaps.
 
-| First plot | Corrected plot |
+| First plot | After redrawing |
 |---|---|
-| ![A hidden curve appears as a solid line](docs/cam-before.png) | ![Visible gaps in the hidden curve](docs/cam-after.png) |
+| ![The hidden curve looks solid](docs/cam-before.png) | ![Gaps are visible along the curve](docs/cam-after.png) |
 
-**Program checks and AI review are on by default. Human checklists are optional.** [Engineering Tokens](shared/README.md) link each task to its source revision. A standalone script records `PENDING` until an AI returns observations. External transfers and changes to repair copies require separate authorization.
+[Engineering Tokens](shared/README.md) are records that link drawing entities and dimensions to their source files and revisions. They are unrelated to the tokens used for AI billing. The program checks these records, then the AI reviews the printed regions and dimensions. Both checks run by default. Ask for a human review checklist if you need one.
 
-## Validation
+<a id="validation"></a>
+## Test results and limitations
 
-The [installation tests](reports/1.8.3.md) cover client discovery, offline setup, compilation and rollback. In the [drawing trials](reports/1.8.2.md), 36 DWG files contained 24 deliberate edits. All were detected. Nine of twelve repaired sheets passed the full check. Three remained on hold because ten hidden paths were difficult to see. The SolidWorks tests yielded 53 fully defined sketches and 20 assembly mates.
+The [1.8.2 drawing trial](reports/1.8.2.md) covered **36 DWGs**. Testers introduced **2 errors each** into **12 drawings** and kept **24 drawings** as controls.
 
-[Drafting](cad/README_EN.md) · [SolidWorks](sw/README.md) · [Review commands](cad/cad-draw-2d/references/review181.md) · [Changes](CHANGELOG.md)
+- The program found all **24 injected errors**. The AI flagged every altered drawing. That result does not establish that the AI independently found every error.
+- Repaired copies of 9 drawings passed reinspection. On the remaining 3 drawings, 10 hidden lines were still hard to distinguish in the main views. The program rolled back those repairs, kept the alerts and produced enlarged details. The final AI review missed those 10 lines.
+- Existing print legibility issues put 6 of the 24 controls on hold. The geometry and text checks raised no additional alerts.
 
+The [SolidWorks trials](reports/tree-1.8.2.md) produced 53 fully defined sketches and restored 20 mates across two assemblies. The [1.8.3 installation tests](reports/1.8.3.md) covered both clients, offline setup, native compilation and rollback.
+
+### Limitations
+
+- Outputs are for review. An engineer must check and sign off on the work. Supply the material, tolerances and surface requirements.
+- STEP reconstruction supports selected geometries. It cannot recover the original design history.
+- [Tests of native feature control frames and assembly parts lists](cad/README_EN.md) covered CN-M, millimeters and landscape A3 sheets.
+- For the EN-A, DE-A and UK-A architectural profiles, confirm which editions of the standards apply to the project.
+
+## Documentation
+
+[Documentation index](docs/README.md) · [Flange dimensions](examples/flange-cn.txt) · [Drawing script](examples/flange_a3.py)
+
+[Drafting and architecture](cad/README_EN.md) · [SolidWorks](sw/README.md) · [Review commands](cad/cad-draw-2d/references/review181.md) · [All reports](reports/README.md) · [Changes](CHANGELOG.md)
+
+<a id="contributors"></a>
 ## Development
 
 **[mespeace](https://github.com/MEspeace)** develops CAD Skills with assistance from **Claude** and **Codex**.
 
-[Attribution](cad/ATTRIBUTION.md) · [CAD license](cad/LICENSE) · [SolidWorks automation license](sw/solidworks-automation/LICENSE) · [Design skill license](sw/sw-designer/LICENSE) · [Contributing](cad/CONTRIBUTING.md)
+[Delancy attribution and licensing](cad/ATTRIBUTION.md) · [CAD license](cad/LICENSE) · [SolidWorks automation license](sw/solidworks-automation/LICENSE) · [Design skill license](sw/sw-designer/LICENSE) · [Contributing](cad/CONTRIBUTING.md)
