@@ -7,7 +7,7 @@
 1. 下载 [GitHub 最新 ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)。选择“全部解压”，放到例如 `D:\CAD-Skills` 的普通本地目录。
 2. 打开含有 `Install.cmd` 的目录，双击运行。首次安装需要联网获取依赖。安装完成会显示 `Ready`，每个目标客户端应显示 `6/6`。
 3. 如果发现同名技能，按 `Y` 把旧目录备份到本次安装记录再迁移，按 `N` 取消。新用户无需选择。
-4. 重新打开 Codex 或 Claude Code，新建会话。试发“请用 cad-draw-2d 的内置孔板样例生成 DXF，读回中心孔直径并复审尺寸”。
+4. 重新打开 Codex 或 Claude Code，新建会话。试发“请用 cad-draw-2d 的内置孔板样例生成 DXF，回读中心孔直径并复审尺寸”。
 
 客户端需要用户自行安装和登录。未找到命令行时，安装器仍会注册技能，桌面客户端可以在新会话中发现它们。安装过程不启动 AutoCAD 或 SolidWorks，不需要提供 AI 密钥。
 
@@ -29,11 +29,11 @@
 |---|---|
 | Python | 查找 64 位 Python 3.11–3.14。找不到时，从 NuGet 取得经过 SHA-256 校验的独立 CPython 3.12.10 |
 | Python 依赖 | 在专用虚拟环境安装 DXF、数值计算、STEP 几何库，检查导入与依赖。Python 3.12 默认尝试 IFC，缺包时保留机械与二维功能 |
-| 工程 Token | 随六个技能安装 `shared/engtokens`、审图脚本和本地回执核验功能 |
+| 工程 Token | 记录图元、尺寸与来源文件及版次的对应关系。随六个技能安装 `shared/engtokens` 和审图脚本，支持本地核验 AI 回执 |
 | PDF | 检查 `pdfinfo`、`pdftotext`、`pdftoppm`。缺少时安装经摘要校验的 Windows Poppler |
 | AutoCAD | 检查 Core Console、三份托管程序集和 .NET Framework 编译器。该桥支持检测到的 24.x 接口系列，实测 AutoCAD 2024。新版 .NET 接口另需适配 |
 | SolidWorks | 检查应用和两份 Interop 库，编译建模、特征树、原生读取、参数、齿轮和装配相关程序。实测 SolidWorks 2025 |
-| 验收 | 生成一张新 DXF，检查四条尺寸、回读结果、ET 证据与 AI 任务。验证完成后注册六个入口 |
+| 验收 | 生成一张新 DXF，检查四条尺寸、回读结果、工程 Token 记录与 AI 复审任务。验证完成后注册六个入口 |
 
 商业软件、许可证、商业字体和企业模板由使用方提供。安装器跳过缺失的原生应用，保留能运行的功能。原生接口编译失败时保留原版本，见下方排查命令。AutoCAD 2025 起的运行时差异见 [Autodesk 兼容性表](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Customization/files/GUID-A6C680F2-DE2E-418A-A182-E4884073338A.htm)。
 

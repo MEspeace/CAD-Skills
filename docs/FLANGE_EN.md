@@ -2,7 +2,15 @@
 
 [Home](../README_EN.md) · [中文](FLANGE.md) · [Install](INSTALL_EN.md) · [Offline CN-M card](../cad/cad-plan-2d/references/profiles-en/CN-M.md)
 
-This example uses Chinese mechanical drafting conventions. The brief defines the dimensions of an ordinary connecting flange. A pipe flange series, seal type and pressure rating would require separate specifications.
+## What you’ll get
+
+An editable SolidWorks part with a feature tree, a STEP file and a single landscape A3 drawing in DWG and PDF. The linked SolidWorks drawing and projection checks are saved separately for verification.
+
+FL001 is a mechanical flange for training. The brief sets the dimensions. Chinese drafting conventions govern the drawing. A pipe flange series, pressure rating and sealing face would need separate specifications.
+
+## Software requirements
+
+On Windows x64, install and sign in to Codex or Claude Code, then [install CAD Skills](INSTALL_EN.md). You’ll need licensed copies of SolidWorks and AutoCAD, plus the FangSong and ISOCPEUR fonts. Setup can install Python and Poppler for PDF checks.
 
 ![A3 drawing from the AutoCAD plot](flange-a3.png)
 
