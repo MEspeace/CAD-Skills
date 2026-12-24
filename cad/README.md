@@ -97,4 +97,4 @@ Claude Code 用户把 `.agents` 改成 `.claude`。样例生成 DXF 和复审清
 
 [开源许可](LICENSE) · [来源与标准说明](ATTRIBUTION.md) · [安全与隐私](SECURITY.md) · [参与开发](CONTRIBUTING.md)
 
-基于 [Delancy 的 cad-skills](https://github.com/delancy827/cad-skills) 开发，保留 MIT 许可。仓库包含离线索引与项目规则，不附标准原文、第三方 CAD 安装程序、商业教学图纸或编译后的插件。
+仓库包含离线索引与项目规则，不附标准原文、第三方 CAD 安装程序、商业教学图纸或编译后的插件。

@@ -97,4 +97,4 @@ The project brief determines tolerances, functional datums, manufacturing dimens
 
 [License](LICENSE) · [Attribution and standards](ATTRIBUTION.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-Derived from [Delancy's cad-skills](https://github.com/delancy827/cad-skills) under MIT. Offline indexes and project guidance are included. Standards texts, third-party software, commercial tutorial drawings and compiled plug-ins are excluded.
+Offline indexes and project guidance are included. Standards texts, third-party software, commercial tutorial drawings and compiled plug-ins are excluded.

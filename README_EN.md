@@ -66,8 +66,8 @@ The [installation tests](reports/1.8.3.md) cover client discovery, offline setup
 
 [Drafting](cad/README_EN.md) · [SolidWorks](sw/README.md) · [Review commands](cad/cad-draw-2d/references/review181.md) · [Changes](CHANGELOG.md)
 
-## Credits
+## Development
 
-[MEspeace](https://github.com/MEspeace) leads the project and defines the engineering requirements. Claude contributed to algorithm reviews, visual inspection, installer design and documentation. Codex implemented the tools, integrated native workflows and ran the tests.
+**[mespeace](https://github.com/MEspeace)** develops CAD Skills with assistance from **Claude** and **Codex**.
 
-Based on [Delancy's cad-skills](https://github.com/delancy827/cad-skills). [Attribution](cad/ATTRIBUTION.md) · [CAD license](cad/LICENSE) · [SolidWorks automation license](sw/solidworks-automation/LICENSE) · [Design skill license](sw/sw-designer/LICENSE) · [Contributing](cad/CONTRIBUTING.md)
+[Attribution](cad/ATTRIBUTION.md) · [CAD license](cad/LICENSE) · [SolidWorks automation license](sw/solidworks-automation/LICENSE) · [Design skill license](sw/sw-designer/LICENSE) · [Contributing](cad/CONTRIBUTING.md)

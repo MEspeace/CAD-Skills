@@ -69,8 +69,8 @@
 [二维绘图与建筑](cad/README.md) · [SolidWorks 使用说明](sw/README.md) · [审图命令](cad/cad-draw-2d/references/review181.md) · [版本记录](CHANGELOG.md)
 
 <a id="contributors"></a>
-## 项目贡献与来源
+## 项目开发
 
-**[MEspeace](https://github.com/MEspeace)** 负责项目方向、工程需求和使用反馈。**Claude** 参与算法讨论、视觉复审、安装架构和文案核查。**Codex** 负责工具开发、自动化集成、实机测试和版本管理。
+CAD Skills 由 **[mespeace](https://github.com/MEspeace)** 开发，**Claude** 和 **Codex** 协助。
 
-本项目基于 [Delancy 的 cad-skills](https://github.com/delancy827/cad-skills) 继续开发。[来源与许可](cad/ATTRIBUTION.md) · [CAD 许可](cad/LICENSE) · [SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) · [设计技能许可](sw/sw-designer/LICENSE) · [参与开发](cad/CONTRIBUTING.md)
+[来源与许可](cad/ATTRIBUTION.md) · [CAD 许可](cad/LICENSE) · [SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) · [设计技能许可](sw/sw-designer/LICENSE) · [参与开发](cad/CONTRIBUTING.md)
