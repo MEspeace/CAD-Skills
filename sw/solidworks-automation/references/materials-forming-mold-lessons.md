@@ -1,414 +1,64 @@
-﻿# SolidWorks Materials Forming / Mold Design Lessons (field, 2026-07-12)
+# 材料、冲压与模具 / Forming and tooling
 
-Lessons from materials forming & control engineering oriented work:
-stamping die edge sizing + die-casting cavity/core process sizing, then
-SolidWorks automated modeling and calibration.
+[任务索引](../../manuals.md) · [设计边界](../../sw-designer/references/design-manual.md#scope)
 
-Working tree (F drive only): `<example-workspace>\sw-mold-forming`  
-Course refs used: 液力耦合器壳体压铸模课程设计说明书 + 冲压复习资料/既有 skill 冲模算例
+以下是资料核对方法。项目中的零件、板件和销套试验没有验证真实模具工艺。没有获批的工艺单、材料参数和设备依据时，只做有据可查的几何工作。
 
-## 1. Domain split: process calculation first, CAD second
+参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
 
-For 材料成型及控制工程, never jump straight to "looks like a mold" solids.
+<a id="process"></a>
+## 先确定交付对象 / Part or tooling
 
-Always produce a process sheet first:
+**触发**　用户提到板料、毛坯、冲模、压铸或模具设计。
 
-### Stamping (冲模)
-
-1. Workpiece OD/ID/t and material  
-2. Single/double-sided clearance `c` / `Z`  
-3. Blanking vs piercing edge ownership  
-4. Wear allowance + IT tolerance split (handbook)  
-5. Then model punch/die buttons
-
-### Die casting (压铸)
-
-1. Alloy (e.g. ZL102) and shrink `K`  
-2. Cavity count / parting / gate style  
-3. Injection pressure, projected area, clamp force  
-4. Cavity/core sizes with shrink direction  
-5. Moldbase, support plate, ejector, cooling, vent constraints  
-6. Then model inserts / cores (approximate geometry ok for automation regression)
-
-## 2. Stamping edge formulas vs handbook truth
-
-Course/skill worked example (washer):
-
-- Work: OD53 / ID34 / t=2.5 / 08 steel  
-- Double clearance used in example: `Z = 0.18 mm` => single `c = 0.09 mm`
-
-Simple formula (no wear/tolerance):
-
-| Feature | Simple | Handbook example | Delta |
-|---|---:|---:|---:|
-| Blank die OD | 53.00 | 52.63 | **+0.37 mm** |
-| Blank punch OD | 52.82 | 52.45 | **+0.37 mm** |
-| Pierce punch OD | 34.00 | 34.31 | **-0.31 mm** |
-| Pierce die ID | 34.18 | 34.49 | **-0.31 mm** |
-
-Rules:
-
-- 落料：凹模跟外形，凸模 = 凹模 - 2c  
-- 冲孔：凸模跟内孔，凹模 = 凸模 + 2c  
-- Production models **must** include wear direction and tolerance split; bare clearance-only edges are only for teaching scaffolds  
-- If your automated model matches simple formula volume/bbox but not handbook edges, it is still process-wrong for manufacturing
-
-## 3. Die-casting shrink and cavity sizing
-
-From the housing course design:
-
-- Part: OD≈575 mm, H≈165 mm, ZL102  
-- Shrink used: **K = 0.6%** (handbook range 0.4%~0.6%)  
-- Course cavity values: **OD'≈577.6 mm, H'≈165.6 mm**  
-- Pure `L*(1+K)` gives 578.45 / 165.99 — close but not identical; course likely applied rounding / selected table values
-
-Rules:
-
-- External cavity/features generally **grow** with shrink  
-- Internal core/features need explicit convention; do not blindly apply the same `(1+K)` everywhere  
-- Insert wall stiffness matters: course took cavity insert wall ≈ **45 mm**  
-- Circular insert approximation is fine for automation regression, but real housing cavity is non-circular (ribs, bosses, local cores)
-
-## 4. Process constraints that should be stored even if not solid-modeled
-
-Record these as metadata next to the CAD model:
-
-| Item | Course value / range | Why it matters |
+| 对象 | 先核实 | 可用的几何证据 |
 |---|---|---|
-| Machine | horizontal cold chamber | alloy + size class |
-| Cavities | 1 | clamp force / mold size |
-| Parting | flat | machining + flash control |
-| Gate | center | fill balance for shell |
-| Injection pressure | 100 MPa | quality / force calc |
-| Expansion force | ≈3375.74 kN | machine selection |
-| Safety factor | 1.25 | required clamp ≈4219 kN |
-| Moldbase | ≈1000×1000 mm | install envelope |
-| Fixed plate height | ≈275 mm | cavity stack |
-| Support plate | 160 mm (calc ~146) | bending under shot pressure |
-| Ejector pin | Ø25 mm | push-out stress |
-| Cooling | Ø≈11.1, distance≈19 mm | thermal + strength |
-| Vent depth | 0.10~0.15 mm near cavity | gas defects |
+| 成品 | 图号、版次、尺寸基准、配合和表面要求 | 成品图、批准模型 |
+| 毛坯 | 材料牌号与状态、余量方向及来源、工序阶段 | 毛坯图、工序图、批准工艺卡 |
+| 工具或型腔 | 成形方向、分型、刃口角色、收缩和间隙口径 | 工具图、工艺计算单、对应版本的材料与设备资料 |
 
-If CAD ignores these, the model can still "look assembled" while being process-infeasible.
+为每个驱动记录对象、数值、单位、来源和生效条件。分开记录材料属性与外观。密度没有来源时不要出确定质量。不得把成品尺寸直接写入模具并推定工艺已核准。
 
-## 5. SolidWorks automation patterns that transferred well
+**交付**　明确哪些是原始值、哪些由已给条件推导。工艺由任务决定。几何可核而工艺不明时仅列几何结论，工艺标 `HOLD`。
 
-Reuse the proven drawing-to-3D COM patterns:
+[技术要求与制造依据](../../../reports/requirements-1.6.1.md) · [工序尺寸归属](../../../cad/cad-draw-2d/references/process162.md)
 
-- One sketch outer + inner loops + `FeatureExtrusion2` for rings/punches/dies/inserts  
-- `ForceRebuild3(False)`  
-- Mass via `GetMassProperties`  
-- SaveAs with COM null export VARIANT  
-- Select plane with Chinese/English names and COM null selection object  
-- Calibrate with **bbox + volume derived from process formulas**, not eyeballing
+<a id="stamping"></a>
+## 刃口角色与间隙 / Punch and die
 
-Built and passed (5/5) under `<example-workspace>\sw-mold-forming\models`:
+**触发**　冲孔、落料或复合模。先核材料和板厚、基本尺寸、公差、磨损方向、间隙出处及单边或双边口径。按实际保留的材料确认每条边属于哪个工位、哪对凸凹模。仅有直径不能确定角色。
 
-- `stamp_blank_punch.SLDPRT`  
-- `stamp_pierce_punch.SLDPRT`  
-- `stamp_compound_die.SLDPRT`  
-- `diecast_cavity_insert.SLDPRT`  
-- `diecast_core.SLDPRT`
+**旧例复算，单位 mm**　沿用[原表](https://github.com/MEspeace/CAD-Skills/blob/da50176/sw/solidworks-automation/references/materials-forming-mold-lessons.md#L160-L165)给定的圆形同轴尺寸。只检查算术，不把它作为选值表。
 
-## 6. What was wrong / incomplete before optimization
-
-1. Treating mold CAD as ordinary mechanical parts without process sheet  
-2. Using part OD/ID directly as punch/die edges  
-3. Accepting bbox pass while ignoring wear/tolerance corrections (~0.3 mm class)  
-4. Applying one shrink multiplier to every dimension without internal/external direction  
-5. Modeling only solids and forgetting clamp force / vent / cooling feasibility notes  
-6. Putting deliverables on Desktop (avoid; keep under `<example-workspace>\...`)
-
-## 7. Recommended self-train loop for mold direction
-
-1. Take a course or handbook worked example (stamping washer / die-cast housing)  
-2. Recompute edges/cavity sizes by formula  
-3. Compare to handbook/course corrected numbers  
-4. Build simplified SW solids from the chosen size set  
-5. Assert bbox + volume  
-6. Write deltas back into this lesson  
-7. Only then attempt complex product-shaped cavity/core surfaces
-
-## 8. Next optimizations for the skill / builders
-
-Priority:
-
-1. Stamping edge calculator with wear + IT split presets  
-2. Die-cast shrink direction helper (external vs internal vs height)  
-3. Clamp-force / projected-area calculator metadata  
-4. Standard moldbase envelope checks (1000-class etc.)  
-5. Later: true parting surface / tooling split experiments (SW mold tools), after size logic is solid
-
-## Evidence
-
-- Report: `<example-workspace>\sw-mold-forming\reports\latest_mold_report.json` (**5/5 pass**)  
-- Spec text: `<example-workspace>\sw-mold-forming\refs\diecast_spec_15p.txt`  
-- Stamping notes: `<example-workspace>\sw-mold-forming\refs\stamping_review.txt`
-
-## 9. Process calculators validated (2026-07-12 continued)
-
-### 9.1 Stamping wear allowance that matches the handbook example
-
-For washer OD53 / ID34 / t2.5 / 08 steel:
-
-- `c = 0.09` (Z=0.18)
-- `IT14(53)≈0.74`, `IT14(34)≈0.62`
-- wear `x ≈ 0.5 * IT14`
-
-Gives **exact** handbook edges:
-
-| Edge | Formula result | Handbook |
-|---|---:|---:|
-| Blank die | 53 - 0.37 = **52.63** | 52.63 |
-| Blank punch | 52.63 - 2*0.09 = **52.45** | 52.45 |
-| Pierce punch | 34 + 0.31 = **34.31** | 34.31 |
-| Pierce die | 34.31 + 2*0.09 = **34.49** | 34.49 |
-
-So the previously observed ~0.3 mm error was not random: it was **missing wear x=0.5·IT14**.
-
-Implementation reference:
-
-- `<example-workspace>\sw-mold-forming\scripts\run_process_corrected_v2.py`
-- `<example-workspace>\sw-mold-forming\reports\process_calculators.json`
-
-### 9.2 Die-cast shrink direction correction
-
-Isotropic teaching model:
-
-- cavity from external casting size: `L_m = L_c * (1+K)`
-- core from internal casting size: also `L_m = L_c * (1+K)`
-
-Using `(1-K)` for cores is wrong in this model.
-
-Measured training delta on assumed ID559:
-
-- wrong `(1-0.006)` => 555.646
-- correct with course effective K≈0.452% => 561.528
-- difference ≈ **5.88 mm (~1.06%)**
-
-Also note: course text says K=0.6%, but cavity OD 577.6/575 implies **effective K≈0.452%**. Store both stated and back-calculated K.
-
-### 9.3 Clamp force back-check
-
-`F_kN = K_safe * p_MPa * A_mm2 / 1000`
-
-Course expansion force 3375.74 kN at 100 MPa => projected area ≈ **33757.4 mm²**.  
-Required clamp with K=1.25 ≈ **4219.7 kN**.
-
-### 9.4 SW build results for corrected sizes
-
-Passed solids (bbox+volume):
-
-- wear-corrected blank punch / pierce punch / compound die
-- course cavity insert
-- core with correct `(1+K)` shrink
-
-Still brittle:
-
-- stepped punch-die (body Ø65 + land Ø52.45 + through hole) — second face extrude can leave land-only solid
-- MUST assert final height/volume; feature_count alone is insufficient
-
-### 9.5 Modeling rule for stepped tooling
-
-Preferred robust order when face extrude is flaky:
-
-1. Build largest body + through hole first, or
-2. Build land first then reverse-extrude body from bottom face, then
-3. Hard-assert total height and volume against process formula
-
-If assert fails, do not mark pass.
-
-## 10. Continued learning loop results (no stop, 2026-07-12)
-
-### 10.1 Stepped punch-die finally stabilized
-
-Failed approaches on this machine:
-
-- face-select second extrude from top (land-only residual risk)
-- `FeatureRevolve` / `FeatureRevolve2` COM signatures (`无效的参数数目` / `非选择性的参数`)
-
-**Working pattern:**
-
-1. Front plane sketch: body OD + through hole → extrude body height  
-2. `FeatureManager.InsertRefPlane(distance)` from `前视基准面` by body height  
-3. Select `基准面1`  
-4. Sketch land OD + same through hole → extrude land height  
-5. Hard assert bbox height and volume
-
-Validated geometry (wear-corrected edges):
-
-- body Ø65 × 45  
-- land Ø52.45 × 15  
-- hole Ø34.31 through  
-- volume **126260.1937 mm³**, bbox **65×65×60**, error ~0
-
-Script: `<example-workspace>\sw-mold-forming\scripts\build_stepped_robust.py`  
-Result: process models **6/6 pass**
-
-### 10.2 Support plate formula from thesis
-
-Thesis variables:
-
-- `t` support thickness (cm)
-- `S` pad distance (cm)
-- `L` support length (cm)
-- `P` injection pressure (MPa)
-- `A` projected area of casting+overflow on parting (text unit messy: cm / cm²)
-- `σ` allowable bending (MPa), 45# steel often 160
-
-Course numerical result:
-
-- calculated **t = 146.35 mm**
-- design take **t = 160 mm** (~9.6% margin)
-
-Also structural rules recorded in thesis:
-
-- pads on long-side ends => thicker support plate  
-- blind sleeve bottom thickness ≈ 0.8 × support plate  
-- if pad span large / plate thin, reinforce with push-plate guide pillars or posts
-
-### 10.3 Accessory tokens built from process sheet (5 then 8)
-
-All SW-calibrated under `<example-workspace>\sw-mold-forming\models\v3_accessories`:
-
-| Part | Size basis | Status |
+| 配对 | 直径差 | 单边径向间隙 |
 |---|---|---|
-| support plate | 540×540×160 | pass |
-| fixed sleeve | OD775×H275, bore 577.6 | pass |
-| ejector pin | Ø25×195 | pass |
-| cooling channel token | OD15 / ID11.1 ×100 | pass |
-| guide pillar | Ø71×120 | pass |
-| ejector retainer plate | 540×20 + Ø40 holes | pass |
-| push plate | 540×40 + Ø40 holes | pass |
-| guide bush | OD80/ID71×80 | pass |
+| 落料凹模与落料凸模 | 52.63 − 52.45 = 0.18 | 0.09 |
+| 冲孔凹模与冲孔凸模 | 34.49 − 34.31 = 0.18 | 0.09 |
 
-Latest accessories report: **8/8 pass**
+**反例**　[旧建模记录](https://github.com/MEspeace/CAD-Skills/blob/da50176/sw/solidworks-automation/references/materials-forming-mold-lessons.md#L238-L246)中的通孔直径是 34.31。若把该孔当作这对冲孔刃口的凹模孔，与同径凸模配对会得到零间隙。即使体积相符也要停下核对角色。以上仅为旧资料交叉核算，未据此重新制造或试模。
 
-### 10.4 Process constants to memorize for ZL102 housing course design
+**验收**　分别读取两个工位的实际刃口轮廓、同轴性和轴向工作段。偏心、异形轮廓或弯曲件不能直接套用上表。弯曲还要查折弯表、材料方向和内半径。
 
-- cold-chamber, 1 cavity, flat parting, center gate  
-- p = 100 MPa, K_safe = 1.25  
-- expansion force ≈ 3375.74 kN → required clamp ≈ 4219.7 kN  
-- projected area back-calc ≈ 33757 mm²  
-- shrink stated 0.6%, effective from 577.6/575 ≈ 0.452%  
-- vent near cavity 0.10~0.15 mm  
-- cooling d≈11.1, stand-off≈19 mm  
-- fixed sleeve outer = 575 + 2×100 = 775  
-- ejector system plates: 540×20 / 540×40, guide Ø40, screws 8×M16  
+<a id="casting"></a>
+## 收缩率与设备输入 / Casting assumptions
 
-### 10.5 What the skill should do automatically next time
+**触发**　要从铸件生成型腔、型芯或复查收缩补偿。
 
-1. Build process sheet JSON first (stamping edges / die-cast shrink / clamp / support / vent / cooling)  
-2. Size solids from that JSON only  
-3. Prefer multi-contour extrude; for steps use offset-plane stack  
-4. Assert bbox+volume; never trust feature_count alone  
-5. Keep everything under `<example-workspace>\...`
+1. 先区分加工后成品、铸件和工具工作尺寸。逐方向记录材料状态、温度基准、收缩率分母、百分数口径、余量与公差修正来源。
+2. 不要把外径反算的比例套给全部高度和内孔，也不要依据“型芯”二字自动决定正负号。保留未补偿模型和批准的计算链，反向复核一个外形和一个内形。
+3. 若任务还要求设备核算，确认独立的投影面积依据、投影方向、型腔数、浇道与溢流范围。记录压力及单位。不能由目标载荷倒推面积，再用同一面积证明目标载荷。
 
-## 11. Die-cast mold skeleton assembly (continued)
+**停止条件**　当补偿口径冲突或面积只能反算时，该尺寸或设备核算保留 `HOLD`。不要输出未经验证的设备选型或锁模力结论。
 
-### 11.1 What worked
+[任务依据与尺寸检查](../../../reports/requirements-1.6.1.md)
 
-Created a real assembly from process-calibrated parts:
+<a id="mold"></a>
+## 模架装配与运动 / Mold stack and motion
 
-- File: `<example-workspace>\sw-mold-forming\assemblies\diecast_mold_skeleton.SLDASM`
-- Template: `gb_assembly.asmdot`
-- Components inserted: **18/18**
-- Assembly bbox about **775 × 775 × 487.5 mm** (matches fixed sleeve OD 775 envelope)
+**触发**　需要验证模架的结构、分型面或行程。先列动模、定模、导向、顶出和回位部件，记录每个实例的配置和所属运动组。
 
-Insertion pattern that worked on this machine:
+- 在统一基准上列各板件的起止位置。区分串联叠放、嵌入和避空。出现总高矛盾时先检查台阶、沉槽和真实干涉，不能用外包盒和明细表数量证明装配正确。
+- 将闭合、分开、顶出、复位作为不同核对状态。分别比较受控接触面、穿越关系、允许自由度、运动包络及余量依据。固定骨架只证明该静态位置。
+- 先校对导柱、导套与板件的[实例身份](assembly-debugging-lessons.md#instances)，再看约束和位姿。未给运动、间隙和载荷依据时，不判定实际开合、寿命或设备适用性。
 
-1. `NewDocument(gb_assembly.asmdot)`
-2. Pre-open each part (`OpenDoc6` type=1)
-3. Activate assembly
-4. `AddComponent5(path, 0, "", False, "", x, y, z)` with meters
-5. `ForceRebuild3(False)` + `Extension.SaveAs`
-
-### 11.2 Stack intent (process skeleton, not full manufacturing mate set)
-
-Approximate Z stack used for course-size tokens:
-
-- ejector retainer / push plate / support plate under
-- fixed sleeve + cavity insert + core above
-- 4 guide pillars + 4 bushes at (±200, ±200)
-- 4 ejector pins at (±80, ±80)
-
-This is a **teaching skeleton** to validate envelope and BOM presence, not a fully constrained production mold assembly yet.
-
-### 11.3 Mating status / lesson
-
-Automatic face-picked mates are still brittle:
-
-- cylindrical face picks for concentric pillar/bush often fail silently
-- planar stack coincident picks need reliable face selection / named entities
-
-So for mold assemblies, prefer this order:
-
-1. insert all components at process coordinates (**done, robust**)
-2. fix base component
-3. mate using **explicit named entities or stable selection marks**, not only coordinate face hits
-4. assert component count + assembly bbox envelope against process sheet
-
-### 11.4 Assembly QA checklist
-
-- component count == expected BOM count  
-- every critical part present (sleeve, cavity, core, support, push/retainer, guides, ejectors)  
-- envelope XY ~= fixed sleeve / moldbase class (here 775)  
-- envelope Z spans support/ejector stack + sleeve height  
-- save `.SLDASM` under `<example-workspace>\...` only
-
-## 12. Assembly mating breakthrough and remaining limits
-
-### 12.1 Working mate signature on this install
-
-Face selection:
-
-- `Extension.SelectByRay(x,y,z, dx,dy,dz, radius, 2, append, mark, 0)` works
-- Selected object type `2` = face
-- Can get selection count = 2 reliably
-
-Mate creation:
-
-- `AddMate3(...)` fails: `非选择性的参数`
-- Working call:
-
-```python
-err = VARIANT(VT_BYREF|VT_I4, 0)
-mate = asm.AddMate5(
-    mateType, align, flip,
-    dist, 0.0, 0.0,
-    0.0, 0.0,
-    0.0, 0.0, 0.0,
-    False, False,
-    0, err,   # ErrorStatus byref LAST
-)
-```
-
-Observed:
-
-- returns mate COM object for several stack/guide pairs
-- `err` often comes back as `1` (not 0) — treat as soft warning, verify by rebuild/bbox/BOM rather than trusting err alone
-
-### 12.2 Current constrained skeleton status
-
-File:
-
-- `<example-workspace>\sw-mold-forming\assemblies\diecast_mold_skeleton_constrained.SLDASM`
-
-QA:
-
-- components **18/18** BOM exact
-- envelope **775 × 775 × 487.5 mm**
-- mates applied about **6/8** attempted (support-sleeve, push-support, 4 guide concentric)
-- still hard: retainer face pick sometimes only 1 hit; cavity/core concentric needs better entity targeting
-
-### 12.3 Practical mold-assembly automation order (updated)
-
-1. Process-size all parts and calibrate solids  
-2. Create assembly from `gb_assembly.asmdot`  
-3. Preload parts + `AddComponent5` at process coordinates  
-4. Fix base (fixed sleeve)  
-5. Mate with SelectByRay + AddMate5(byref err)  
-6. QA: BOM count, envelope bbox, optional transform dump  
-7. Only then attempt drawing/BOM export
-
-Do not block the whole mold workflow on perfect mates; envelope+BOM already prove the skeleton is process-consistent.
+**证据边界**　[销套装配实测](../../../reports/tree-1.8.2.md)可借鉴逐实例核查方法，其余模架关系需按本次模型另验。

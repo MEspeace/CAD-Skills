@@ -1,156 +1,50 @@
-# COM 双接口怪癖实战手册（SolidWorks 2024 SP5 单机实证）
+# SolidWorks 接口排错 / COM and .NET Interop
 
-> 来源：2026-10-07 一次完整的「图纸 → 三零件 → 装配体」自动化实战（支座+连杆×2+销轴×2，
-> 两级135°肘节，9/9 配合自动添加成功，三零件体积与理论值偏差 0.000%）。
-> 全部结论在 **同一台机器**（Windows 11 x64，中文版 SW 2024 SP5 32.5.0，Python 3.14 + pywin32）上实证。
-> 其它版本号/语言版本行为可能不同，但排查思路通用。
+[按故障查找](../../manuals.md) · [会话归属和退出](automation-manual.md#session)
 
-## 0. 总原则
+旧 Python 动态绑定案例只用来提出排查假设。先区分本机类型库、C# Interop 与脚本绑定，再查相应版本的参数和返回值。下述做法均有仓库代码或案例可查。
 
-- **动态 IDispatch 不可信**：大量成员报 `找不到成员 (-2147352573)`。用 makepy 生成
-  类型库包装（`sldworks.tlb` → `sldworks_gen.py`）做**早绑定**，行为立刻稳定。
-- 但早绑定也不是银弹：**带 byref 出参的方法**（`OpenDoc6`、`Extension.SaveAs`、
-  `ToolsCheckInterference2` 等）在早绑定下会炸 `int() argument must be ...`，
-  这类必须**回退动态 CDispatch** 调用。两者并存、按方法选用。
-- **属性/方法在同一对象上不稳定**：`GetFeatureCount`、`GetTitle`、`RevisionNumber`、
-  `Volume` 等在动态层是属性、在 tlb 层是方法（或相反）。一律写自适应助手：
+参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
 
-```python
-def pm(obj, name, *args):
-    val = getattr(obj, name)
-    return val(*args) if callable(val) else val
-```
+<a id="interop"></a>
+## 接口不存在、空返回或返回码可疑 / Binding and status
 
-- **接口归属必须查 tlb**，凭记忆会翻车（本机实证）：
-  | API | 真实宿主 |
-  |---|---|
-  | `GetPartBox` | `IPartDoc`（不是 IModelDoc2） |
-  | `GetBodies2` | `IPartDoc` / `IComponent2` |
-  | `GetBox` | `IAssemblyDoc` / IBody2 |
-  | `AddComponent5` / `AddMate3` / `GetComponentCount` | `IAssemblyDoc` |
-  | `CreateArc2` / `InsertAxis2` | `IModelDoc2`（SketchManager 上没有！） |
-  | `GetMathUtility` | `ISldWorks` |
-  | `Volume` | `IMassProperty` propget（`Extension.CreateMassProperty()` 获得） |
+1. 记录本机软件版本、绑定方式、接口全名、活动文档类型与配置、参数实际类型、错误码和警告码。先在隔离副本上做一次可重复的最小调用。
+2. 对照本机接口元数据，确认成员所属接口及其为属性还是方法。检查数组、枚举、可选参数和 `ref/out`。不要将任意异常解释为“另一种调用方式”，更不能自动改跑宏或对有副作用的调用重试。
+3. 为每个调用定义成功条件。`OpenDoc6` 同时看文档对象、错误和警告。`SaveAs3` 还查实际文件。项目中的 `SetSystemValue3` 检查返回码 0，而本机 `AddMate5` 路径还要求返回配合、状态 1 和两个配合实体。不要共享一个真假判断。
+4. 对象为空、会话无响应或单位未知时停止后续写入。保留最后成功步骤、原输入及失败日志。不得清空用户缓存或结束用户进程。
 
-## 1. 草图：圆弧必须走 IModelDoc2.CreateArc2
+[打开与保存](../../../native/Session.cs) · [驱动写入](../../../native/FeaturePlan.cs) · [装配调用](../scripts/tree190/refine182/Mates182.cs)
 
-- `ISketchManager.Create3PointArc(起, 中, 弧上)` 画出的弧**端点不与相邻线段合并**
-  → 轮廓不闭合 → `FeatureExtrusion2` 静默返回 `None`（无任何报错！）。且合并约束
-  `SketchAddConstraints("sgMERGEPOINTS")` 也救不回来。
-- **唯一可靠姿势**：`IModelDoc2.CreateArc2(圆心, 起点, 终点, 方向)`（SketchManager 上
-  没有它；`CreateArc` 是 4 参数数组版，`CreateTangentArc` 只有 6 参数，别背错签名）。
-- **铁律：弧先画，线后画**。CreateArc2 的端点只向"先存在的点"合并；
-  先线后弧同样轮廓不闭合。实测：同一条眼板轮廓，弧先画 → 拉伸成功；线先画 → None。
-- 圆弧方向参数（1=逆时针）在部分场景被忽略，180° 半圆恒走逆时针一侧——
-  用"半圆盘对拼"实验实测凸向，别猜。
+<a id="sketch"></a>
+## 尺寸建错或草图仍欠约束 / Sketch diagnostics
 
-## 2. FeatureExtrusion2 第 21 参是 T0 枚举，不是偏移量
+**症状一**　[矩形试验](../../../reports/1.8.3.md)的智能尺寸曾把宽和高都量成 91 mm。先核量的是哪两个端点及哪条轴，不能只查标注个数或改显示文字。用端点明确指定水平或垂直尺寸，核对 `SpanY` 等实际驱动。原样重开得到 144 × 91 mm。
 
-tlb 真实签名（23 参）：
-`FeatureExtrusion2(Sd, Flip, Dir, T1, T2, D1, D2, Dchk1, Dchk2, Ddir1, Ddir2, Dang1, Dang2,
-OffsetReverse1, OffsetReverse2, TranslateSurface1, TranslateSurface2, Merge, UseFeatScope,
-UseAutoSelect, **T0, StartOffset, FlipStartOffset**)`
+**症状二**　[轮廓试验](../../../reports/tree-1.8.2.md)的自动定义调用返回 0，重开仍欠定义。逐张取得草图状态。对已验证的线弧轮廓，先核实同坐标端点应当重合，再用相对原点的角点 X、Y 和圆弧半径作驱动。坐标为零时查几何关系，避免冗余尺寸。不得用固定约束掩盖自由度。
 
-- T0 = 起始条件枚举（`swStartConditions_e`）：0=草图面（默认），**3=swStartOffset**。
-- 把偏移距离误传进 T0（如 0.0125）会被**静默截断为 0** → 偏移无效、特征照常创建
-  （本机曾因此把耳板拉进已有材料，体积差出一整块耳板）。
-- 本机 **Flip 参数在偏移模式下无效**（翻向被忽略）。要做"反方向偏移拉伸"，
-  用**负偏移**：`StartOffset=-0.030, D1=0.0175` → 实体落在 [-30, -12.5]mm ✓。
+**复查**　检查只读标志、真实系统值、欠约束和过约束。角点长度是绝对值，还要确认角点没有翻到基准另一侧。遇半圆退化时，此处的弧半径定位策略会停止。测试副本只改半径，核弦端、相邻轮廓和设计要求的切向。恢复参数后再次重开。草图状态码不可直接套给装配组件。
 
-## 3. 偏移基准面替代方案（零参考面建模法）
+[位置约束实现](../scripts/tree190/refine182/Explicit.cs) · [草图状态读回](../scripts/tree190/refine182/Restore182.cs)
 
-不要建参考基准面，全部用"起始面偏移"实现远离草图面的凸台：
-- +侧：`T0=3, StartOffset=+12.5mm, D1=17.5mm`
-- −侧：`T0=3, StartOffset=-30mm,  D1=17.5mm`（负偏移，不用 Flip）
-- 孔一律用**外环+内环多轮廓一次拉伸**（如耳板轮廓+Ø18 内圆），零切除特征。
-  注意内环必须严格在外环内部（孔圆超出边界 = 非法轮廓 = None）。
+<a id="extrude"></a>
+## 圆弧不闭合、拉伸为空或切反 / Profiles and end conditions
 
-## 4. 装配
+| 观察到的现象 | 下一步 |
+|---|---|
+| 画得出来，不能生成特征 | 先查编辑的是哪张草图。核端点是否实际合并、弧向、零长段、重线、内外环和自交。单独验证闭合轮廓 |
+| 偏移或深度不对 | 区分起始条件、起始偏移、终止条件、方向和深度。以本机方法签名逐项对照，不能按旧示例的参数序号猜单位 |
+| 切除成功，实体没变化 | 复核草图法向、轮廓选择、目标实体和作用范围。检查体积差及两个端面，区分盲孔、贯穿和双向切除 |
 
-### 4.1 AddComponent5 的前置条件：零件必须先在内存里
+仓库[齿轮代码](../scripts/gear/src/Gear.cs)用 `ISketchManager.CreateArc` 构造圆弧。不要把旧动态接口上的一次失败归纳为所有建模语言必须使用同一个圆弧方法。先用不对称点核对草图坐标到零件坐标的方向。试验失败即停在该特征，保留草图和诊断信息。禁止用凸台冒充切除，或以能看见圆为由判定已开孔。
 
-零件文件**未打开**时 `AddComponent5` **静默失败**（返回 None、组件数 0，中文/英文路径无关，
-ConfigOption 组合无关）。正确顺序：
+[拉伸与切除实参](../scripts/five/src/Ops.cs) · [孔板建模](../scripts/plate/src/Part.cs)
 
-```python
-sw.OpenDoc6(part_path, 1, 0, "", errs, warns)   # 先打开
-asm.AddComponent5(part_path, 0, "", False, "", x, y, z)  # 再插入 → count=1 ✓
-```
+<a id="selection"></a>
+## 插入失败或配合选择了错误实例 / Component context
 
-### 4.2 摆位：IMathUtility.ComposeTransform 的向量是"列"
+- **插入失败**　先核对路径、引用配置和零件是否已加载。本项目在已打开的零件文档上取文件名和活动配置，再调用 `AddComponent5`。返回空对象即停止。不能据此假定其他版本有相同前置条件。
+- **零件里选中，装配里失效**　核对目标实例路径、抑制和解析状态。按几何条件定位唯一接触面，用 `GetCorrespondingEntity` 转到对应装配实例。重建后重新取面，禁止沿用旧选择或仅凭界面名称选第一个。
+- **配合求解不对**　清空选择，按当前操作要求设置选择标记与追加方式，确认两次选择都成功。建配合后清空选择，读回配合类型、双方实体和位姿。多解或目标为空时保留 `HOLD`。
 
-`ComposeTransform(XVec, YVec, ZVec, TransVec, Scale)` 的 X/Y/Z 是旋转矩阵的**三列**
-（= 局部轴在全局坐标的像），不是行！传错会得到转置旋转（绕同轴反角），bbox 一看便知。
-向量参数要传 **IMathVector 对象**（`mu.CreateVector(VT_ARRAY|VT_R8 数组)`），不是裸数组；
-裸数组传进去会被静默错拆（16 元数组里的平移跑到天边）。
-
-```python
-mu = sw.GetMathUtility()
-V8 = lambda l: VARIANT(VT_ARRAY | VT_R8, [float(x) for x in l])
-vec = lambda l: mu.CreateVector(V8(l))
-mt = mu.ComposeTransform(vec([c,-s,0]), vec([s,c,0]), vec([0,0,1]), vec([0, 0.115, 0]), 1.0)
-comp.Transform2 = mt   # 然后必须 ForceRebuild3(False)
-```
-
-摆位后**用装配体 bbox 做位姿硬校验**（手算期望 bbox，逐项 ±2mm 断言）。
-读回 `Transform2.ArrayData` 的布局是 `[R(9), T(3), 1,0,0,0]`（平移在下标 9..11），
-与输入布局不同，别拿它直接做格式推断。
-
-### 4.3 配合：IComponent2.FeatureByName + IFeature.Select2，绕开 SelectByID2
-
-装配上下文里 `SelectByID2("前视基准面@支座-1", "PLANE", ...)` **返回 False 且选不中**
-（本机实证，实例名、类型字符串 PLANE/AXIS/EXTPLANE/DATUMAXIS 全试过）。
-可靠姿势——组件内按名取特征再选中：
-
-```python
-f = IComponent2.FeatureByName("基准轴1")   # 基准面/基准轴/原点都是特征
-f.Select2(False, 0)                        # 第一实体
-f2.Select2(True, 0)                        # 追加第二实体
-asm.AddMate3(1, 0, False, 0,0,0,0,0,0,0,0, False)  # 1=同心；0=重合（12参签名）
-```
-
-装配体自身的基准面用动态特征树按名遍历（早绑定 IModelDoc2 没有 FeatureByName）。
-命中选面（`SelectByID2("", "FACE", x,y,z, ...)`）在装配上下文**可用**，但返回值不可信，
-要读 `SelectionManager.GetSelectedObjectCount2(-1)` 确认，并用
-`GetSelectedObject6(cnt,-1).GetComponent().Name2` 验证归属组件。
-
-本机实证 9/9 配合一次通过：3 个基准面重合（锁支座）+ 4 个基准轴同心 + 2 个销头端面重合。
-
-### 4.4 零件内先建基准轴
-
-建模时选中孔的圆柱面 → `IModelDoc2.InsertAxis2(True)`（**返回 bool 不是特征**！）
-→ 新轴名靠动态遍历特征树找 `GetTypeName2 == "RefAxis"` 的最后一个。
-这些轴就是装配同心配合的稳定命名实体。
-
-## 5. 视图与截图
-
-- `ShowNamedView2(名字, **视图ID**)`：第二个参数传 **-1 视图根本不切换**（截图三张一模一样
-  的坑）。正确：等轴测=7、前视=1、上视=5、右视=4；中文版名字用 "*等轴测" "*前视" "*上视" "*右视"。
-- 截图前必须 `sw.ActivateDoc3(装配体标题)`——`Extension.SaveAs(png)` 导出的是**活动窗口**
-  文档，不是你手里引用的文档对象。本机曾把装配截图存成了最后打开的零件。
-- PNG/BMP 导出：`doc.Extension.SaveAs(path, 0, 1, VARIANT(VT_DISPATCH,None), errs, warns)`
-  （动态调用 + byref 出参 + ExportData 占位 null VARIANT，三者缺一不可）。
-
-## 6. 杂项硬经验
-
-- `GetPartBox(NoConversion)`：**True = 恒定 SI 米**；False 会跟随文档单位
-  （不同文档单位不同 → 同一数值一会儿米一会儿毫米）。断言一律用 True。
-- 体积：`doc.Extension.CreateMassProperty()` → `mp.Volume`（propget）。
-  备选 `IPartDoc.GetBodies2(-1,True)` → `IBody2.Volume`。
-- 干涉：`asm.ToolsCheckInterference2(0, None, False)` 返回 `(None, None)` = 未报告干涉。
-- **窗口纪律**：每次 `NewDocument` 失败/脚本崩溃都会留窗。脚本必须
-  「建完即存、存完即截、截完即关」（`sw.CloseDoc(title)`），全程最多 1~2 个窗口。
-  残留窗用 `ActiveDoc` 循环 CloseDoc 清空。
-- 早绑定包装生成：`makepy.main()` + tlb 文件路径（SW 装在非 C 盘时注册表里可能没登记
-  typelib 版本，EnsureModule 会报"库没有注册"，直接拿 tlb 文件生成再 import 最稳）。
-- 模板：`C:\ProgramData\SolidWorks\SOLIDWORKS 2024\templates\gb_part.prtdot` /
-  `gb_assembly.asmdot`。
-
-## 7. 排查套路（比结论更重要）
-
-1. **报 None 先怀疑轮廓/几何合法性**，别怀疑 COM：单独画最小轮廓复现。
-2. **变量隔离矩阵**：位置×轮廓×参数逐项开关，8 组对照一轮定位（本机定位弧合并问题只花了 8 次）。
-3. **行为实验替代文档**：半圆盘对拼测弧向、平移校准测变换布局、bbox 测摆位——数值会骗人，
-   几何实验不会。
-4. **接口归属查 tlb**：`grep "def XXX" sldworks_gen.py` 再 `awk` 找所属 class，比全网搜快。
-5. 体积/包围盒/特征树三重断言：体积查"材质多少"，bbox 查"在哪"，特征树查"留了什么垃圾"。
+[插入实例](../scripts/tree190/Assemble.cs) · [接触面和选择集](../scripts/tree190/refine182/Mates182.cs) · [识别实例互换](assembly-debugging-lessons.md#instances)

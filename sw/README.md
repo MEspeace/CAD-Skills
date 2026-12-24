@@ -4,6 +4,20 @@
 
 [sw-designer](sw-designer/SKILL.md) 负责确定基准、特征顺序、驱动尺寸和装配关系。[solidworks-automation](solidworks-automation/SKILL.md) 调用本机软件，把方案建成可修改的文件，保存、重开并核对实际响应。
 
+## 按问题查手册 / Look up a task
+
+[中英文主题目录](manuals.md)按设计、建模、接口、装配、图纸反建和模具分组。需要某一项时才读取相应小节。用已安装的入口查询，不会启动 SolidWorks。首次使用新命令前，请从包含本页的版本安装。
+
+```powershell
+$run = "$HOME\.agents\skills\solidworks-automation\run.cmd"
+& $run manual --find 配合
+& $run manual instances
+```
+
+上例先查目录，再读“同规格零件错位”。Claude Code 把 `.agents` 改成 `.claude`。只有源码时，可在仓库根目录运行 `python sw/manual.py instances`。省略主题会列出目录，指定不存在的主题会报错。
+
+Choose a topic from the [index](manuals.md), or search with `manual --find mates`. Use `manual instances` to read the repeated-component check. It reads local documentation only. The separate `tree` command below performs native reconstruction.
+
 ## 选择输入
 
 - **有尺寸。** 先按[任务输入格式](../docs/INPUT.md)整理要求，检查单位、孔距和剩余壁厚。

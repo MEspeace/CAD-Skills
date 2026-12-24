@@ -25,7 +25,7 @@ def main():
         env.update(AUTOCAD_CORE=str(Path(apps['autocad'])/'accoreconsole.exe'),
                    CAD180_DLL=str(cad/'native/build/CadReview14.dll'))
     if apps['solidworks']:env['SOLIDWORKS_INSTALL']=apps['solidworks']
-    ops={'review':cad/'review.py','draw':cad/'scripts/cad.py','preview':cad/'scripts/preview.py',
+    ops={'manual':suite/'sw/manual.py','review':cad/'review.py','draw':cad/'scripts/cad.py','preview':cad/'scripts/preview.py',
          'plan':suite/'cad/cad-plan-2d/scripts/project.py','mcp':cad/'scripts/mcp180.py',
          'refine':sw/'tree190/refine182/upgrade182.py','test':suite/'tests/test_review_optin.py'}
     action=sys.argv[1] if len(sys.argv)>1 else 'status'
@@ -71,7 +71,7 @@ def main():
             if not apps['autocad']:raise SystemExit('AutoCAD bridge not installed.')
             args+=['--dll',env['CAD180_DLL']]
     else:
-        raise SystemExit('Choose status, sample, review, plan, draw, preview, tree, refine, studio, test, mcp or python')
+        raise SystemExit('Choose status, sample, manual, review, plan, draw, preview, tree, refine, studio, test, mcp or python')
     return subprocess.call([str(x) for x in cmd+args],env=env)
 
 if __name__=='__main__':raise SystemExit(main())

@@ -1,95 +1,68 @@
-# SolidWorks Assembly Debugging Lessons
+# 装配排错 / Assembly diagnostics
 
-This note records lessons learned from a SolidWorks automation task involving a
-round-base clevis support, two clevis-link components, and two pin components.
-Use it to improve future CAD automation runs and to avoid repeating the same
-assembly mistakes.
+[问题索引](../../manuals.md) · [配合恢复适用范围](../scripts/tree190/refine182/README.md)
 
-## Core Lessons
+先确定要验证静态摆位、配合关系还是运动。三者分别给结论。每次更新后都要核对实际文档与实例。
 
-1. Do not trust a single numeric check when the task is driven by a drawing.
-   A transform can report coincident points while the standard view still shows
-   an obviously wrong assembly. Always compare rendered views against the
-   supplied front/top/side/isometric references.
+参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
 
-2. Read the target assembly as an assembly, not as isolated parts.
-   The drawing required:
-   - one base support part,
-   - two instances of the clevis-link part,
-   - two instances of the pin part,
-   - one pin between the support and first link,
-   - one pin between the two link parts.
+<a id="placement"></a>
+## 孔心重合，零件仍装反 / Placement
 
-3. Detect repeated parts from the drawing.
-   If a drawing shows the same forked link shape at the head and at the support
-   side, instantiate the same part twice. Do not replace a missing repeated link
-   with only an extra pin.
+**触发**　局部孔心正确，回到总装或换视图后位置异常。
 
-4. Validate component transforms using each component's actual assembly
-   transform. The support inserted at `(0,0,0)` did not leave its hole center at
-   the assumed world coordinate. The robust pattern is:
-   - transform the support's local hole center into assembly coordinates,
-   - use that actual point as the target for the mating link and pin,
-   - transform the first link's fork-end hole center into assembly coordinates,
-   - use that actual point as the target for the second link and second pin.
+1. 先列零件坐标、父装配坐标、总装坐标和工程图坐标。确认接口返回的变换相对于哪一级，避免对子装配重复施加父级变换。
+2. 取局部基准点、孔轴和一个不对称见证点。位置随刚体旋转和平移变换，轴向不加平移。实际放置后重新读取变换，核尺度、手性、轴向及有符号端面偏距。
+3. 沿轴向和侧向分别看接触面。孔同心仍可能压错侧或翻转。与批准的实例位置逐项比较，不能仅靠包围盒、质量或单个视图。
 
-5. Screenshots are part of the validation loop.
-   Generate and inspect at least:
-   - isometric view after inserting the base support,
-   - isometric view after inserting the first link,
-   - isometric view after inserting pins and repeated link(s),
-   - top view,
-   - front view.
+**失败案例**　[同轴装配试验](../../../reports/sw-1.6.0.md)初次约束已满秩，距离方向仍造成 0.2 mm 错位。缺乏唯一基准时记 `HOLD`。
 
-6. For coursework or audit-style deliverables, replay modeling steps.
-   Teachers often expect screenshots while modeling, not just final part images.
-   Generate coarse but meaningful process screenshots:
-   - each major boss/extrude,
-   - each major cut,
-   - hole creation,
-   - assembly insertion and view checks.
+[候选树的平移摆位](../scripts/tree190/Assemble.cs) · [独立位姿检查](../scripts/tree190/placement190.py)
 
-## Assembly Validation Checklist
+<a id="mates"></a>
+## 从固定摆位到原生配合 / Mates and mobility
 
-Before claiming the assembly is finished:
+**适用**　有可信单底板、销、隔套候选，接触对唯一。先核源实体相交、轴线、端面和预期运动。其他机构只借鉴核对方法。
 
-- [ ] Compare the generated isometric view with the drawing's isometric view.
-- [ ] Compare front/top/side relationships with the drawing, not only one view.
-- [ ] Count repeated components in the drawing and in the assembly tree.
-- [ ] Confirm each pin passes through a visible hole pair.
-- [ ] Confirm fork/single-ear relationships are nested correctly.
-- [ ] Confirm no part is floating in space in any standard view.
-- [ ] Confirm screenshots in the Word/process document are regenerated after
-      assembly corrections.
-- [ ] Close SolidWorks after automation to avoid many stale windows.
+- `tree` 的刚性摆位可作参照。做 `refine` 时底板固定，释放待配合的销套。以轴线和半径确认孔与销、销与隔套，以端面确认隔套与板面、隔套与销头。目标面不唯一即停。
+- 求解后逐项读回类型、引用双方、固定状态和位置。保留所需转动自由度。静态试验采用的锁转条件不得自动用于运动件。冗余、矛盾或过约束时回到最后一次有效状态。
+- 在授权副本扰动一个驱动并重建。检查预期移动的实例和不应移动的工位，再复原。
 
-## Robust Transform Pattern
+**实测**　[两套装配](../../../reports/tree-1.8.2.md)分别恢复 8 和 12 个配合。首个隔套增高 1 mm 时，对应销上移 1 mm，其余工位未动。这是受控样例的响应，不能由 STEP 推断任意运动关系。
 
-Use actual transformed points rather than assumed world coordinates:
+[约束与求解实现](../scripts/tree190/refine182/Mates182.cs)
 
-```csharp
-double[] supportHole = TransformPoint(support, 0.0, 0.115, 0.0);
-SetLinkTransform(firstLink, 135.0, supportHole);
-SetPinTransform(supportPin, supportHole);
+<a id="instances"></a>
+## 同规格零件错位 / Repeated occurrences
 
-double[] firstLinkForkHole = TransformPoint(firstLink, 0.075, 0.025, 0.025);
-SetLinkTransform(secondLink, 180.0, firstLinkForkHole);
-SetPinTransform(linkToLinkPin, firstLinkForkHole);
-```
+**触发**　零件清单和配合数量正确，但怀疑装错工位、漏装或重复安装。
 
-Then inspect rendered screenshots. If the drawing shows a different angle,
-adjust the second link angle and regenerate screenshots.
+1. 从原始装配或批准清单建立实例表。每行给出父路径、实例标识、引用文件及配置、工位基准、应配对象和预期姿态。两个位置用同一零件时保留两行。
+2. 在重开后的总装中逐行查实例。检查抑制状态、实际世界位置、轴向和相邻件。对比引用关系，再做实体干涉和接触核查。不能按文件名、直径或同轴关系任意互换。
+3. **反例**　[Pair 试件](../../../reports/tree-1.8.2.md)调换同规格销套后，8 个配合仍可求解，实体几何集合不变。按实例身份发现 4 个错位，结论为 `HOLD`。
 
-## Privacy and Repository Hygiene
+**另查内层干涉**　[轴套试验](../../../reports/sw-1.5.9.md)把共享销径从 6 mm 改为 7.2 mm 后检出 16 对干涉。只看截图无法排除内部相交。用已知相交的副本检查检测链，未执行、空返回与确认无干涉应分开记录。没有批准的工位依据时列出多解，不自动指定正确装法。
 
-Do not commit generated coursework files unless explicitly requested:
+<a id="warnings"></a>
+## 搬移后首次重开告警 / Reopen warnings
 
-- `.SLDPRT`, `.SLDASM`, `.SLDDRW`
-- generated Word documents,
-- screenshots containing private coursework paths,
-- temporary SolidWorks lock files,
-- compiled `.exe` files,
-- credentials or GitHub tokens.
+**触发**　出现需重建警告、丢失引用、配置回退或图纸仍显示旧状态。
 
-Keep reusable source code and lessons in the repository; keep user deliverables
-in the user's course folder.
+1. 在原始结果上记录打开错误、警告位及文档路径。按当前软件版本和接口枚举解释，不能对所有非零返回做相同处理。
+2. 保留原件。核对副本内的外部引用与活动配置，先定位缺件、抑制件或跨目录同名件。按依赖顺序重建子件，再重建顶层装配和图纸。
+3. 保存副本并在独立会话重开。先开图纸查路径与视图，再开装配查待重建标记、配合、实例位姿和实体变化。未清除或原因不明时保留 `HOLD`，不要循环重建到提示消失。
+
+**实测**　[GT2 带轮](../../../reports/sw-1.6.0.md)及[销套装配](../../../reports/tree-1.8.2.md)曾出现 32 号警告。本机案例通过隔离重建再复查。不可忽略首次警告，也不可把这一步当作通用修复。
+
+<a id="hatch"></a>
+## 相邻零件剖面线 / Assembly hatching
+
+**适用**　装配剖视中实体分界不清、填充漏区或 DXF 与 PDF 显示不同。
+
+- 按源实体和剖切面确定每个实例的材料区域。用面积、边界、半径及位置确认对应关系。重建后重新获取面。不得按返回顺序认领剖面区域。
+- 核项目对不剖件、相邻件和同一零件分离区域的要求。检查材料边界、孔腔留白、剖面线方向与间距。局部剖切还要按深度独立检查被保留的后缘。
+- 读回原生设置，另查 DXF 实际图案线方向与 PDF 纸面方向。仿射变换、材质默认填充和视图旋转可能使三者不同。
+
+**失败案例**　[简化轴承试验](../../../reports/sw-1.6.0.md)中原生打印与交换图结果不同。轴测椭圆在 DXF 中被拟合成圆弧，保留原导出的 `HOLD` 并单独核验修正副本。不要把该试件的角度和间距当成统一标准。
+
+[逐件剖线实现](../../v160/Hatch160.cs)

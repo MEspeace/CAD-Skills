@@ -11,6 +11,14 @@ metadata:
 
 按已确认的机械任务建模、重建、保存和复验。尚未确定特征顺序、尺寸依赖或装配意图时，先用 [sw-designer](../sw-designer/SKILL.md) 整理依据。
 
+## 按需查阅 / On demand
+
+助手只取当前问题对应的一节。用 `run.cmd manual 主题` 或仓库根目录的 `python sw/manual.py 主题`。不确定时查[主题索引](../manuals.md)或 `manual --find 关键词`。不要预读全部手册。
+
+`session` 会话、`step` 反建、`sketch` 欠约束、`instances` 工位、`views` 图纸、`mold` 模具。
+
+Read one section at a time. `manual tree` reads guidance. The separate `tree` action runs SolidWorks.
+
 ## 任务分流 / Choose a starting point
 
 - **新建零件**　按[零件建模](scripts/five/README.md)、[四孔板](scripts/plate/README.md)或[参数化齿轮](scripts/gear/使用说明.md)选择适用流程。固定齿形样件只作对照。
