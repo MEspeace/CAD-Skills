@@ -2,7 +2,15 @@
 
 [首页](../README.md) · [English](FLANGE_EN.md) · [安装](INSTALL.md) · [CN-M 离线规则卡](../cad/cad-plan-2d/references/profiles/CN-M.md)
 
-目标是交付一个能改尺寸的 SolidWorks 零件和一张 A3 横式零件图。FL001 是教学用的普通机械连接法兰，外径、孔位和厚度取自下面的任务书。本例只指定制图规则，没有指定管法兰系列、压力等级或密封面。
+## 你会得到什么
+
+一个带可编辑特征树的 SolidWorks 零件、STEP 文件和一张 A3 横式连接法兰图。最终零件图交付 DWG 和 PDF。关联的 SolidWorks 工程图和投影检查页另存，供核对模型。
+
+FL001 是教学用机械连接法兰。外径、孔位和厚度取自任务书。示例采用中国机械制图规则，未指定管法兰系列、压力等级或密封面。
+
+## 需要什么软件
+
+在 Windows x64 上安装并登录 Codex 或 Claude Code，按[安装指南](INSTALL.md)安装 CAD Skills。请自备 SolidWorks 和 AutoCAD。示例使用仿宋和 ISOCPEUR 字体，安装器可准备 Python 和用于检查 PDF 的 Poppler。
 
 ![FL001 从 AutoCAD 实际打印的 A3 评审图](flange-a3.png)
 

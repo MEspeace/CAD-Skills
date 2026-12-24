@@ -28,11 +28,11 @@ For a project install, specify an existing directory and start your assistant th
 |---|---|
 | Python | Locates a working 64-bit Python 3.11–3.14 or provisions a SHA-256-verified copy of CPython 3.12.10 from NuGet |
 | Libraries | Installs DXF, geometry, STEP and numerical packages into an isolated environment. Attempts IFC on Python 3.12 and retains core capabilities if IFC is unavailable |
-| Engineering Tokens | Installs the shared library, review engine and observation checks alongside the six skills |
+| Engineering Tokens | Links drawing entities and dimensions to source files and revisions. Installs the shared library and review scripts with all six skills and checks AI responses locally |
 | PDF tools | Probes `pdfinfo`, `pdftotext` and `pdftoppm` and installs a verified Windows Poppler build when missing |
 | AutoCAD | Checks the 24.x host series, Core Console and managed libraries. Builds the .NET Framework bridge, tested on AutoCAD 2024 |
 | SolidWorks | Checks the host and both Interop libraries. Builds model, assembly, native reader, tree and parameter tools, tested on SolidWorks 2025 |
-| Verification | Creates a new DXF, reads four dimensions, verifies the engineering ledger and AI tasks, then registers entries |
+| Verification | Creates a new DXF, reads four dimensions, checks Engineering Token records and AI review tasks, then registers entries |
 
 Commercial applications, licenses, fonts and company templates come from your organization. Missing applications are skipped. Compilation failures leave the previous active version in place. See [Autodesk runtime compatibility](https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-Customization/files/GUID-A6C680F2-DE2E-418A-A182-E4884073338A.htm) for newer .NET hosts.
 
@@ -48,7 +48,7 @@ $run = "$HOME\.agents\skills\cad-draw-2d\run.cmd"
 
 For Claude Code only, use `.claude` instead of `.agents` and add `-Client claude` to the check command. For a project, use its root instead of `$HOME` and supply the same `-Project` path to setup. Use a fresh directory for each drawing.
 
-The expected plate measures 140 × 88 mm with a Ø34 mm central bore. `ROUNDTRIP_OK` in `audit.json` confirms file readback. The assistant inspects `review181/visual.json`. A standalone run stays `PENDING` until AI observations arrive. Checks without model, brief or print evidence can remain on `HOLD`. See the [review guide](../cad/cad-draw-2d/references/review181.md) for authorization and optional human checklists.
+The expected plate measures 140 × 88 mm with a Ø34 mm central bore. `ROUNDTRIP_OK` in `audit.json` confirms file readback. The assistant inspects `review181/visual.json`. A standalone run stays `PENDING` until AI review results arrive. Checks without model, brief or print evidence can remain on `HOLD`. See the [review guide](../cad/cad-draw-2d/references/review181.md) for authorization and optional human checklists.
 
 ```powershell
 & $run review --help

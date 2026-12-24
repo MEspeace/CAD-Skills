@@ -610,6 +610,7 @@ sw/solidworks-automation/references/mechanical/detail158.md
 sw/solidworks-automation/references/mechanical/editions.json
 sw/solidworks-automation/references/mechanical/reconstruction157.md
 sw/solidworks-automation/references/mechanical/verification156.md
+sw/solidworks-automation/references/workflow-history.md
 sw/solidworks-automation/review.py
 sw/solidworks-automation/scripts/engineering-tokens/ReadEt.cs
 sw/solidworks-automation/scripts/engineering-tokens/build.ps1
@@ -689,6 +690,7 @@ sw/sw-designer/references/mechanical/editions.json
 sw/sw-designer/references/mechanical/reconstruction157.md
 sw/sw-designer/references/mechanical/verification156.md
 sw/sw-designer/references/parametric-gear.md
+sw/sw-designer/references/workflow-history.md
 sw/sw-designer/review.py
 sw/v154/tools/Run154.ps1
 sw/v154/tools/build.ps1

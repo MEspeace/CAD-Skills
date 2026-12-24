@@ -2,11 +2,11 @@
 
 [中文](README.md) · [Review workflow](cad-draw-2d/references/review181.md) · [Projection and recovery](cad-draw-2d/references/review182.md) · [Portable setup](docs/SETUP.md)
 
-From the complete ZIP, double-click `Install.cmd` one level above this folder. The four CAD skills cover the project brief, sheet and view design, DXF output and native AutoCAD operations. They share the same review engine as the two SolidWorks skills.
+Double-click `Install.cmd` in the repository root. Tell your assistant what to draw, which model or drawing to use and what files to return. The CAD skills plan views, lay out sheets, draw and read back the result. Native DWG work requires a compatible AutoCAD installation.
 
 ![Offset section of an original flanged housing, plotted from AutoCAD](docs/images/offset.png)
 
-*The housing measures 150.25 × 90 mm in plan. The left view carries dimensions, feature controls and the cutting path. The right view shows the offset section. Tolerances are synthetic test values.*
+*The left view shows the dimensions, feature control frames and cutting path. The offset section is on the right. The tolerances are test values.*
 
 ## Choose a workflow
 
@@ -18,11 +18,11 @@ From the complete ZIP, double-click `Install.cmd` one level above this folder. T
 | [cad-draw-2d](cad-draw-2d/SKILL.md) | Turn a JSON job into DXF, verify dimensions and layers, render SVG | Basic Python environment |
 | [Advanced drawing workflow](cad-draw-2d/references/manual.en.md) | Propose STEP sections, add native tolerance frames and hierarchical parts lists, reopen DWG and plot | Advanced Python environment. Native output also requires Windows and AutoCAD 2024 |
 
-The [14 detailed bilingual cards](cad-plan-2d/references/index.md) cover mechanical and architectural work for China, ISO, European EN, Germany, the UK, the US and Japan. Native tolerance frame and parts list tests cover **CN-M, millimetres and landscape A3**. EN-A, DE-A and UK-A require project-specific edition review. See the [English profile guide](cad-plan-2d/references/guide.en.md) and the [28-sheet regional drawing test](docs/REGIONS.md).
+The [bilingual profiles](cad-plan-2d/references/index.md) cover mechanical and architectural work for China, ISO, European EN, Germany, the UK, the US and Japan. Native tolerance frame and parts list tests cover **CN-M, millimetres and landscape A3**. EN-A, DE-A and UK-A require project-specific edition review. See the [English profile guide](cad-plan-2d/references/guide.en.md) and the [regional plot checks](docs/REGIONS.md).
 
 ## First drawing
 
-Open a new session and ask the assistant to use `cad-draw-2d` to draw the bundled plate, read it back and report any missing evidence. The center bore should measure 34 mm.
+Open a new session and ask the assistant to use `cad-draw-2d` to draw the bundled plate, read it back and report any missing evidence. Compare the measured bore diameter with the sample input.
 
 ```powershell
 $run = "$HOME\.agents\skills\cad-draw-2d\run.cmd"
@@ -34,15 +34,14 @@ For Claude Code, use `.claude` in place of `.agents`. The sample generates DXF g
 
 ## Drawing checks
 
-- [Independent outline checks](cad-draw-2d/references/outline.md) compare visible STEP edges before export and after reopening. Basic drawings can carry independent references. Unwitnessed geometry remains unverified.
-
-- Match dimensions by stable entity ID and reopened handle. Check the numeric measurement, displayed number, dimension block and scale independently. A stale label or a pair of swapped labels is detectable.
-- Preserve a separate CONFIG column throughout a hierarchical parts list. Compare cells against the supplied source rows, including continuation sheets.
-- Support local paths containing Chinese characters and spaces. Add dependency checks, installers and reproducible examples.
+- **Are the edges behind each opening visible?** Compare the section with the STEP solid. Check that hatching stops at each bore. Without a model, supply an [independent outline](cad-draw-2d/references/outline.md). `HOLD` marks a check that still needs evidence.
+- **Does the dimension match the geometry?** Reopen the drawing and compare the measured value, label and scale. Look for edited text and swapped labels.
+- **Do identical part names refer to different configurations?** Match each `CONFIG` entry against the assembly list. Follow the columns onto continuation sheets and check names and quantities.
+- **Can you tell hidden lines from visible edges on paper?** Compare the plot with the DWG. Look for lost dash gaps, crossing leaders and obscured text.
 
 ![Bench assembly and a parts list with separate configuration fields](docs/images/assembly.png)
 
-Two supports share a part name and use Default and Rev-B configurations. See the [continuation page](docs/images/continuation.png), [aligned section](docs/images/aligned.png) and [six injected-error cases](docs/VERIFICATION.md). These are plots from original fixtures built by the [sample generator](examples/generate.py).
+Two supports share a part name and use Default and Rev-B configurations. See the [continuation page](docs/images/continuation.png), [aligned section](docs/images/aligned.png) and [injected-error tests](docs/VERIFICATION.md). These are plots from original fixtures built by the [sample generator](examples/generate.py).
 
 ### Reference material
 
@@ -56,42 +55,56 @@ The project brief determines tolerances, functional datums, manufacturing dimens
 <details>
 <summary>More topics</summary>
 
-- [预设 / Preset](cad-draw-2d/references/startup171.json)
-- [图纸目录 / Sheet register](cad-draw-2d/references/project171.json)
-- [原文校核 / Original brief](cad-draw-2d/references/intent170.md)
-- [图模校核 / Projection audit](cad-draw-2d/references/projection170.md)
-- [1.6.3 斜向选视 / Inclined views](cad-draw-2d/references/inclined163.md)
-- [原面防漏 / Coverage](cad-draw-2d/references/coverage163.md)
-- [斜槽与凸台 / Slots and bosses](cad-draw-2d/references/shape163.md)
-- [1.6.2 多向孔位 / Hole locations](cad-draw-2d/references/bore162.md)
-- [跨页标注 / Dimension ownership](cad-draw-2d/references/ownership162.md)
-- [工序与装夹 / Operation drawings](cad-draw-2d/references/process162.md)
-- [1.6.1 选图与原生尺寸 / View selection](cad-draw-2d/references/expression161.md)
-- [尺寸链 / Dimension chains](cad-draw-2d/references/chain161.md)
-- [文字出图 / Plate inputs](cad-draw-2d/references/brief161.md)
-- [技术要求 / Technical notes](cad-draw-2d/references/requirements161.md)
-- [1.6.0 孔段与加工尺寸 / Machining coordinates](cad-draw-2d/references/production160.md)
-- [逐面补证 / Surface evidence](cad-draw-2d/references/size160.md)
-- [共切轮廓 / Tangent outlines](cad-draw-2d/references/gap160.md)
-- [1.5.9 多区域排版 / Multiple details](cad-draw-2d/references/multi159.md)
-- [加工尺寸 / Machining evidence](cad-draw-2d/references/size159.md)
-- [长轴断裂 / Broken shafts](cad-draw-2d/references/shaft159.md)
-- [1.5.8 局部剖视、放大与标注 / Indexed detail views and annotation layout](cad-draw-2d/references/local158.md)
-- [1.5.7 阶梯剖与独立验收 / Offset sections](cad-draw-2d/references/offset157.md)
-- [程序入口 / Commands](cad-draw-2d/references/run157.md)
-- [三向尺寸与曲面 / Feature evidence](cad-draw-2d/references/size157.md)
-- [Mechanical parts and independent section verification](cad-draw-2d/references/review156.md)
-- [Run 1.5.6](cad-draw-2d/references/run156.md)
-- [Machining, membrane, anchorage and service checks](cad-draw-2d/references/coord154.md)
-- [Bores, common material and junction details](cad-draw-2d/references/measured153.md)
-- [Process, section and building views](cad-draw-2d/references/detailed152.md)
-- [Detailed drafting](cad-draw-2d/references/production.md)
-- [Automated drafting and edge checks](cad-draw-2d/references/drafting.md)
-- [Single-sheet inference](cad-draw-2d/references/single.md)
-- [Partial recovery](cad-draw-2d/references/partial.md)
-- [Empty detail and section recovery](cad-draw-2d/references/intent.md)
-- [On-demand raw models](cad-draw-2d/references/raw.md)
-- [3D references and repair](cad-draw-2d/references/repair.md)
+#### Views and sections
+
+- [Set sheet and title block defaults](cad-draw-2d/references/startup171.json)
+- [Create a sheet register](cad-draw-2d/references/project171.json)
+- [Check projections against the model](cad-draw-2d/references/projection170.md)
+- [Select views and native dimensions](cad-draw-2d/references/expression161.md)
+- [Choose an inclined view](cad-draw-2d/references/inclined163.md)
+- [Show true slot and boss geometry](cad-draw-2d/references/shape163.md)
+- [Verify offset sections](cad-draw-2d/references/offset157.md)
+- [Run a multi-plane section check](cad-draw-2d/references/run157.md)
+- [Check full sections and edges behind the cut](cad-draw-2d/references/review156.md)
+- [Draft from a single solid](cad-draw-2d/references/run156.md)
+- [Place local sections, details and leaders](cad-draw-2d/references/local158.md)
+- [Fit several details on a sheet](cad-draw-2d/references/multi159.md)
+- [Use a break in a long shaft](cad-draw-2d/references/shaft159.md)
+- [Look for omitted edges](cad-draw-2d/references/drafting.md)
+
+#### Dimensions
+
+- [Start a plate from dimensions](cad-draw-2d/references/brief161.md)
+- [Compare dimensions with the brief](cad-draw-2d/references/intent170.md)
+- [Choose a dimension chain](cad-draw-2d/references/chain161.md)
+- [Locate bores on multiple axes](cad-draw-2d/references/bore162.md)
+- [Find repeated dimensions across views and sheets](cad-draw-2d/references/ownership162.md)
+- [Find faces still awaiting checks](cad-draw-2d/references/coverage163.md)
+- [Check bore segments and machining coordinates](cad-draw-2d/references/production160.md)
+- [Trace dimensions to individual faces](cad-draw-2d/references/size160.md)
+- [Check the basis for manufacturing dimensions](cad-draw-2d/references/size159.md)
+- [Verify dimensions on multiple axes and curved faces](cad-draw-2d/references/size157.md)
+- [Check technical requirements](cad-draw-2d/references/requirements161.md)
+- [Check operations against the supplied process plan](cad-draw-2d/references/process162.md)
+
+#### Assemblies
+
+- [Check bore axes and overlapping components](cad-draw-2d/references/measured153.md)
+- [Plan assembly sections](cad-draw-2d/references/detailed152.md)
+- [Check assembly drawing details](cad-draw-2d/references/production.md)
+
+#### Repair existing drawings
+
+- [Assess a single damaged sheet](cad-draw-2d/references/single.md)
+- [Recover an empty detail or section](cad-draw-2d/references/intent.md)
+- [Match views to a source model](cad-draw-2d/references/raw.md)
+- [Check gaps in tangent outlines](cad-draw-2d/references/gap160.md)
+- [Verify a repaired copy against a 3D reference](cad-draw-2d/references/repair.md)
+
+#### Architectural drawings
+
+- [Distinguish similar floors and cut heights](cad-draw-2d/references/partial.md)
+- [Check waterproofing, anchors and service coordination](cad-draw-2d/references/coord154.md)
 
 </details>
 

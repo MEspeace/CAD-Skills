@@ -7,7 +7,7 @@
 ## 选择输入
 
 - **有尺寸。** 先按[任务输入格式](../docs/INPUT.md)整理要求，检查单位、孔距和剩余壁厚。
-- **有 STEP。** 用[特征恢复流程](solidworks-automation/scripts/tree190/README.md)识别可重建的轮廓和孔。指定原点、投影法和配置，核对源实体与重建结果。
+- **有 STEP。** 用[STEP 特征重建流程](solidworks-automation/scripts/tree190/README.md)识别可重建的轮廓和孔。指定原点、投影法和配置，核对源实体与重建结果。
 - **已有候选工程。** 用[约束与配合工具](solidworks-automation/scripts/tree190/refine182/README.md)处理支持的面板和销套装配。检查配合自由度和改参后的实际位置。
 
 使用完整安装时，两个客户端都可以从任一已注册技能的 `run.cmd` 调用这些命令。Claude Code 将示例中的 `.agents` 改为 `.claude`。
@@ -18,10 +18,10 @@ $run = "$HOME\.agents\skills\solidworks-automation\run.cmd"
 & $run tree -Source "D:\Work\plate.step" -Name Plate -Profile CN-M -Projection first -OutDir "D:\Work\result"
 ```
 
-使用新的输出目录，保留同目录的原生引用。建模前保存并关闭自己的 SolidWorks 会话。`native/hierarchy.json` 记录树和几何检查，`review181` 按文档保存图面核对结果。草图完全约束和装配运动是两个不同的检查项。
+使用新的输出目录，保留同目录的原生引用。建模前保存并关闭自己的 SolidWorks 会话。`native/hierarchy.json` 记录特征树和几何检查，`review181` 按文档保存图面核对结果。草图完全约束和装配运动是两个不同的检查项。STEP 特征重建只支持部分结构，无法还原原始设计历史。公差与功能约束需要项目依据。
 
 ## English
 
 Use the design skill to specify datums, feature order, dimensions and intended motion. The automation skill builds native files and verifies them after reopening. The example uses the installed bridge to reconstruct a supported plate from STEP. Supply a fresh destination and keep related native documents together.
 
-Check `native/hierarchy.json` for geometry and tree coverage, then inspect the per-document evidence in `review181`. Reconstructed features express supported geometric relationships. Original design history, tolerances and functional constraints need project evidence.
+Check `native/hierarchy.json` for geometry and tree coverage, then inspect the per-document evidence in `review181`. STEP reconstruction supports selected geometries. It cannot recover the original design history. Supply evidence for tolerances and functional constraints.
