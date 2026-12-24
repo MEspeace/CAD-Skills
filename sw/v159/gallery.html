@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>轴套组件 · SolidWorks 1.5.9</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7eef1;color:#15374a;font:15px/1.6 "Microsoft YaHei",sans-serif}header,nav,.bar,footer{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:10px 2vw}header{background:#112e43;color:white}h1{margin:0 10px 0 0;font-size:21px}header small{color:#bcdae7}select,button{font:inherit;background:white;color:#15374a;border:1px solid #bacfd9;border-radius:5px;padding:5px 12px;cursor:pointer}nav{background:white}.bar{background:#f4f9fa}button.active{background:#00685f;color:white;border-color:#00685f}a{color:#07675f;text-underline-offset:4px}header a{color:#c3f7e9}main{display:grid;grid-template-columns:minmax(0,1fr) 282px;gap:12px;padding:12px 2vw}svg{display:block;width:100%;background:white;cursor:zoom-in;aspect-ratio:420/297}aside{background:white;border-radius:4px;padding:14px}h2{font-size:17px;margin:0 0 10px}aside div{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #e0eaee}aside b{color:#00685f}p{font-size:14px}footer{background:#fff;font-size:14px}.push{margin-left:auto}#status{color:#00685f;font-weight:bold}
+@media(max-width:880px){main{grid-template-columns:1fr}button,select{font-size:14px;padding:4px 8px}.push{margin-left:0}header,nav,.bar,footer{gap:5px}}
+</style>
+<header><h1>轴套组件　/　原生局部剖视</h1><small>SolidWorks 1.5.9 · 本地验证</small><select class="push" id="profile" aria-label="地区"></select><a href="validation.json">独立复验</a></header>
+<nav><span id="states"></span><button id="cut">局部剖视</button><button id="center">剖切中心</button><button id="plain">未剖对照</button><button id="iso">轴测图</button><button id="full">整页</button></nav>
+<div class="bar"><span id="status"></span><a class="push" id="drawing">工程图</a><a id="model">总装配</a><a id="body">盖板</a><a id="pdf" target="_blank">矢量 PDF</a><a id="step">装配 STEP</a><a id="dxf">DXF</a></div>
+<main><svg id="page" viewBox="0 0 420 297" aria-label="原生打印图"></svg><aside><h2>装配回读　·　mm</h2><section id="values"></section><p>7 种零件，13 个实例，2 层装配。盖板孔距驱动另外两块板、销、垫圈、壳体孔径、衬套及芯轴。</p><p>图侧统一使用毫米，US-M 图面使用英寸。点图面放大，Esc 返回整页。</p><p>本测试采用程序更新定位矩阵。直接手改前需复制整套文件，确保全部引用属于同一版次。</p></aside></main>
+<footer><a href="jobs.json">试验设计参数</a><a href="control/sheet.pdf">故障对照 · 干涉销</a>复核稿。箭头和尺寸体系未作生产签审。原生剖切深度为 19 mm。</footer>
+<script>
+const data=__DATA__,q=k=>document.getElementById(k),node=q('page')
+let run,selected,rev=0,focus='cut'
+for(const [i,s] of data.items.entries())q('profile').add(new Option(s.profile+'　'+(s.states.length>1?'联动':'静态'),i))
+function zoom(mode){
+ focus=mode
+ const us=run.profile==='US-M',s=us?420/431.8:1,b=us?(297-279.4*s)/2:0
+ const [x,y,w,h]=({cut:[122,159,224,162],center:[122,159,131,110],plain:[324,208,165,116],iso:[324,81,155,140],full:[210,148.5,420,297]})[mode]
+ node.setAttribute('viewBox',mode==='full'?'0 0 420 297':[s*(x-w/2),297-b-s*(y+h/2),w*s,h*s].join(' '))
+ for(const b of document.querySelectorAll('nav>button'))b.classList.toggle('active',b.id===mode)
+}
+function render(){
+ run=data.items[+q('profile').value];selected=run.states[rev]
+ const folder='models/'+run.name+'/'+selected.tag+'/'
+ q('states').replaceChildren(...run.states.map((r,i)=>{let b=document.createElement('button');b.textContent=['初始','改参','回退'][i];b.className=i===rev?'active':'';b.onclick=()=>{rev=i;render()};return b}))
+ node.innerHTML='<image href="'+folder+'preview.png" width="420" height="297"/>'
+ for(const [id,f] of Object.entries({drawing:run.name+'.SLDDRW',model:run.name+'.SLDASM',body:'Cover.SLDPRT',pdf:'sheet.pdf',step:'assembly.step',dxf:'sheet.dxf'}))q(id).href=folder+f
+ q('status').textContent=run.profile+'　/　'+selected.tag+'　·　搬移重开已复验'
+ let pitch=selected.pitch,d=pitch-90
+ q('values').innerHTML=[['销孔横距',pitch],['壳体孔径',40+d/2],['衬套外径',39+d/2],['芯轴直径',selected.diameter],['局部剖深',selected.cutDepth],['实体总体积 mm³',selected.volume.toFixed(3)],['三视区边数',selected.edges.join(' / ')],['受控反例',selected.controls.length]].map(([k,v])=>'<div><span>'+k+'</span><b>'+v+'</b></div>').join('')
+ zoom(focus)
+}
+for(const b of document.querySelectorAll('nav>button'))b.onclick=()=>zoom(b.id)
+q('profile').onchange=()=>{rev=0;render()}
+node.onclick=e=>{const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(node.getScreenCTM().inverse());node.setAttribute('viewBox',[a.x-60,a.y-43,120,86].join(' '))}
+document.onkeydown=e=>{if(e.key==='Escape')zoom('full')}
+render()
+</script></html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>多向孔位与尺寸归属 · 1.6.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f4;color:#16333e;font:14px/1.55 "Microsoft YaHei UI",sans-serif}header{padding:19px 3vw;background:#102f40;color:white}h1,h2,h3,p{margin:0}h1{font-size:22px;letter-spacing:1px}header small{color:#a7cbd2;letter-spacing:1px}a{color:#006661;text-underline-offset:4px}header a{color:white}.split,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.split{justify-content:space-between}nav{gap:18px}main{margin:auto;padding:15px 3vw;max-width:1810px}button,select{font:inherit;border:1px solid #c1d2d8;background:white;border-radius:5px;color:inherit;padding:6px 12px;cursor:pointer}button:hover{background:#e8f4f4}button.active{background:#026765;border-color:#026765;color:white}select{min-width:250px}#stats{font-size:13px;color:#526c78}.layout{display:grid;grid-template-columns:minmax(0,1fr) 338px;gap:14px;margin:14px 0}.panel,section{border-radius:8px;border:1px solid #d4e1e6;background:white;overflow:hidden}.pad,section{padding:13px 15px}.panel{align-self:start}h2{font-size:17px}h3{font-size:15px}.box{height:clamp(445px,calc(100vh - 276px),1000px);background:#dee6e9;overflow:auto;padding:8px}.paper{position:relative;aspect-ratio:420/297;margin:auto;background:white;box-shadow:0 2px 8px #11334420}.paper img,svg{position:absolute;width:100%;height:100%;inset:0}svg{pointer-events:none}aside{display:flex;gap:12px;flex-direction:column;min-width:0}p{font-size:13px;margin:7px 0;color:#48626b}.muted,.small{font-size:12px;color:#506b77}.small{padding:4px 7px}.dot{background:#e1f3ef;color:#00655b;padding:4px 8px;font-size:12px;border-radius:5px}.primary{border-top:3px solid #0a847a}#ids{display:flex;gap:6px;margin:12px 0}#ids button{font:600 15px Consolas;padding:7px 12px}.coord{display:grid;grid-template-columns:26px 1fr 108px;width:100%;align-items:center;margin:7px 0;text-align:left}button.focus{color:#714005;background:#fff0cc;border-color:#e6b962}.num{font:600 15px Consolas,monospace}.target{text-align:right;font-size:12px}.warn{border-left:3px solid #dbab4f;color:#815618;background:#fff7e7;padding:7px 9px;font-size:12.5px}.links{display:flex;align-items:center;gap:15px;flex-wrap:wrap;font-size:13px}table{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px;text-align:right}th,td{padding:6px;border-bottom:1px solid #e5ebed}th{background:#f3f7f7;font-weight:500}td{font-family:Consolas}th:first-child,td:first-child{text-align:left}#explain{min-height:24px}.resolved{background:#fff;padding:11px 13px;border-radius:7px;border:1px solid #d3e2e5;margin-top:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.resolved button{font-size:12px;padding:4px 8px}.resolved b{margin-right:5px}.tab{font-size:13px;padding:5px 10px}.foot{line-height:1.8}.footer{padding:12px 16px}.title{padding:11px 16px}.thin{font-size:13px}
+@media(max-width:1100px){.layout{grid-template-columns:1fr}.box{height:67vw}aside{display:grid;grid-template-columns:1fr 1fr}.primary{grid-row:span 2}}@media(max-width:740px){main{padding:10px}header{padding:13px}nav{gap:12px;font-size:13px}select{width:100%}aside{display:flex}.row{gap:6px}.box{height:68vw}.tab{padding:6px 8px}.title{padding:10px}.links{gap:12px}h1{font-size:20px}#stats{display:none}.thin{font-size:12px}}
+</style>
+<header class="split"><div><h1>多向孔位与尺寸归属</h1><small>MECHANICAL STUDIO　 /　1.6.2 LOCAL　 /　A3</small></div><nav><a href="../Process-162-local/index.html">工序尺寸</a><a href="../Mechanical-161/index.html">布局与尺寸链</a><a href="Hole-locations-A3.pdf">27 页合订 PDF ↗</a></nav></header>
+<main>
+<div class="split"><div class="row"><select id="cases" aria-label="样件选择"></select><div id="tabs" class="row"></div></div><div id="stats">10 件样件　·　77 个中心　·　90 条新增定位尺寸</div></div>
+<div id="resolved" class="resolved"><b>上版待核 21 项</b></div>
+<div class="layout">
+<div class="panel">
+<div class="title split"><h2 id="heading"></h2><div id="info" class="muted"></div></div>
+<div class="box" id="box"><div class="paper" id="paper"><img alt="原生 DWG 打印预览" id="img"><svg viewBox="0 0 420 297" id="svg"></svg></div></div>
+<div class="footer split"><div class="row"><button class="small" id="fit">整页</button><button class="small" id="zoom">放大</button><button class="small" id="back">回到孔位</button><span class="muted" id="page"></span></div><div id="files" class="links"></div></div>
+</div>
+<aside>
+<section class="primary"><div class="split"><h3>定位到孔心或槽端</h3><span class="dot" id="direction"></span></div><div id="ids"></div><p id="hint"></p><div id="coords"></div>
+<p id="explain"></p><p class="muted">上方为距模型最小端的坐标。图上从另一端引出时，尺寸值可以不同。点击坐标可跳到实际标注。</p>
+</section>
+<section><div class="split"><h3 id="stage"></h3><span id="unit" class="muted"></span></div><table><thead><tr><th>段号</th><th>直径 / 宽</th><th>轴向始</th><th>轴向止</th></tr></thead><tbody id="data"></tbody></table><p>起止位置从该轴最小端量取。圆柱壁段长度不能直接当作钻孔深度。</p></section>
+<section><h3>本件核对</h3><p id="proof"></p><p id="fault"></p><div class="warn">仅供复核。未指定工序、配合与公差时，图示坐标只表达几何位置。</div></section>
+</aside></div>
+<div class="split foot muted"><span>选孔号看位置，点图纸放大。彩色标记只在阅读页显示。B 指向原图，数字指向本件页码。</span><div class="links"><a href="sources.json">来源</a><a href="sweep.json">逐项反例</a><a href="README.md">使用说明</a></div></div>
+</main>
+<script>
+const db=/*DATA*/,q=id=>document.getElementById(id),box=q('box'),paper=q('paper'),img=q('img'),sel=q('cases')
+const faults={REPEAT_DIM:'重复标注',WRONG_OWNER:'指向错误图页',LABEL:'挪动孔号',LOST_CROSS:'删除中心线',INCH:'把英寸改成毫米',STEP_END:'更改阶孔终点',OVERRIDE:'覆盖尺寸文字',NO_HIDDEN:'删除隐藏线',LOST_LOCATION:'漏标一项位置',NO_EDGE:'删除轮廓'}
+const cn={FRONT:'正视',RIGHT:'右视',TOP:'俯视'}
+let item,page,centre,zoom=1,shown,active=-1
+const add=(t,f,cl='')=>{const e=document.createElement('button');e.textContent=t;e.onclick=f;e.className=cl;return e}
+function fit(z=1,x=210,y=148.5){
+ zoom=z;const w=Math.min(box.clientWidth-17,(box.clientHeight-17)*420/297)*z
+ paper.style.width=w+'px';box.scrollLeft=w*x/420-box.clientWidth/2;box.scrollTop=w*(297-y)/420-box.clientHeight/2;paper.style.cursor=z>1?'zoom-out':'zoom-in'
+}
+function ring(pt){return '<circle cx="'+pt[0]+'" cy="'+(297-pt[1])+'" r="5" stroke="#007e77" stroke-width=".9" fill="#17c7a726"/>'}
+function line(d){
+ let [a,b]=d.points,lo=a.slice(),hi=b.slice();lo[1-d.screen_axis]=hi[1-d.screen_axis]=d.line
+ return '<polyline points="'+[a,lo,hi,b].map(pt=>pt[0]+','+(297-pt[1])).join(' ')+'" stroke="#e58d00" stroke-opacity=".7" stroke-width="1.45" fill="none"/>'+ring(a)
+}
+const unit=()=>item.profile==='US-M'?'in':'mm', number=x=>Number((x/(unit()==='in'?25.4:1)).toFixed(5)),ratio=x=>x<1?Math.round(1/x)+'∶1':x===1.5?'2∶3':x===2.5?'2∶5':'1∶'+x
+function show(code,draw){
+ shown=code
+ const target=item.pages.find(p=>p.page===code),f=item.key+'/'+code
+ q('svg').innerHTML=draw
+ img.src=f+'.png'
+ q('heading').textContent=item.key+'　'+item.name
+ q('info').textContent=item.profile+'　'+(item.angle==='first'?'第一角':'第三角')+'　'+(target?cn[target.view]+'　'+ratio(target.scale):'原图　'+ratio(item.overview))
+ q('page').textContent=target?'合订第 '+target.number+' 页':'原图 B'
+ q('files').innerHTML=['dwg','pdf','dxf'].map(t=>'<a href="'+f+'.'+t+'">'+t.toUpperCase()+'</a>').join('')+(item.key.startsWith('Tri')?'<a href="'+item.key+'/witness.step">STEP</a>':'')+'<a href="'+item.key+'/audit.json">核对记录</a>'
+ q('back').hidden=code===page.page&&active===-1
+ q('tabs').replaceChildren(...item.pages.map(p=>add(p.page+' · '+p.axis+' 向',()=>select(item.key,p.page),'tab'+(code===p.page?' active':''))),add('原图 B',()=>{active=-1;show('B','');fit();q('back').hidden=false},'tab'+(code==='B'?' active':'')))
+}
+function pointTo(j){
+ active=j;const c=centre.locations[j],tar=c.owner
+ Array.from(q('coords').children).forEach((el,i)=>el.classList.toggle('focus',i===j))
+ if(tar==='B'){
+  show('B',ring(c.point));fit(1.55,...c.point);q('explain').textContent='原图 B 的尺寸链已定位这一站，孔位页保留引用。';return
+ }
+ const p=item.pages.find(x=>x.page===tar)
+ const d=p.locations.find(r=>r.axis===c.axis&&Math.abs(r.key[2]-currentXYZ(j))<.00001)
+ if(!d)throw Error('owner '+item.key+' '+c.axis+' '+tar)
+ show(tar,line(d))
+ const a=d.points[0],b=d.points[1],m=a.map((x,i)=>(x+b[i])/2);m[1-d.screen_axis]=(a[1-d.screen_axis]+d.line)/2
+ fit(1.9,...m)
+ q('explain').textContent='第 '+tar+' 页 · '+d.tag+' 号引出 '+d.value+' '+unit()+(d.tag===centre.tag?'。':'。两处共用该方向的名义位置。')
+}
+function currentXYZ(j){
+ const c=centre.locations[j]
+ const p=item.pages.find(z=>z.page===c.owner)
+ const vector=page.links.filter(([key,value])=>key[1]===c.axis&&value===c.owner)
+ const pair=vector.find(([key,value])=>p.locations.some(r=>r.axis===c.axis&&Math.abs(r.key[2]-key[2])<.00001&&
+   p.centres.some(b=>b.tag===r.tag&&b.locations.some(t=>t.axis===c.axis&&Math.abs(t.offset-c.offset)<.00001))))
+ return pair[0][2]
+}
+function locate(tag){
+ active=-1;centre=page.centres.find(a=>a.tag===tag)
+ q('ids').replaceChildren(...page.centres.map(a=>add(a.tag,()=>locate(a.tag),a===centre?'active':'')))
+ q('coords').replaceChildren(...centre.locations.map((c,j)=>{
+  const e=add('',()=>pointTo(j),'coord')
+  e.innerHTML='<b>'+c.axis+'</b><span class="num">'+number(c.offset)+' '+unit()+'</span><span class="target">'+(c.owner==='B'?'原图 B':c.owner===page.page?'本页尺寸':'转第 '+c.owner+' 页')+' ↗</span>';return e}))
+ q('direction').textContent=page.axis+' 轴 · '+cn[page.view]
+ q('hint').textContent='图面向右 '+page.right+'，向上 '+page.up+'。'
+ q('stage').textContent=tag+' 号 · 孔段与槽端'
+ q('data').innerHTML=page.stages.filter(a=>a.tag===tag).map(a=>'<tr><td>'+a.stage+'</td><td>'+number(a.dia)+'</td><td>'+number(a.start)+'</td><td>'+number(a.end)+'</td></tr>').join('')
+ q('unit').textContent=unit();q('explain').textContent='绿色圆圈标出 '+tag+' 号的实际中心。'
+ show(page.page,ring(centre.point));fit()
+}
+function select(key,num,tag){
+ item=db.cases.find(x=>x.key===key);sel.value=item.key
+ page=num?item.pages.find(x=>x.page===num):item.pages[item.key==='TriCN'?2:0]
+ const v=item.summary
+ q('proof').textContent=v.centres+' 个中心 · '+v.stages+' 条孔段或槽端记录。新增 '+v.new+' 条定位尺寸，沿用原图 '+v.inherited+' 个位置。'
+ q('fault').textContent='故障副本已拦截 · '+faults[item.fault.fault]+'。'
+ locate(tag||page.centres[0].tag)
+}
+function jump(o,r){
+ const p=o.pages.find(x=>x.page===r.owner)
+ const d=p.locations.find(t=>t.key.every((v,i)=>v===r.key[i]))
+ select(o.key,r.owner,d.tag);pointTo(d.screen_axis)
+ q('explain').textContent='已核回 '+r.id+' 的 '+r.axis+' 向定位。'+q('explain').textContent
+}
+for(const c of db.cases){
+ sel.add(new Option(c.profile+'　'+c.key+' '+c.name,c.key))
+ if(c.summary.previous.length)q('resolved').append(add(c.key+'　'+c.summary.previous.length+' 项',()=>{
+  const entries=c.summary.previous
+  q('resolved').querySelectorAll('.entry').forEach(e=>e.remove())
+  entries.forEach(r=>q('resolved').append(add(r.id+' · '+r.axis,()=>jump(c,r),'entry')))
+  jump(c,entries[0])
+ }))
+}
+sel.onchange=()=>select(sel.value)
+q('fit').onclick=()=>fit();q('zoom').onclick=()=>fit(zoom>3?1:zoom*1.5)
+q('back').onclick=()=>locate(centre.tag)
+paper.onclick=e=>{const r=paper.getBoundingClientRect();fit(zoom>1?1:2.4,420*(e.clientX-r.left)/r.width,297*(1-(e.clientY-r.top)/r.height))}
+window.onresize=()=>fit();select(db.cases.some(c=>c.key===location.hash.slice(1))?location.hash.slice(1):'TriCN')
+</script></html>

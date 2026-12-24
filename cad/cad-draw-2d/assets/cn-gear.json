@@ -1,0 +1,189 @@
+{
+  "project": {
+    "profile": "CN-M",
+    "unit": "mm",
+    "scale": "2.5:1",
+    "template": "内置评审框",
+    "standards": [
+      "GB/T 14665-2012",
+      "GB/T 4457.4-2002",
+      "GB/T 4458.4-2003",
+      "GB/T 4458.1-2002",
+      "GB/T 1182-2018",
+      "GB/T 4458.6-2002",
+      "GB/T 14689-2008",
+      "GB/T 14690-1993",
+      "GB/T 14691-1993",
+      "GB/T 10609.1-2008",
+      "GB/T 4459.2-2003"
+    ],
+    "sheet": "A4",
+    "binding": "left",
+    "margins_mm": [
+      25,
+      5,
+      5,
+      5
+    ],
+    "weights_mm": [
+      0.5,
+      0.25
+    ],
+    "output_unit": "mm",
+    "purpose": "独立构造的二维规则核对样图",
+    "view_scope": "single",
+    "decimals": 2,
+    "cn": {
+      "kind": "part",
+      "name": "直齿轮端面",
+      "drawing_number": "CNM-103",
+      "revision": "A",
+      "sheet_index": 1,
+      "sheets": 1,
+      "frame": {
+        "origin": [
+          0,
+          0
+        ],
+        "orientation": "portrait"
+      },
+      "gears": [
+        {
+          "type": "spur",
+          "module_mm": 1.5,
+          "teeth": 24,
+          "pressure_deg": 20,
+          "pitch_diameter_mm": 36,
+          "pitch_entity": "pitch"
+        }
+      ],
+      "dimension_refs": {
+        "hubDim": "hub",
+        "tipSize": "tip"
+      }
+    }
+  },
+  "entities": [
+    {
+      "id": "tip",
+      "type": "circle",
+      "center": [
+        46,
+        70
+      ],
+      "radius": 19.5,
+      "layer": "outline"
+    },
+    {
+      "id": "pitch",
+      "type": "circle",
+      "center": [
+        46,
+        70
+      ],
+      "radius": 18.0,
+      "layer": "center"
+    },
+    {
+      "id": "root",
+      "type": "circle",
+      "center": [
+        46,
+        70
+      ],
+      "radius": 16.125,
+      "layer": "fine"
+    },
+    {
+      "id": "hub",
+      "type": "circle",
+      "center": [
+        46,
+        70
+      ],
+      "radius": 6.0,
+      "layer": "outline"
+    },
+    {
+      "id": "x",
+      "type": "line",
+      "p": [
+        25,
+        70
+      ],
+      "q": [
+        67,
+        70
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "y",
+      "type": "line",
+      "p": [
+        46,
+        49
+      ],
+      "q": [
+        46,
+        91
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "hubDim",
+      "type": "diameter",
+      "center": [
+        46,
+        70
+      ],
+      "radius": 6.0,
+      "angle": 35
+    },
+    {
+      "id": "tipSize",
+      "type": "diameter",
+      "center": [
+        46,
+        70
+      ],
+      "radius": 19.5,
+      "angle": 58
+    },
+    {
+      "id": "parameters",
+      "type": "text",
+      "p": [
+        32,
+        99
+      ],
+      "value": "m 1.5    z 24    20°"
+    }
+  ],
+  "checks": [
+    {
+      "op": "diameter",
+      "ids": [
+        "pitch"
+      ],
+      "mm": 36,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "tipSize"
+      ],
+      "mm": 39,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "hubDim"
+      ],
+      "mm": 12,
+      "tolerance_mm": 0.0001
+    }
+  ]
+}

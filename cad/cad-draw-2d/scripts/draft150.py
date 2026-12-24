@@ -1,0 +1,78 @@
+"""Draw new A3 review sheets from STEP, IFC or planar DXF. No model service or saved view library."""
+from pathlib import Path
+import sys,argparse,csv,json,traceback
+from native14 import backend,digest,read
+from draft_sources import derive,require
+from draft_sheet import mechanical,architectural,prepared,explode,cards
+from draft_check import check_page
+
+def save(p,v):
+    with Path(p).open('x',encoding='utf8') as fd:
+        json.dump(v,fd,indent=1,ensure_ascii=False,allow_nan=False,default=lambda a:a.tolist())
+
+def schedule(folder,meta,unit):
+    rows=meta.get('all_axial_faces',[])
+    if not rows:return
+    f=25.4 if unit=='in' else 1.
+    with (folder/'axes.csv').open('x',encoding='utf-8-sig',newline='') as stream:
+        w=csv.writer(stream)
+        w.writerow(['axis','unit','start X','start Y','start Z','end X','end Y','end Z','diameter','axis span','source face IDs'])
+        for r in rows:
+            w.writerow([r['axis'],unit,*[round(float(q)/f,7) for q in [*r['start_mm'],*r['end_mm'],r['diameter_mm'],r['span_mm']]],' '.join(map(str,r['faces']))])
+
+def run(file,folder,profile,title='DESIGN REVIEW',level=None,projection='auto',dll=None):
+    folder=Path(folder);folder.mkdir(exist_ok=False,parents=True)
+    source=Path(file)
+    status=dict(status='HOLD',profile=profile,certified=False,pages=[],native=dll is not None)
+    try:
+        mech=profile.endswith('-M')
+        require(profile in cards and mech==(source.suffix.lower() in ['.step','.stp']),'PROFILE_SOURCE_MISMATCH')
+        require(level is None or source.suffix.lower()=='.ifc','LEVEL_REQUIRES_IFC')
+        require(projection in ['first','third','auto'] and (mech or projection=='auto'),'VIEW_METHOD')
+        require(0<len(title)<=26 and all(c.isascii() and (c.isalnum() or c in ' ._-') for c in title),'SHORT_ASCII_TITLE')
+        views,meta=derive(source,level)
+        status.update(source_sha256=meta['sha256'],edition_hold=cards[profile]['hold'])
+        save(folder/'source.json',meta)
+        third=None if projection=='auto' else projection=='third'
+        viewset=[prepared(v) for v in views]
+        pages=([mechanical(profile,title,viewset,meta,third)]+explode(profile,title,meta)) if mech else architectural(profile,title,viewset,meta)
+        schedule(folder,meta,pages[0].unit)
+        if meta.get('components'):
+            master=[(r['item'],r['source_index']) for r in pages[0].items]
+            gallery=[(r['item'],r['source_index']) for page in pages[1:] for r in page.items]
+            require(master==gallery and len(set(master))==meta['solid_count'],'BODY_MAPPING')
+        for i,page in enumerate(pages,1):
+            out=folder/str(i)
+            plan=page.build(out)
+            save(out/'proof.json',plan)
+            proof=read(out/'proof.json')
+            check=dict(initial=check_page(out,proof,native=False))
+            if dll:
+                backend(out/'draft.dxf',out/'native',plan['native'],dll)
+                check['native']=check_page(out/'native',proof,native=True)
+                check['dwg_hash']=digest(out/'native/sheet.dwg')
+                check['pdf_hash']=digest(out/'native/sheet.pdf')
+            save(out/'checks.json',check)
+            status['pages'].append(dict(page=i,mode=page.kind,views=len(page.views),drawing_entities=check['initial']['total'],
+                                       dimensions=check['initial']['dimensions']))
+        require(digest(source)==status['source_sha256'],'SOURCE_CHANGED')
+        status.update(status='NATIVE_REVIEW' if dll else 'DXF_REVIEW',review=['Confirm functional datums, tolerances, units and surface finish' if mech else 'Confirm level, grid, elevation and opening schedule','Project-specific edition and approval required'])
+    except Exception as e:
+        status.update(status='HOLD',reason=str(e)[:500],error=type(e).__name__)
+    save(folder/'status.json',status)
+    return status
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('source',type=Path)
+    cli.add_argument('--out',required=True,type=Path)
+    cli.add_argument('--profile',choices=sorted(cards),required=True)
+    cli.add_argument('--title',default='DESIGN REVIEW')
+    cli.add_argument('--cut-z-mm',type=float)
+    cli.add_argument('--projection',choices=['first','third','auto'],default='auto')
+    cli.add_argument('--dll',type=Path,help='AutoCAD 2024 CadReview14.dll for native tables, DWGs and plotted verification')
+    a=cli.parse_args()
+    r=run(a.source,a.out,a.profile,a.title,a.cut_z_mm,a.projection,a.dll)
+    print(r['status'],len(r['pages']),r.get('reason',''))
+    return 1 if r['status']=='HOLD' else 2
+if __name__=='__main__':sys.exit(main())

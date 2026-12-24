@@ -1,0 +1,521 @@
+{
+  "project": {
+    "profile": "CN-M",
+    "unit": "mm",
+    "scale": "1:1",
+    "template": "内置评审框",
+    "standards": [
+      "GB/T 14665-2012",
+      "GB/T 4457.4-2002",
+      "GB/T 4458.4-2003",
+      "GB/T 4458.1-2002",
+      "GB/T 1182-2018",
+      "GB/T 4458.6-2002",
+      "GB/T 14689-2008",
+      "GB/T 14690-1993",
+      "GB/T 14691-1993",
+      "GB/T 10609.1-2008",
+      "GB/T 4457.5-2013"
+    ],
+    "sheet": "A3",
+    "binding": "left",
+    "margins_mm": [
+      25,
+      5,
+      5,
+      5
+    ],
+    "weights_mm": [
+      0.7,
+      0.35
+    ],
+    "output_unit": "mm",
+    "purpose": "独立构造的二维规则核对样图",
+    "view_scope": "multi",
+    "decimals": 2,
+    "cn": {
+      "kind": "part",
+      "name": "矩形套剖面",
+      "drawing_number": "CNM-101",
+      "revision": "A",
+      "sheet_index": 1,
+      "sheets": 1,
+      "frame": {
+        "origin": [
+          0,
+          0
+        ],
+        "orientation": "landscape"
+      },
+      "positions": {
+        "left": "right"
+      },
+      "sections": [
+        {
+          "id": "A-A",
+          "kind": "full",
+          "parent": "main",
+          "direction": "right",
+          "path": [
+            [
+              122,
+              100
+            ],
+            [
+              122,
+              206
+            ]
+          ]
+        }
+      ],
+      "parts": {
+        "section": "body"
+      }
+    },
+    "projection": "first",
+    "left_view": "right"
+  },
+  "entities": [
+    {
+      "id": "main",
+      "type": "polyline",
+      "points": [
+        [
+          57,
+          113
+        ],
+        [
+          187,
+          113
+        ],
+        [
+          187,
+          193
+        ],
+        [
+          57,
+          193
+        ]
+      ],
+      "closed": true
+    },
+    {
+      "id": "inner0",
+      "type": "line",
+      "p": [
+        57,
+        133
+      ],
+      "q": [
+        187,
+        133
+      ],
+      "layer": "hidden"
+    },
+    {
+      "id": "inner1",
+      "type": "line",
+      "p": [
+        57,
+        173
+      ],
+      "q": [
+        187,
+        173
+      ],
+      "layer": "hidden"
+    },
+    {
+      "id": "axis",
+      "type": "line",
+      "p": [
+        52,
+        153
+      ],
+      "q": [
+        192,
+        153
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cut0",
+      "type": "line",
+      "p": [
+        122,
+        98
+      ],
+      "q": [
+        122,
+        106
+      ],
+      "layer": "outline"
+    },
+    {
+      "id": "arrow0",
+      "type": "line",
+      "p": [
+        108,
+        102
+      ],
+      "q": [
+        122,
+        102
+      ],
+      "layer": "fine"
+    },
+    {
+      "id": "head00",
+      "type": "line",
+      "p": [
+        118,
+        101
+      ],
+      "q": [
+        122,
+        102
+      ],
+      "layer": "fine"
+    },
+    {
+      "id": "head01",
+      "type": "line",
+      "p": [
+        118,
+        103
+      ],
+      "q": [
+        122,
+        102
+      ],
+      "layer": "fine"
+    },
+    {
+      "id": "symbol0",
+      "type": "text",
+      "p": [
+        102,
+        100.4
+      ],
+      "value": "A"
+    },
+    {
+      "id": "cut1",
+      "type": "line",
+      "p": [
+        122,
+        200
+      ],
+      "q": [
+        122,
+        208
+      ],
+      "layer": "outline"
+    },
+    {
+      "id": "arrow1",
+      "type": "line",
+      "p": [
+        108,
+        204
+      ],
+      "q": [
+        122,
+        204
+      ],
+      "layer": "fine"
+    },
+    {
+      "id": "head10",
+      "type": "line",
+      "p": [
+        118,
+        203
+      ],
+      "q": [
+        122,
+        204
+      ],
+      "layer": "fine"
+    },
+    {
+      "id": "head11",
+      "type": "line",
+      "p": [
+        118,
+        205
+      ],
+      "q": [
+        122,
+        204
+      ],
+      "layer": "fine"
+    },
+    {
+      "id": "symbol1",
+      "type": "text",
+      "p": [
+        102,
+        202.4
+      ],
+      "value": "A"
+    },
+    {
+      "id": "length",
+      "type": "linear",
+      "p": [
+        57,
+        113
+      ],
+      "q": [
+        187,
+        113
+      ],
+      "base": [
+        57,
+        84
+      ],
+      "angle": 0
+    },
+    {
+      "id": "height",
+      "type": "linear",
+      "p": [
+        57,
+        113
+      ],
+      "q": [
+        57,
+        193
+      ],
+      "base": [
+        43,
+        113
+      ],
+      "angle": 90
+    },
+    {
+      "id": "outside",
+      "type": "polyline",
+      "points": [
+        [
+          240,
+          113
+        ],
+        [
+          336,
+          113
+        ],
+        [
+          336,
+          193
+        ],
+        [
+          240,
+          193
+        ]
+      ],
+      "closed": true
+    },
+    {
+      "id": "inside",
+      "type": "polyline",
+      "points": [
+        [
+          256,
+          133
+        ],
+        [
+          320,
+          133
+        ],
+        [
+          320,
+          173
+        ],
+        [
+          256,
+          173
+        ]
+      ],
+      "closed": true
+    },
+    {
+      "id": "section",
+      "type": "hatch",
+      "points": [
+        [
+          240,
+          113
+        ],
+        [
+          336,
+          113
+        ],
+        [
+          336,
+          193
+        ],
+        [
+          240,
+          193
+        ]
+      ],
+      "islands": [
+        [
+          [
+            256,
+            133
+          ],
+          [
+            320,
+            133
+          ],
+          [
+            320,
+            173
+          ],
+          [
+            256,
+            173
+          ]
+        ]
+      ],
+      "pitch": 3,
+      "angle": 45
+    },
+    {
+      "id": "axisX",
+      "type": "line",
+      "p": [
+        235.8,
+        153
+      ],
+      "q": [
+        340.2,
+        153
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "axisY",
+      "type": "line",
+      "p": [
+        288,
+        108.8
+      ],
+      "q": [
+        288,
+        197.2
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "bore",
+      "type": "linear",
+      "p": [
+        256,
+        173
+      ],
+      "q": [
+        320,
+        173
+      ],
+      "base": [
+        256,
+        210
+      ],
+      "angle": 0
+    },
+    {
+      "id": "width",
+      "type": "linear",
+      "p": [
+        240,
+        113
+      ],
+      "q": [
+        336,
+        113
+      ],
+      "base": [
+        240,
+        88
+      ],
+      "angle": 0
+    },
+    {
+      "id": "depth",
+      "type": "linear",
+      "p": [
+        320,
+        133
+      ],
+      "q": [
+        320,
+        173
+      ],
+      "base": [
+        359,
+        133
+      ],
+      "angle": 90
+    },
+    {
+      "id": "secName",
+      "type": "text",
+      "p": [
+        283,
+        224
+      ],
+      "value": "A-A"
+    }
+  ],
+  "checks": [
+    {
+      "op": "measure",
+      "ids": [
+        "length"
+      ],
+      "mm": 130,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "height"
+      ],
+      "mm": 80,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "width"
+      ],
+      "mm": 96,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "depth"
+      ],
+      "mm": 40,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "bore"
+      ],
+      "mm": 64,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "count",
+      "type": "hatch",
+      "expected": 1
+    }
+  ]
+}

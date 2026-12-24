@@ -1,0 +1,104 @@
+{
+  "profile": "CN-M",
+  "unit": "mm",
+  "projection": "first",
+  "edition_basis": "Local test design A. Metric sheets explicitly requested. Project style MS171. No signature or process authority.",
+  "binding": "left",
+  "organization": "MECHANICAL STUDIO",
+  "revision": "A",
+  "brief": "单位毫米。画一块长 160 宽 86 厚 14 的底板。以毛坯左下角为原点。\n孔心在 (24,43.0) 和 (136,43.0) 各开直径 14 的通孔。\n孔心在 (36,15) 和 (124,15) 各开直径 8 的通孔。\n从正面中心在 (36,71) 和 (124,71) 各开直径 8 的通孔带直径 14 深 5 的柱形沉孔。\n中心在 (80.0,43.0) 开总长 54 宽 12 的水平腰形通槽。",
+  "spans": [
+    {
+      "id": "X1",
+      "lo": 0,
+      "hi": 24,
+      "tier": 0,
+      "role": "control"
+    },
+    {
+      "id": "PITCH",
+      "lo": 24,
+      "hi": 136,
+      "tier": 0,
+      "role": "control"
+    },
+    {
+      "id": "END",
+      "lo": 136,
+      "hi": 160,
+      "tier": 0,
+      "role": "reference"
+    },
+    {
+      "id": "L",
+      "lo": 0,
+      "hi": 160,
+      "tier": 1,
+      "role": "control"
+    }
+  ],
+  "part": {
+    "name": "定位底板",
+    "number": "CN-17-01",
+    "paper": "A3",
+    "orientation": "landscape",
+    "scale": "1:1",
+    "template": "MS171-P"
+  },
+  "assembly": {
+    "name": "双销定位总成",
+    "number": "CN-17-00",
+    "paper": "A1",
+    "orientation": "landscape",
+    "scale": "2:1",
+    "template": "MS171-A",
+    "bom": [
+      {
+        "item": 1,
+        "number": "CN-17-01",
+        "name": "定位底板",
+        "material": "",
+        "bodies": [
+          1
+        ]
+      },
+      {
+        "item": 2,
+        "number": "CN-17-02",
+        "name": "定位销",
+        "material": "",
+        "bodies": [
+          2,
+          3
+        ]
+      },
+      {
+        "item": 3,
+        "number": "CN-17-03",
+        "name": "隔套",
+        "material": "",
+        "bodies": [
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "assembly_mm": {
+    "seats": [
+      [
+        24,
+        43.0
+      ],
+      [
+        136,
+        43.0
+      ]
+    ],
+    "pin_d": 14,
+    "head_d": 20,
+    "head_height": 7,
+    "sleeve_height": 24,
+    "sleeve_d": 30
+  }
+}

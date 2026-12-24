@@ -1,0 +1,178 @@
+{
+  "version": "1.4.1-beta",
+  "platform": "Windows x64 / AutoCAD 2024",
+  "samples": "original fixtures only",
+  "controls": [
+    {
+      "sample": "offset",
+      "page": "page-01",
+      "status": "REVIEW",
+      "issues": [],
+      "frames": 2,
+      "dimensions": 2,
+      "rows": 0,
+      "hatches": 6,
+      "leaders": 3,
+      "crossings": 0
+    },
+    {
+      "sample": "aligned",
+      "page": "page-01",
+      "status": "REVIEW",
+      "issues": [],
+      "frames": 2,
+      "dimensions": 2,
+      "rows": 0,
+      "hatches": 5,
+      "leaders": 3,
+      "crossings": 0
+    },
+    {
+      "sample": "assembly",
+      "page": "page-01",
+      "status": "REVIEW",
+      "issues": [],
+      "frames": 0,
+      "dimensions": 0,
+      "rows": 19,
+      "hatches": 0,
+      "leaders": 0,
+      "crossings": 0
+    },
+    {
+      "sample": "assembly",
+      "page": "page-02",
+      "status": "REVIEW",
+      "issues": [],
+      "frames": 0,
+      "dimensions": 0,
+      "rows": 4,
+      "hatches": 0,
+      "leaders": 0,
+      "crossings": 0
+    },
+    {
+      "sample": "flange",
+      "status": "ROUNDTRIP_OK",
+      "issues": []
+    }
+  ],
+  "mutations": {
+    "display": {
+      "expected": [
+        "DIM_TEXT:size0"
+      ],
+      "observed": [
+        [
+          150.25,
+          [
+            "999.99"
+          ]
+        ],
+        [
+          90,
+          [
+            "90"
+          ]
+        ]
+      ],
+      "issues": [
+        "DIM_BLOCK_TEXT:size0",
+        "DIM_TEXT:size0"
+      ],
+      "missing": []
+    },
+    "swap": {
+      "expected": [
+        "DIM_TEXT:size0",
+        "DIM_TEXT:size1"
+      ],
+      "observed": [
+        [
+          150.25,
+          [
+            "90"
+          ]
+        ],
+        [
+          90,
+          [
+            "150.25"
+          ]
+        ]
+      ],
+      "issues": [
+        "DIM_BLOCK_TEXT:size0",
+        "DIM_BLOCK_TEXT:size1",
+        "DIM_TEXT:size0",
+        "DIM_TEXT:size1"
+      ],
+      "missing": []
+    },
+    "scale": {
+      "expected": [
+        "DISPLAY_STYLE:size0"
+      ],
+      "observed": [
+        [
+          300.5,
+          [
+            "300.5"
+          ]
+        ],
+        [
+          90,
+          [
+            "90"
+          ]
+        ]
+      ],
+      "issues": [
+        "DIM_BLOCK_TEXT:size0",
+        "DIM_TEXT:size0",
+        "DIM_VALUE:size0",
+        "DISPLAY_STYLE:size0"
+      ],
+      "missing": []
+    },
+    "config": {
+      "expected": [
+        "BOM_SOURCE:3:configuration",
+        "BOM_SOURCE:7:configuration"
+      ],
+      "observed": [],
+      "issues": [
+        "BOM_ROW:4",
+        "BOM_ROW:8",
+        "BOM_SOURCE:3:configuration",
+        "BOM_SOURCE:7:configuration"
+      ],
+      "missing": []
+    },
+    "quantities": {
+      "expected": [
+        "BOM_SOURCE:3:qty",
+        "BOM_SOURCE:6:qty"
+      ],
+      "observed": [],
+      "issues": [
+        "BOM_ROW:4",
+        "BOM_ROW:7",
+        "BOM_SOURCE:3:qty",
+        "BOM_SOURCE:6:qty"
+      ],
+      "missing": []
+    },
+    "continuation": {
+      "expected": [
+        "BOM_SOURCE:20:configuration"
+      ],
+      "observed": [],
+      "issues": [
+        "BOM_ROW:2",
+        "BOM_SOURCE:20:configuration"
+      ],
+      "missing": []
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# IFC / local review on Python 3.12 x64
+-r requirements-advanced.txt
+ifcopenshell==0.9.0.post1

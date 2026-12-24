@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机械制图与投影核对 · 1.8.2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f3;color:#152e3b;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header{color:white;background:#132f41;padding:22px max(3vw,16px);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px}h1,h2,p{margin:0}h1{font-size:24px;letter-spacing:1px}h2{font-size:19px}.mark{font:12px/2 monospace;color:#93d3c9;letter-spacing:1.7px}
+main{max-width:1700px;margin:auto;padding:18px 3vw 30px}nav,.flex,.files,.fighead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}button,select{font:inherit;cursor:pointer;border:1px solid #c8d6dc;background:white;color:#214451;padding:7px 14px;border-radius:5px;max-width:100%}button:hover{background:#e0f0ee}.active,.active:hover{background:#006a68;color:white;border-color:#006a68}header a{color:#d7efed}a{color:#056c70;text-underline-offset:4px}header a,.files a{font-size:14px;margin-right:10px}select{margin-left:auto}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;margin-top:15px}article,aside{border:1px solid #d7e0e4;border-radius:8px;background:white;padding:16px;min-width:0}
+.fighead{justify-content:space-between}.fighead button{font-size:14px;padding:6px 10px}#pic{width:100%;height:auto;display:block;cursor:zoom-in}.stage{margin:14px 0;overflow:auto;border:1px solid #dde4e6}.stage.big{max-height:76vh}.stage.big #pic{width:220%;max-width:none;cursor:zoom-out}
+aside p{margin:12px 0;color:#384f5a;overflow-wrap:anywhere}aside h2{font-size:18px}aside b{color:#006460}#note{font-size:14px;color:#687982;margin-top:9px}#kpi{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}#kpi div{border-top:1px solid #dce4e5;padding-top:6px;font-size:13px}#kpi strong{display:block;color:#124657;font-size:24px;line-height:1.4}.warn{padding:12px;border-left:3px solid #be6a28;background:#fff4e5;color:#7f460e!important;font-size:14px}#desc{font-size:14px;background:#edf5f4;border-left:3px solid #208a86;padding:10px}.foot{color:#60757c;font-size:13px;margin:14px 0}.files{margin:10px 0;gap:6px}#title{overflow-wrap:anywhere}
+@media(max-width:900px){.grid{grid-template-columns:1fr}select{margin-left:0;width:100%}header{padding:16px}main{padding:10px}article,aside{padding:12px}button{font-size:13px;padding:7px 9px}h1{font-size:21px}}
+</style>
+<header><div><div class="mark">MECHANICAL STUDIO　 /　 1.8.2 LOCAL</div><h1>机械制图与投影核对</h1></div><div class="files"><a href="Drawing-1.8.2-review.pdf">37 页图册</a><a href="variants.csv">逐图实测表</a><a href="Evidence/final-results.json">复核数据</a></div></header>
+<main>
+<nav id="tabs"></nav>
+<div class="grid"><article>
+<div class="fighead"><h2 id="title"></h2><div class="flex" id="phases"></div></div>
+<div class="stage" id="stage"><img id="pic" alt="当前图纸打印预览" onclick="zoom(event)"></div>
+<div class="files" id="files"></div>
+<p id="note">点图放大后可滚动。切换左上方项目选择样本，原生文件请用相应 CAD 软件打开。</p>
+</article>
+<aside><h2 id="scope"></h2><div id="kpi"></div><p id="desc"></p><p id="findings"></p><p class="warn" id="warning"></p><div class="files" id="extras"></div></aside></div>
+<p class="foot">仅供本地工程复核　·　测试尺寸不构成加工要求　·　所有样本均未签发　·　故障样本禁止用于生产</p>
+</main>
+<script>
+const data=/*DATA*/,el=id=>document.getElementById(id),labels=['三维与工程图','551 条投影差异','仅凭一张残图'],lists=[data.cad,data.sw,data.field]
+function zoom(e){const view=el('stage'),box=e.target.getBoundingClientRect(),x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height; if(view.classList.toggle('big')){view.scrollLeft=x*view.scrollWidth-view.clientWidth/2;view.scrollTop=y*view.scrollHeight-view.clientHeight/2}else{view.scrollLeft=0;view.scrollTop=0}}
+function button(root,text,active,fn){let b=document.createElement('button');b.textContent=text;b.className=active?'active':'';b.onclick=fn;el(root).append(b)}
+function link(root,title,href){if(!href)return;let a=document.createElement('a');a.href=href;a.textContent=title;a.target='_blank';el(root).append(a)}
+function show(m=0,i=0,j=0){
+ let items=lists[m],q=items[i],p=q.pages[j]
+ for(let z of ['tabs','phases','files','extras','kpi'])el(z).replaceChildren()
+ labels.forEach((s,x)=>button('tabs',s,m===x,()=>show(x)))
+ let pick=document.createElement('select');pick.setAttribute('aria-label','样本')
+ items.forEach((o,n)=>pick.add(new Option((m===0?o.profile+'  /  ':m===2?o.ref+'  /  ':'')+o.name,n)))
+ pick.value=i;pick.onchange=()=>show(m,Number(pick.value));el('tabs').append(pick)
+ el('title').textContent=(m===0?q.ref+'　':m===2?q.source+'　':'')+q.name
+ q.pages.forEach((x,n)=>button('phases',x.caption,j===n,()=>show(m,i,n)))
+ el('pic').src=p.pic
+ for(const z of ['pdf','dwg','dxf'])link('files',z.toUpperCase(),p[z])
+ link('files',m===1?'重建 STEP':'STEP',q.step);link('files','原生模型',q.model);link('files','原生工程图',q.drawing);link('files','逐项依据',q.proof)
+ let stats,desc,warning,text
+ if(m===0){
+ stats=[['12','三维模型'],['36','原生 DWG'],['24 / 24','错误检出'],['9 / 12','整图修复']]
+ desc=q.profile+'　'+q.size+'　'+q.unit+'　｜　测试改动为'+q.desc
+ text=q.repair?'两项故障均被检出。修复副本重开通过，与留出的基准图逐条核对了矢量路径。':'两项故障均被检出。主图仍有 '+q.alerts+' 条长隐线难以辨认，自动修复已回滚。放大图左侧显示邻近结构，右侧单独显示目标隐线。'
+ warning='四个视图及三条外廓尺寸用于几何核对。加工尺寸、公差和工艺仍需任务依据。'
+ if(i===3){link('extras','首轮虚线问题','Evidence/cam-before.png');link('extras','重绘后对照','Evidence/cam-after.png')}
+ link('extras','CAD 样本包','CAD-1.8.2-local.zip');link('extras','逐图结果','Evidence/final-results.json')
+ }else if(m===1){
+ stats=[['514','有等价证据'],['37','圆弧近似超限'],['73','重建椭圆对象'],['6','原生工程图']]
+ desc=q.name+'　｜　'+q.cases+' 条原差异，'+q.warnings+' 条超限，副本恢复 '+q.changed+' 个椭圆对象。'
+ text='前两页对比同一批旧视图及解析修正副本。第三页为本次重建的 SolidWorks 原生图。每条差异和实际图元的数量分别统计。'
+ warning='椭圆修正仅在导出副本中生效。SolidWorks 重开后仍需重建并核对引用。装配体保留轴向转动。'
+ link('extras','原生模型包','SolidWorks-1.8.2-local.zip');link('extras','投影证据包','Projection-1.8.2-local.zip')
+ }else{
+ stats=[['9','未改原图'],['12','损坏副本'],['10 / 12','恢复成功'],['2','证据不足']]
+ desc=q.ref+'　｜　移除 '+q.n+' 个图元，'+(q.repair?'已重建并回滚验证。':'证据不足，保持原状。')
+ text='推断过程只读取残图。留出的原图仅用于事后核对。来源为 '+q.repo+'。'
+ warning='同一来源含多种故障。恢复仅说明局部几何吻合，无法证明原作者的设计意图。'
+ link('extras','残图实测包','Internal-1.8.2-local.zip');link('extras','核对数据','Evidence/audit-field.json')
+ }
+ el('scope').textContent=labels[m]
+ for(let [n,s] of stats){let d=document.createElement('div'),b=document.createElement('strong');b.textContent=n;d.append(b,s);el('kpi').append(d)}
+ el('desc').textContent=desc;el('findings').textContent=text;el('warning').textContent=warning
+}
+show(0,3)
+</script></html>

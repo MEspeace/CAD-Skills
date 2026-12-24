@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机械审图 · 1.5.7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dce5e8;color:#183545;font:15px/1.5 "Microsoft YaHei",sans-serif}body,html{height:100%}body{display:flex;flex-direction:column}
+header,nav,.bar,footer{display:flex;align-items:center;gap:8px;padding:9px 2vw;flex-wrap:wrap}header{background:#122e40;color:white;gap:13px}header b{font-size:19px;letter-spacing:1px}header small{color:#abd2dc}a{color:#06635d;text-underline-offset:4px}header a{color:#d6f8f1}button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #c9d5d9;background:white;border-radius:5px;padding:5px 11px}select{max-width:100%;font-weight:600;color:#163242}button:hover{background:#edf6f7}button.active{background:#016860;border-color:#016860;color:white}header button{border-color:#52717c;background:#284756}header button:hover{background:#41636e}header button.active{background:#c5ece6;color:#103b39}.push{margin-left:auto}nav{background:white;border-bottom:1px solid #d7e1e4}.bar,footer{background:#f4f8f9}.bar{padding-block:6px}.bar button{padding:3px 11px}footer{font-size:13px;color:#415b6c;padding-block:6px}.line{width:1px;height:25px;background:#bccad2;margin-inline:5px}#frame{overflow:auto;flex:1;min-height:320px;padding:0;position:relative;scrollbar-color:#869ba2 #dae4e6;overscroll-behavior:contain}
+#sheet{display:block;margin:auto;background:white;cursor:grab;box-shadow:0 2px 8px #223a4326;user-select:none}#sheet:active{cursor:grabbing}#info{color:#124f53;font-weight:bold}#tables{background:white;min-width:max-content;padding:24px 3vw 60px}table{border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums;width:100%;text-align:right}td,th{padding:9px 15px;border-bottom:1px solid #d3e0e5}th{background:#215264;color:white;position:sticky;top:0}tr:nth-child(even){background:#f3f7f9}tr:hover{background:#e0f3f0}td:first-child,th:first-child{text-align:left}h2{font-size:18px}#percent{min-width:46px;text-align:center}#pages{display:contents}[hidden]{display:none!important}
+@media(max-width:800px){header,nav,.bar,footer{padding:7px;gap:5px}header b{font-size:16px}header small,.line,.note{display:none}button,select,.bar button{font-size:14px;padding:5px 7px}.push{margin-left:0}#info{width:100%}footer{font-size:12px}#frame{min-height:50vh}#percent{min-width:36px}}
+</style>
+<header><b>机械审图</b><small>1.5.7　/　本地复核</small><button id="cad">AutoCAD</button><button id="sw">SolidWorks</button><select id="case" aria-label="选择样件"></select><select id="rev" aria-label="版本"><option>R00 原始</option><option>R01 改参</option><option>R02 回退</option></select><a class="push" id="all" target="_blank">整册 PDF</a></header>
+<nav><span id="pages"></span><button id="grid" class="push">大字表格</button></nav>
+<div class="bar"><span id="info"></span><span class="push"></span><button id="minus" aria-label="缩小">−</button><span id="percent"></span><button id="plus" aria-label="放大">＋</button><button id="width">适宽</button><button id="fit">整页</button><span class="line"></span><a id="pdf" target="_blank">本页 PDF</a><a id="dwg">DWG</a><a id="prt">零件</a><a id="drw">工程图</a></div>
+<main id="frame"><img id="sheet" draggable="false" alt="图纸预览"><div id="tables" hidden></div></main>
+<footer><span id="hint"></span><span class="push note">双击放大或复位　·　拖动平移　·　Ctrl ＋ 滚轮缩放　·　← → 翻页</span></footer>
+<script>
+const data=__CATALOG__,q=id=>document.getElementById(id),img=q('sheet'),box=q('frame')
+const labels={Fre480:'微型直线导轨滑块',Too42:'换刀器罩盖','V-C356':'热床右支臂',Ada178:'椭圆扬声器',ope183:'机器人背板',Fre236:'双位接线端子',Too29:'换刀停靠座',Fre192:'气缸组件','V-C420':'CoreXY 后座',Ada119:'按键组件','V-C428':'挤出驱动安装件',Ada419:'直流电源插座',pru65:'热床线缆下盖','5do10':'微型舵机',Robot6:'夹爪齿扇',Robot9:'夹爪连杆',Core177:'开槽底板',Core182:'机罩侧板',OAM189:'超声安装件',OAM87:'夹块',FC1830:'止动垫圈',U320:'长圆环'}
+const terms={FRONT:'主视图',TOP:'俯视图',RIGHT:'右视图','SECTION A-A':'A-A 剖视图','OFFSET SECTION':'四视总图','SURFACE SAMPLES':'曲面采样','BODY REGISTER':'实体清单','FEATURE DIMENSIONS':'特征尺寸'}
+let mode='cad',item,pages,index=0,zoom=1,drag=null,tab=false
+function choose(m,k){
+ mode=m
+ for(const t of ['cad','sw'])q(t).classList.toggle('active',t===mode)
+ q('rev').hidden=m==='cad'
+ q('all').href=m.toUpperCase()+'-A3.pdf'
+ q('case').replaceChildren(...data[m].map(c=>new Option(c.profile+'　'+labels[c.name]+'　'+c.name,c.name)))
+ q('case').value=k
+ load()
+}
+function load(ix=0){
+ item=data[mode].find(c=>c.name===q('case').value)
+ const k=item.name
+ if(mode==='cad'){
+  pages=item.pages.map(p=>{
+   const path='cad/'+k+'/'+p.mode+'/'+p.index+'/sheet'
+   const d=p.mode==='detail',a=p.meta
+   return {title:d?'D'+p.index+'　'+a.views.map(v=>terms[v.view]).join(' + '):p.index+'　'+terms[a.mode],pic:path+'.png',pdf:path+'.pdf',dwg:path+'.dwg',tables:p.tables,
+    info:d?'A3　'+a.scale+'　·　较总图放大 '+Number(a.views[0].gain.toFixed(2))+' 倍':'A3　·　原图 '+p.index,
+    hint:d?a.views.map(v=>terms[v.view]+'　'+v.new_mm.map(s=>+s.toFixed(1)).join(' × ')+' mm').join('　 /　')+'（纸面）':'保留原始图面与单位。表格可切换为大字显示。'}
+  })
+ }else{
+  const rev=item.states[q('rev').selectedIndex],path='sw/'+k+'/'+rev.rev+'/'
+  pages=['主视图 + A-A 剖视图','俯视图 + 侧视图 + 轴测图',k==='OAM189'?'修正总图':'原始总图',...(k==='OAM189'?['修正前对照']:[])].map((title,i)=>({
+   title,pic:path+['1','2','original','before'][i]+'.png',pdf:path+(i<2?'reading.pdf#page='+(i+1):i===2?'original.pdf':'before.pdf'),
+   prt:k==='OAM189'&&i!==3?path+k+'.SLDPRT':null,drw:k==='OAM189'&&i!==3?path+k+'.SLDDRW':null,
+   info:i===3?'旧版引线存在交叉，仅供对照':rev.rev+'　·　'+rev.dimensions.join('　 /　')+' '+item.unit,
+   hint:i<2?'各视图单独放大，仅按标注读数，请勿量取图面尺寸。':'按源图单位和比例复核。'
+  }))
+ }
+ q('pages').replaceChildren(...pages.map((p,i)=>{let b=document.createElement('button');b.textContent=p.title;b.onclick=()=>show(i);return b}))
+ show(ix)
+}
+function show(i){
+ index=(i+pages.length)%pages.length;let p=pages[index]
+ Array.from(q('pages').children).forEach((b,j)=>b.classList.toggle('active',index===j))
+ for(const a of ['pdf','dwg','prt','drw']){q(a).hidden=!p[a];q(a).href=p[a]||''}
+ q('info').textContent=(item.projection==='first'?'第一角':'第三角')+'　·　'+p.info
+ q('hint').textContent=p.hint
+ q('grid').hidden=!p.tables?.length
+ img.alt=labels[item.name]+' '+p.title
+ img.src=p.pic
+ display(false)
+}
+function display(withTable){
+ tab=withTable;img.hidden=tab;q('tables').hidden=!tab
+ q('grid').textContent=tab?'返回图纸':'大字表格'
+ for(const b of ['minus','plus','width','fit','percent'])q(b).hidden=tab
+ if(tab){
+  let pane=q('tables');pane.replaceChildren()
+  for(const rows of pages[index].tables){
+   const title=document.createElement('h2'),t=document.createElement('table')
+   title.textContent=rows[0].filter(Boolean).join(' / ');pane.append(title,t)
+   rows.slice(1).forEach((row,i)=>{let r=t.insertRow();for(const v of row){let c=document.createElement(i===0?'th':'td');c.textContent=v;r.append(c)}})
+  }
+ }
+ zoom=1;size();box.scrollTo(0,0)
+}
+function size(){img.style.width=(box.clientWidth*zoom)+'px';q('percent').textContent=Math.round(zoom*100)+'%'}
+function scale(s,x=box.clientWidth/2,y=box.clientHeight/2){
+ if(tab||!img.naturalWidth)return
+ const a=(box.scrollLeft+x-img.offsetLeft)/img.clientWidth,b=(box.scrollTop+y)/img.clientHeight
+ zoom=Math.max(.12,Math.min(s,6));size();box.scrollTo(img.offsetLeft+a*img.clientWidth-x,b*img.clientHeight-y)
+}
+img.onload=size
+q('width').onclick=()=>{zoom=1;size();box.scrollTo(0,0)}
+q('fit').onclick=()=>{zoom=Math.min(1,(box.clientHeight-3)*img.naturalWidth/(img.naturalHeight*box.clientWidth));size();box.scrollTo(0,0)}
+q('plus').onclick=()=>scale(zoom*1.4);q('minus').onclick=()=>scale(zoom/1.4)
+img.onpointerdown=e=>{if(e.pointerType==='touch')return;drag=[e.clientX,e.clientY,box.scrollLeft,box.scrollTop];img.setPointerCapture(e.pointerId)}
+img.onpointermove=e=>{if(drag)box.scrollTo(drag[2]+drag[0]-e.clientX,drag[3]+drag[1]-e.clientY)}
+img.onlostpointercapture=()=>drag=null
+img.ondblclick=e=>scale(zoom>1.1?1:2,e.clientX,e.clientY-box.getBoundingClientRect().top)
+box.addEventListener('wheel',e=>{if(e.ctrlKey&&!tab){e.preventDefault();scale(zoom*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY-box.getBoundingClientRect().top)}},{passive:false})
+window.onresize=size
+window.onkeydown=e=>{if(e.target.tagName==='SELECT'||e.ctrlKey)return;if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);if(e.key==='Escape')display(false)}
+q('case').onchange=()=>load();q('rev').onchange=()=>load(index)
+q('cad').onclick=()=>choose('cad','Fre192');q('sw').onclick=()=>choose('sw','OAM189')
+q('grid').onclick=()=>display(!tab)
+if(location.hash==='#sw')q('sw').click();else q('cad').click()
+</script></html>

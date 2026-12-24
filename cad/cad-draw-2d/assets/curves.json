@@ -1,0 +1,66 @@
+{
+  "project": {
+    "profile": "CUSTOM",
+    "purpose": "外形及曲线交换验证",
+    "basis": "独立示意，未指定行业标准",
+    "unit": "mm",
+    "scale": "1:1"
+  },
+  "entities": [
+    {
+      "id": "logo",
+      "type": "spline",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          12,
+          4
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          33,
+          12
+        ],
+        [
+          45,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "oval",
+      "type": "ellipse",
+      "center": [
+        19,
+        28
+      ],
+      "major": [
+        14,
+        3
+      ],
+      "ratio": 0.48
+    },
+    {
+      "id": "note",
+      "type": "text",
+      "p": [
+        0,
+        41
+      ],
+      "value": "独立曲线示例"
+    }
+  ],
+  "checks": [
+    {
+      "op": "count",
+      "type": "ellipse",
+      "expected": 1
+    }
+  ]
+}

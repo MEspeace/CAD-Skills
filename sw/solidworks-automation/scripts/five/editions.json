@@ -1,0 +1,95 @@
+{
+  "CN-M": {
+    "swBase": "GB",
+    "enum": 7,
+    "unit": "mm",
+    "view": "first",
+    "sheet": "A3",
+    "standards": [
+      "GB/T 14665-2012",
+      "GB/T 4457.4-2002",
+      "GB/T 4458.4-2003",
+      "GB/T 4458.1-2002",
+      "GB/T 1182-2018"
+    ]
+  },
+  "ISO-M": {
+    "swBase": "ISO",
+    "enum": 2,
+    "unit": "mm",
+    "view": "first",
+    "sheet": "A3",
+    "standards": [
+      "ISO 128-2:2022",
+      "ISO 128-3:2022",
+      "ISO 5456-2:1996",
+      "ISO 129-1:2018",
+      "ISO 129-1:2018/Amd 1:2020",
+      "ISO 1101:2017",
+      "ISO 7200:2004",
+      "ISO 5455:1979"
+    ]
+  },
+  "EN-M": {
+    "swBase": "ISO",
+    "enum": 2,
+    "unit": "mm",
+    "view": "first",
+    "sheet": "A3",
+    "standards": [
+      "EN ISO 128-2:2022",
+      "EN ISO 128-3:2022",
+      "EN ISO 129-1:2019 + A1:2021",
+      "EN ISO 1101:2017"
+    ]
+  },
+  "DE-M": {
+    "swBase": "DIN",
+    "enum": 3,
+    "unit": "mm",
+    "view": "first",
+    "sheet": "A3",
+    "standards": [
+      "DIN EN ISO 128-2:2023-06",
+      "DIN EN ISO 128-3:2024-06",
+      "DIN EN ISO 129-1:2022-02",
+      "DIN EN ISO 1101:2017-09"
+    ]
+  },
+  "UK-M": {
+    "swBase": "BS",
+    "enum": 5,
+    "unit": "mm",
+    "view": "third",
+    "sheet": "A3",
+    "standards": [
+      "BS 8888:2025",
+      "BS EN ISO 128-2:2022",
+      "BS EN ISO 129-1:2019+A1:2021"
+    ]
+  },
+  "US-M": {
+    "swBase": "ANSI",
+    "enum": 1,
+    "unit": "in",
+    "view": "third",
+    "sheet": "ANSI B",
+    "standards": [
+      "ASME Y14.2-2014 (R2020)",
+      "ASME Y14.3-2012 (R2024)",
+      "ASME Y14.5-2018 (R2024)"
+    ]
+  },
+  "JP-M": {
+    "swBase": "JIS",
+    "enum": 4,
+    "unit": "mm",
+    "view": "third",
+    "sheet": "A3",
+    "standards": [
+      "JIS B 0001:2019",
+      "JIS Z 8315-2:1999",
+      "JIS Z 8312:1999"
+    ]
+  }
+}

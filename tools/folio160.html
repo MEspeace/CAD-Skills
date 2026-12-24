@@ -1,0 +1,140 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机械审图 · 1.6.0</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dce5e8;color:#183545;font:15px/1.5 "Microsoft YaHei",sans-serif}body,html{height:100%}body{display:flex;flex-direction:column}
+header,nav,.bar,footer{display:flex;align-items:center;gap:8px;padding:9px 2vw;flex-wrap:wrap}header{background:#122e40;color:white;gap:13px}header b{font-size:19px;letter-spacing:1px}header small{color:#abd2dc}a{color:#06635d;text-underline-offset:4px}header a{color:#d6f8f1}button,select{font:inherit;cursor:pointer;color:inherit;border:1px solid #c9d5d9;background:white;border-radius:5px;padding:5px 11px}select{max-width:100%;font-weight:600;color:#163242}button:hover{background:#edf6f7}button.active{background:#016860;border-color:#016860;color:white}header button{border-color:#52717c;background:#284756}header button:hover{background:#41636e}header button.active{background:#c5ece6;color:#103b39}.push{margin-left:auto}nav{background:white;border-bottom:1px solid #d7e1e4}.bar,footer{background:#f4f8f9}.bar{padding-block:6px}.bar button{padding:3px 11px}footer{font-size:13px;color:#415b6c;padding-block:6px}.line{width:1px;height:25px;background:#bccad2;margin-inline:5px}#frame{overflow:auto;flex:1;min-height:320px;padding:0;position:relative;scrollbar-color:#869ba2 #dae4e6;overscroll-behavior:contain}
+#sheet{display:block;margin:auto;background:white;cursor:grab;box-shadow:0 2px 8px #223a4326;user-select:none}#sheet:active{cursor:grabbing}#info{color:#124f53;font-weight:bold}#tables{background:white;min-width:max-content;padding:24px 3vw 60px}table{border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums;width:100%;text-align:right}td,th{padding:9px 15px;border-bottom:1px solid #d3e0e5}th{background:#215264;color:white;position:sticky;top:0}tr:nth-child(even){background:#f3f7f9}tr:hover{background:#e0f3f0}td:first-child,th:first-child{text-align:left}h2{font-size:18px}#percent{min-width:46px;text-align:center}#pages{display:contents}[hidden]{display:none!important}
+@media(max-width:800px){header,nav,.bar,footer{padding:7px;gap:5px}header b{font-size:16px}header small,.line,.note{display:none}button,select,.bar button{font-size:14px;padding:5px 7px}.push{margin-left:0}#info{width:100%}footer{font-size:12px}#frame{min-height:50vh}#percent{min-width:36px}}
+nav{gap:5px}nav button{font-size:14px;padding:5px 9px}#reg{background:#f6eee3;color:#824300}dialog{color:#173544;width:94vw;max-width:1550px;height:88vh;border:0;border-radius:10px;padding:16px;box-shadow:0 12px 44px #152f3d55}dialog::backdrop{background:#09253780}#list{overflow:auto;max-height:calc(88vh - 165px)}#list table{font-size:14px;white-space:nowrap}#list td,#list th{padding:7px 10px}#find{font:inherit;border:1px solid #95acb5;border-radius:4px;padding:5px 7px;max-width:64vw}#panel .bar{padding-inline:7px}#notice{font-size:14px;margin:10px 5px}#panel button{padding:6px 9px}#list td button{padding:2px 7px;color:#006359;border:1px solid #87b8b0;background:#effbf8}#list td button:hover{background:#cbeee5}#list td:first-child{font-weight:bold}#reg{font-weight:bold}nav{max-height:130px;overflow:auto}@media(max-width:730px){#list{max-height:49vh}nav button{font-size:13px;padding-inline:6px}}
+</style>
+<header><b>机械审图</b><small>1.6.0　/ 本地复核</small><select id="case" aria-label="选择样件"></select><small id="source"></small><a class="push" target="_blank" href="Details-BCD.pdf">局部图册</a><a href="Station-maps.pdf" target="_blank">孔段坐标</a><a href="Machining.pdf" target="_blank">加工附页</a><a target="_blank" href="Mechanical-A3.pdf">全套 PDF</a></header>
+<nav><span id="pages"></span><button id="reg">特征与逐面核查</button><button id="grid" class="push">大字表格</button></nav>
+<div class="bar"><span id="info"></span><span class="push"></span><button id="jump">看位置图</button><button id="map">回到索引</button><span id="spots" style="display:contents"></span><button id="minus" aria-label="缩小">−</button><span id="percent"></span><button id="plus" aria-label="放大">＋</button><button id="width">适宽</button><button id="fit">整页</button><span class="line"></span><a id="pdf" target="_blank">单页 PDF</a><a id="dwg">DWG</a><a id="evidence" target="_blank">核对记录</a></div>
+<main id="frame"><img id="sheet" draggable="false" alt="图纸预览"><div id="tables" hidden></div></main>
+<footer><span id="hint"></span><span class="push note">双击缩放　·　拖动平移　·　← → 翻页　·　仅供复核</span></footer>
+<dialog id="panel"><div class="bar"><b id="rtitle"></b><button id="feat">全部特征</button><button id="face">逐面登记</button><button id="pending">补证面</button><button id="trim">边界待核</button><button id="stage">孔段 / 槽端</button><input id="find" placeholder="编号、轴向或类型" aria-label="筛选"><select id="unit" aria-label="长度单位"><option>mm</option><option>in</option></select><button class="push" id="close">关闭</button></div><p id="notice"></p><div id="list"></div></dialog>
+<script>
+const registers=__REGISTERS__
+const data=__CATALOG__,q=id=>document.getElementById(id),img=q('sheet'),box=q('frame')
+const terms={'OFFSET SECTION':'四视总图','SURFACE SAMPLES':'曲面','BODY REGISTER':'实体清单','FEATURE DIMENSIONS':'特征尺寸','FRONT + A-A':'主视与剖视','TOP + RIGHT':'俯视与右视','B1':'区域索引','B2':'联合放大','MACHINING EVIDENCE':'加工链','FACE EVIDENCE':'表面补证','STATION MAP':'孔段坐标','STRIP FRONT':'主视分段','STRIP A-A':'剖面分段','STRIP TOP':'俯视分段','STRIP RIGHT':'右视分段'}
+const type={'LOCAL CUT':'局部剖视','EXTERIOR':'外形放大','SECTION LEG':'剖面放大'}
+let item,pages,index=0,zoom=1,drag=null,tab=false
+function load(){
+ item=data.find(x=>x.id===q('case').value)
+ q('source').textContent=item.solids+' 个实体　/　'+item.faces+' 个面'
+ const base='cases/'+item.id+'/'
+ q('evidence').href=base+'checks.json'
+ q('reg').hidden=!registers[item.id]
+ pages=item.pages.map(p=>{
+  const path=base+p.id+'/sheet'
+  const hint=p.view==='B2'?item.zones.map(z=>z.letter+' '+type[z.mode]).join('　 /　')+'　·　四角是取图范围':
+   p.view==='B1'?'按索引字母对照放大页，四角是局部窗口范围。':p.group==='T'?'按序号连续读图，留有 8 mm 纸面重叠区。':
+   p.group==='M'?'本件全部特征按页列出。点“特征与逐面核查”查找编号。':p.group==='S'?'原点为模型坐标最小值。孔段长度是圆柱壁的跨度，钻深须另核。':p.group==='F'?'左侧为代表面投影。完整记录见“特征与逐面核查”。':p.view==='OFFSET SECTION'?'总图供核对方位，分视页可查看细节。':'请按图示单位及标注读数。'
+  const info=item.profile+'　·　'+p.scale+'　·　'+item.unit+'　·　'+(p.view==='B2'?'放大 '+Number(item.gain.toFixed(2))+' 倍':p.dims+' 个原生尺寸')
+  return {...p,title:p.id+' '+terms[p.view],pic:path+'.png',pdf:path+'.pdf',dwg:path+'.dwg',info,hint}
+ })
+ q('pages').replaceChildren(...pages.map((p,i)=>{let b=document.createElement('button');b.textContent=p.title;b.onclick=()=>show(i);return b}))
+ show(pages.findIndex(p=>p.view==='B2'))
+}
+function show(i){
+ index=(i+pages.length)%pages.length;let p=pages[index]
+ Array.from(q('pages').children).forEach((b,j)=>b.classList.toggle('active',index===j))
+ for(const a of ['pdf','dwg'])q(a).href=p[a]
+ q('info').textContent=(item.projection==='first'?'第一角':'第三角')+'　·　'+p.info
+ q('hint').textContent=p.hint
+ q('grid').hidden=!p.tables?.length
+ q('jump').hidden=!registers[item.id]
+ q('jump').textContent=p.group==='S'?'看联合放大':'看位置图'
+ q('map').hidden=!['B1','B2'].includes(p.view)
+ q('map').textContent=p.view==='B1'?'看放大图':'回到索引'
+ q('spots').replaceChildren(...(p.view==='B2'?item.zones.map((z)=>{const b=document.createElement('button');b.textContent='看 '+z.letter;b.onclick=()=>centre(z);return b}):[]))
+ img.alt=item.label+' '+p.title
+ img.src=p.pic
+ display(false)
+}
+function display(withTable){
+ tab=withTable;img.hidden=tab;q('tables').hidden=!tab
+ q('grid').textContent=tab?'返回图纸':'大字表格'
+ for(const b of ['minus','plus','width','fit','percent'])q(b).hidden=tab
+ if(tab){
+  let pane=q('tables');pane.replaceChildren()
+  for(const rows of pages[index].tables){
+   const title=document.createElement('h2'),t=document.createElement('table')
+   title.textContent=rows[0].filter(Boolean).join(' / ');pane.append(title,t)
+   rows.slice(1).forEach((row,i)=>{let r=t.insertRow();for(const v of row){let c=document.createElement(i===0?'th':'td');c.textContent=v;r.append(c)}})
+  }
+ }
+ zoom=1;size();box.scrollTo(0,0)
+}
+function size(){img.style.width=(box.clientWidth*zoom)+'px';q('percent').textContent=Math.round(zoom*100)+'%'}
+function scale(s,x=box.clientWidth/2,y=box.clientHeight/2){
+ if(tab||!img.naturalWidth)return
+ const a=(box.scrollLeft+x-img.offsetLeft)/img.clientWidth,b=(box.scrollTop+y)/img.clientHeight
+ zoom=Math.max(.12,Math.min(s,6));size();box.scrollTo(img.offsetLeft+a*img.clientWidth-x,b*img.clientHeight-y)
+}
+img.onload=size
+q('width').onclick=()=>{zoom=1;size();box.scrollTo(0,0)}
+q('fit').onclick=()=>{zoom=Math.min(1,(box.clientHeight-3)*img.naturalWidth/(img.naturalHeight*box.clientWidth));size();box.scrollTo(0,0)}
+q('plus').onclick=()=>scale(zoom*1.4);q('minus').onclick=()=>scale(zoom/1.4)
+img.onpointerdown=e=>{if(e.pointerType==='touch')return;drag=[e.clientX,e.clientY,box.scrollLeft,box.scrollTop];img.setPointerCapture(e.pointerId)}
+img.onpointermove=e=>{if(drag)box.scrollTo(drag[2]+drag[0]-e.clientX,drag[3]+drag[1]-e.clientY)}
+img.onlostpointercapture=()=>drag=null
+img.ondblclick=e=>scale(zoom>1.1?1:2,e.clientX,e.clientY-box.getBoundingClientRect().top)
+box.addEventListener('wheel',e=>{if(e.ctrlKey&&!tab){e.preventDefault();scale(zoom*(e.deltaY<0?1.2:1/1.2),e.clientX,e.clientY-box.getBoundingClientRect().top)}},{passive:false})
+window.onresize=size
+window.onkeydown=e=>{if(q('panel').open||e.target.tagName==='SELECT'||e.ctrlKey)return;if(e.key==='ArrowLeft')show(index-1);if(e.key==='ArrowRight')show(index+1);if(e.key==='Escape')display(false)}
+q('case').replaceChildren(...data.map(c=>new Option(c.profile+'　'+c.label+'　'+c.id,c.id)))
+q('case').onchange=()=>load()
+q('case').value='NAT31'
+q('grid').onclick=()=>display(!tab)
+
+q('jump').onclick=()=>{const i=pages.findIndex(p=>p.group==='S');show(pages[index].group==='S'||i<0?pages.findIndex(p=>p.view==='B2'):i)}
+function centre(z){
+ const [x,y,w,h]=z.slot
+ zoom=Math.min(3.7,Math.min(box.clientWidth/(w+4),box.clientHeight/(h+4))*420/box.clientWidth)
+ zoom=Math.max(1.45,zoom);size()
+ box.scrollTo(img.clientWidth*(x+w/2)/420-box.clientWidth/2,img.clientHeight*(1-(y+h/2)/297)-box.clientHeight/2)
+}
+q('map').onclick=()=>show(pages.findIndex(p=>p.view===(pages[index].view==='B1'?'B2':'B1')))
+let mode='feat'
+function table(){
+ const a=registers[item.id],f=q('unit').value==='mm'?1:25.4,fmt=n=>n==null?'—':String(+(n/f).toFixed(6)),seq=b=>b?.map(fmt).join(' / ')||'—'
+ const names={analytic:'解析复验',sampled:'局部采样',trim_review:'边界待核'}
+ const printed=(id,kind)=>{const m=pages.find(p=>p.group===kind && p.tables.some(tb=>tb.slice(2).some(line=>kind==='M'?line[0]===id:line[1].split('-')[0]===id)));return m?.id||'—'}
+ let headers=mode==='feat'?['特征','形状','轴向','面号','A / B / 长度','角度 °','轴心 U / V','轴段起止','状态','加工页','位置图']:['面号','曲面类型','状态','面积 '+q('unit').value+'²','最小 X / Y / Z','最大 X / Y / Z','相邻面']
+ let rows=mode==='feat'?a.features.map(t=>[t.id,t.form,t.axis,t.faces?.join(', '),seq(t.values),t.angle==null?'—':+t.angle.toFixed(4),seq(t.uv),seq([t.start,t.end]),t.state,printed(t.id,'M'),printed(t.id,'S')]):
+  a.faces.filter(t=>mode!=='pending'||!t.evidence).map(t=>[t.face,t.type,t.state,+(t.area_mm2/f/f).toFixed(6),seq(t.bounds[0]),seq(t.bounds[1]),t.adjacent?.join(', ')])
+ if(mode==='pending'||mode==='trim'||mode==='face'){
+  headers=['面号','核查结果','类型','特征号','面积 '+q('unit').value+'²','边界采样点','同参最大偏差','单位法向 / 轴向','角度 °','轴向跨度','几何范围下限','几何范围上限']
+  rows=a.faces.filter(x=>mode==='face'||(x.support&&(mode!=='trim'||x.support.proof.evidence==='trim_review'))).map(x=>{
+   const s=x.support,v=s?.proof
+   return [x.face,names[v?.evidence]||'站位 / 轴段',x.type,x.ref??'—',+(x.area_mm2/f/f).toFixed(6),v?.boundary_sites??'—',v?(v.max_trim_error_mm/f).toPrecision(4):'—',s?.axis?s.axis.map(n=>+n.toFixed(6)).join(' / '):'—',s?.angle_deg==null?'—':+s.angle_deg.toFixed(4),fmt(s?.run_mm),seq(x.bounds[0]),seq(x.bounds[1])]
+  })
+ }
+ if(mode==='stage'){
+  headers=['位置图','图中号','特征编号','类别','轴向','坐标轴','平面坐标','直径或槽宽','起点','终点','轴向跨度']
+  rows=pages.filter(p=>p.group==='S').flatMap(p=>p.tables.flatMap(tb=>tb.slice(2).map(d=>{
+    const raw=d.slice(3).map(t=>Number(t.replace(',','.'))*(item.unit==='in'?25.4:1))
+    return [p.id,d[0],d[1],({I:'内孔',O:'外圆',SA:'槽端 A',SB:'槽端 B'})[d[2]],tb[1][6][0],tb[1][3]+' / '+tb[1][4],seq(raw.slice(0,2)),...raw.slice(2).map(fmt)]
+  })))
+ }
+ const filter=q('find').value.toLowerCase().trim()
+ const picked=rows.filter(t=>t.join(' ').toLowerCase().includes(filter))
+ const tb=document.createElement('table')
+ for(const [i,row] of [headers,...picked].entries()){const tr=tb.insertRow();for(const v of row){const cell=document.createElement(i===0?'th':'td');cell.textContent=v??'—'
+ const number=(mode==='stage'&&cell.cellIndex===-1&&tr.cells.length===0)||(mode==='feat'&&tr.cells.length>=8)
+ if(i>0&&number&&Number.isInteger(v)){
+  const button=document.createElement('button');button.textContent='第 '+v+' 页';button.onclick=()=>{q('panel').close();show(v-1)};cell.replaceChildren(button)
+ }
+ if(v==='边界待核'){cell.style.color='#ab3827';cell.style.fontWeight='bold'}
+ tr.append(cell)}}
+ q('list').replaceChildren(tb);q('list').scrollTo(0,0)
+ q('notice').textContent=picked.length+' / '+rows.length+' 项　·　长度 '+q('unit').value+'　·　'+(mode==='feat'?'孔与外圆的 A、B 为端径，槽为宽与节距，圆环为小半径与大半径。请按设计依据确认用途。':mode==='stage'?'取自 DWG 实际表值，保留源图舍入精度。点击页码查看定位图。':'边界待核请查看详细记录。解析复验与曲面采样不代表工艺批准。')
+ for(const m of ['feat','pending','face','trim','stage'])q(m).classList.toggle('active',m===mode)
+}
+for(const m of ['feat','pending','face','trim','stage'])q(m).onclick=()=>{mode=m;q('find').value='';table()}
+q('unit').onchange=table;q('find').oninput=table
+q('reg').onclick=()=>{q('unit').value=item.unit;q('rtitle').textContent=item.id+'　/　'+item.label;q('feat').click();q('panel').showModal()}
+q('close').onclick=()=>q('panel').close()
+if(data.find(c=>c.id===location.hash.slice(1)))q('case').value=location.hash.slice(1)
+load()
+</script></html>

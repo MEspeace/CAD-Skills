@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>机械图纸复核 · 1.6.1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.6 "Microsoft YaHei UI",sans-serif;color:#183644;background:#edf2f2}header{background:#123340;color:white;padding:17px 3vw;display:flex;align-items:center;gap:25px}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:.7px}header span,small{font-size:12px;color:#587078}header span{color:#a8ced0}.split{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}header nav{margin-left:auto;display:flex;gap:20px;flex-wrap:wrap}a{color:#006c6a;text-underline-offset:4px;text-decoration-thickness:1px}nav a{color:#ffffff}main{max-width:1740px;margin:auto;padding:16px 2.8vw}button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #bccccf;background:white;padding:6px 13px;border-radius:5px}button:hover,button:focus-visible{background:#eaf3f1}.on,.on:hover{background:#006b68;color:white;border-color:#006b68}.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}select{min-width:270px}.muted{color:#53737a}.deck{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:15px;margin-top:14px}.panel{background:white;border:1px solid #d4dfe1;border-radius:8px;overflow:hidden}.line{padding:12px 16px}.panel h2{font-size:17px}.board{background:#dfe6e8;overflow:auto;height:clamp(435px,calc(100vh - 266px),990px);padding:8px}.paper{position:relative;background:#fff;box-shadow:0 2px 7px #15344020;margin:auto;aspect-ratio:420/297;cursor:zoom-in}.paper img,svg{display:block;width:100%;height:100%;position:absolute;inset:0}svg{pointer-events:none}aside{display:flex;flex-direction:column;gap:11px;min-width:0}section{padding:14px 16px}aside h3{font-size:15px;margin-bottom:7px}p{font-size:13px;color:#3a555c;margin:6px 0}b{font-weight:600}.rule{border-top:3px solid #008078}.warn{background:#fff5e5;border-radius:5px;padding:6px 9px;color:#825017;font-size:12px;margin-top:9px}.tag{display:inline-block;font-size:12px;color:#09665f;background:#e0f3ee;padding:3px 7px;border-radius:4px}.links{display:flex;gap:15px;flex-wrap:wrap}.links a{font-size:13px}.nums{font:600 14px Consolas,monospace}.drow{border:0;border-bottom:1px solid #e5ebeb;border-radius:0;width:100%;display:grid;grid-template-columns:34px 1fr auto;text-align:left;padding:5px 4px;align-items:center;font-size:13px}.drow.chosen{background:#fff1ce;color:#6c4514}.sub{font-size:12px;color:#607682}.fine{padding:12px 0 2px;font-size:12px;color:#53676d}#choices button{padding:5px 10px}#curve{font-size:13px;line-height:1.6}.size{font-size:12px;background:#ecf2f1;border-radius:4px;padding:5px 8px;color:#45605f}.sm{font-size:12px;padding:4px 10px}#heading{font-size:16px}.title{padding:11px 16px}.tab{padding:5px 11px;font-size:13px}
+@media(max-width:1100px){.deck{grid-template-columns:1fr}.board{height:67vw;max-height:750px}aside{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.drow{padding:6px 3px}}@media(max-width:710px){header{align-items:flex-start;flex-direction:column;gap:8px}header nav{margin:0;gap:12px;font-size:13px}main{padding:12px}.board{height:69vw}.line{padding:10px}aside{display:flex}select{width:100%;min-width:0}h1{font-size:20px}.fine{font-size:11px}#choices button{font-size:12px}#headstats{display:none}}
+</style>
+<header><div><h1>机械图纸复核</h1><span>MECHANICAL STUDIO　 /　1.6.1 LOCAL　 /　A3</span></div><nav><a href="../Brief-161-local/index.html">文字出图</a><a href="../Chain-161-local/index.html">尺寸链试算</a><a href="../Requirements-161-local/index.html">技术要求</a><a href="Mechanical-A3.pdf">整册 PDF ↗</a></nav></header>
+<main>
+<div class="split"><div class="bar"><select id="cases" aria-label="样件或标法"></select><div class="bar" id="choices"></div></div><span class="sub" id="headstats"></span></div>
+<div class="deck"><div class="panel">
+<div class="split title"><div class="bar"><h2 id="heading"></h2><span class="size" id="info"></span></div><div id="tabs" class="bar"></div></div>
+<div class="board" id="board"><div class="paper" id="paper"><img id="sheet" alt="原生 DWG 的 A3 出图预览"><svg viewBox="0 0 420 297" id="overlay"></svg></div></div>
+<div class="split line"><div class="bar"><button class="sm" id="fit">整页</button><button id="larger" class="sm">放大 ＋</button><span id="page" class="sub"></span></div><div id="downloads" class="links"></div></div>
+</div>
+<aside><section class="panel rule"><div class="split"><h3 id="why"></h3><span id="method" class="tag"></span></div><div id="desc"></div></section>
+<section class="panel"><div class="split"><h3>图上尺寸</h3><small id="unit"></small></div><div id="curve"></div><div id="dimensions"></div><p id="note" class="sub"></p></section>
+<section class="panel"><div class="split"><h3>回读检查</h3><span class="tag">仅供复核</span></div><div id="proof"></div></section></aside>
+</div>
+<div class="split fine"><span>点图纸放大，点尺寸定位。黄色标记只在阅读页显示。局部图数量不含薄边复核附页。</span><div class="links"><a href="sources.json">样件出处</a><a href="../Mechanical-160/index.html">原加工附页</a><a href="README.md">使用说明</a></div></div>
+</main>
+<script>
+const db=/*CATALOG*/, q=k=>document.getElementById(k),list=db.cases,sel=q('cases'),img=q('sheet'),box=q('board'),paper=q('paper')
+const reasons={LOCAL:['局部剖视','内部轮廓集中，可在同一切深开口。母图保留完整外形，另页用波浪线限定剖开范围。'],DISTRIBUTED:['阶梯剖视','隐藏线分散在多个区段，保留整条 A-A 剖切路径及剖面，避免只表达一处内腔。'],NO_SAFE_BREAK:['保留整剖','局部开口未能同时证明切深和外表面支承，改用已核对的 A-A 阶梯剖。'],EXTERNAL:['三视投影','俯视方向的内部遮挡未达到开剖条件，保留三视图。'],'PARTIAL FACE':['局部面形','只提取指定平面的修剪边界。法线与正投影视向平行，图面标注该面的外廓。'],'AUXILIARY FACE':['斜面真形','正投影会缩短斜面的尺寸。按面法线另建视向，单列真形和两个方向的外廓。']}
+const modes={hybrid:'混合',chain:'连续',baseline:'共基准'},roles={baseline:'基准位置',chain:'相邻位置',functional:'指定功能跨距',overall:'外廓',feature:'局部特征',bridge:'补充定位'}
+const faults={LOST_DETAIL:'删除局部剖面线段',FALSE_HATCH:'移位剖面填充',BROKEN_CHAIN:'删除定位尺寸',US_VALUE:'移动英寸尺寸端点',MOVED_INDEX:'挪动局部索引',LOST_HIDDEN:'删除隐藏线',DOUBLE_EDGE:'重复轮廓',LOST_SECTION:'删除截交线',LOST_AXIS:'删除中心线',LOST_OUTLINE:'删除轮廓',LOST_ROUTE:'删除剖切路径',SWAPPED_VIEW:'换错视图图层',WRONG_UNITS:'误改单位',TEXT_OVERRIDE:'覆盖尺寸文字'}
+const notes={'datum-contrast':'三条尺寸均从左端起算。两中心间距可由相减得到。','pitch-contrast':'逐段标 47.15、31.35 和 6。总长由三段相加得到。','span-contrast':'直接控制 31.35，保留 84.5 总长。末端 6 不再作为控制尺寸。'}
+let item,page,z=1,focus=-1
+function btn(text,fn,current,cl=''){let e=document.createElement('button');e.textContent=text;e.className=cl+(current?' on':'');e.onclick=fn;return e}
+function fit(f=1,x=210,y=148.5){z=f;let w=Math.min(box.clientWidth-18,(box.clientHeight-18)*420/297)*z;paper.style.width=w+'px';box.scrollLeft=w*x/420-box.clientWidth/2;box.scrollTop=w*y/420-box.clientHeight/2;paper.style.cursor=z>1?'zoom-out':'zoom-in'}
+function size(s){return s<1?Math.round(1/s)+'∶1':s===1.5?'2∶3':s===2.5?'2∶5':'1∶'+s}
+function choose(id,num=0){
+ item=list.find(a=>a.id===id)||list[0];sel.value=item.id;page=item.pages[num];focus=-1;fit()
+ img.src=page.link+'.png';q('overlay').replaceChildren()
+ q('info').textContent=item.profile+'　'+(item.projection=='first'?'第一角':'第三角')+'　'+size(page.scale)
+ q('heading').textContent=item.key+'　'+item.title
+ q('tabs').replaceChildren(...item.pages.map((p,i)=>btn(p.label,()=>choose(item.id,i),p===page,'tab')))
+ q('choices').replaceChildren(...[['NVU320','自动布局'],['datum-contrast','共基准'],['pitch-contrast','连续节距'],['span-contrast','指定孔距']].map(([id,t])=>btn(t,()=>choose(id),item.id===id)))
+ q('downloads').innerHTML=['dwg','dxf','pdf'].map(t=>'<a href="'+page.link+'.'+t+'">'+t.toUpperCase()+'</a>').join('')+'<a href="cases/'+item.id+'/decision.json">选图记录</a><a href="cases/'+item.id+'/audit.json">核对记录</a>'
+ if(item.group==='pilot')q('downloads').innerHTML+='<a href="cases/NVC225/NVC225-reference.pdf">16 孔坐标与底稿</a>'
+ q('page').textContent='A3　'+page.number+' / '+db.counts.pages
+ const plane=item.group==='planes',n=plane?0:item.zones.length
+ q('why').textContent=reasons[item.why][0];q('method').textContent=plane?'指定面号':n+' 处局部图'
+ let more=plane?'边界复算最大差 '+item.error.toFixed(6)+' mm。面内轮廓不表示整件可见性。':(n?['正视','俯视','右视'][item.parent]+'标出 '+(n===2?'B、C 两处，分别核对。':'B 处，见局部页。'):'没有再添加局部放大窗。')
+ if(item.reading?.length)more+=' 两个薄边另附阅读图，分段时保留重叠。'
+ q('desc').innerHTML='<p>'+reasons[item.why][1]+'</p><p>'+more+'</p>'
+ q('curve').textContent=item.group==='pilot'?'孔位朝向俯视方向。16 个中心及特征见下方底稿第 4 至 6 页。':num===0&&!plane?(notes[item.id]||'横向'+modes[item.mode[0]]+'，纵向'+modes[item.mode[1]]+'。'):''
+ q('unit').textContent=page.unit==='in'?'英寸 / 毫米':'毫米'
+ q('dimensions').replaceChildren(...page.dims.map((d,i)=>{
+  const t=btn('',()=>mark(i),false,'drow'),x=d.axis?'Y':d.view==='V03'?'深':'X'
+  t.innerHTML='<span class="muted">'+x+'</span><span>'+(roles[d.role]||'尺寸')+'</span><span class="nums">'+(page.unit==='in'?(d.mm/25.4).toFixed(4)+' / ':'')+Number(d.mm.toFixed(3))+'</span>';return t}))
+ q('note').textContent=(!page.dims.length?'阅读附页只核轮廓。':(item.deferred&&num===0?'另有 '+item.deferred+' 个轴向位置未排入主图，请查完整附页。':'点击尺寸行查看引出位置。'))
+ q('proof').innerHTML='<p>'+page.paths.toLocaleString()+' 条图形路径 · '+page.printed.toLocaleString()+' 个实线采样</p>'+(item.fault?'<p>故障副本已拦截 · '+faults[item.fault.kind]+'</p>':'')+'<div class="warn">'+(item.group==='contrast'?'仿真要求，仅供比较标法。':'未批准生产。')+' 公差、材料与工艺需另核。</div>'
+}
+function mark(i){const d=page.dims[i];focus=i;Array.from(q('dimensions').children).forEach((e,j)=>e.classList.toggle('chosen',i===j))
+ q('overlay').innerHTML='<polyline points="'+d.p.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="#e98900" stroke-width="1.6" opacity=".63"/>'+[0,3].map(j=>'<circle cx="'+d.p[j][0]+'" cy="'+d.p[j][1]+'" r="2.1" fill="none" stroke="#006863" stroke-width=".7"/>').join('')
+ fit(1.9,...d.mid)}
+list.forEach(a=>sel.add(new Option(a.profile+'　'+a.title+'　'+a.key,a.id)))
+sel.onchange=()=>choose(sel.value)
+q('fit').onclick=()=>choose(item.id,item.pages.indexOf(page));q('larger').onclick=()=>fit(z>=4?1:z*1.5)
+paper.onclick=e=>{let b=paper.getBoundingClientRect();fit(z>1?1:2.3,(e.clientX-b.left)*420/b.width,(e.clientY-b.top)*297/b.height)}
+q('headstats').textContent='15 件样件　·　'+db.counts.pages+' 张原生图　·　14 张故障副本'
+window.onresize=()=>fit();choose(location.hash.slice(1)||'NVU320')
+</script></html>

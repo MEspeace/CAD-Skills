@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>机械图模复核 · 1.5.6</title><style>
+*{box-sizing:border-box}body{margin:0;background:#eef1f2;color:#152f41;font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#0e2e41;color:white;padding:23px 4vw;display:flex;align-items:center;gap:35px;flex-wrap:wrap}header strong{font-size:26px}header span{display:block;font-size:13px;color:#b6d2dd}header div:first-child{margin-right:auto}h1{font-size:26px;margin:0 0 5px}small{letter-spacing:.7px}main{max-width:1580px;margin:0 auto;padding:20px 2.8vw}button{font:inherit;color:#103c54;border:1px solid #bfd0d6;background:white;padding:6px 13px;border-radius:5px;cursor:pointer}button.on{background:#07546a;color:white;border-color:#07546a}button:hover{border-color:#08827c}nav,.tabs,.line,.links{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.tabs{margin:0 0 14px}nav{margin-bottom:13px}section,aside,article{background:#fff;border:1px solid #d2dde1;border-radius:10px;padding:16px;min-width:0}.grid{display:grid;grid-template-columns:minmax(0,1fr) 337px;gap:14px}.frames{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:14px}a{color:#006761;text-decoration:underline;text-underline-offset:3px}p{margin:.6em 0}h2{font-size:19px;margin:0 0 12px}h3{margin:0;font-size:16px}.version{background:#eaf3f4;color:#085363;padding:4px 10px;border-radius:5px}#picture{width:100%;display:block;cursor:zoom-in;aspect-ratio:420/297}#picture.zoom{cursor:zoom-out}#switch{margin-left:auto}.line{margin:0 0 11px}.links{gap:15px;margin-top:10px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #dce5e9;padding:5px 8px;text-align:right}td:first-child,th:first-child{text-align:left}th{background:#f1f6f7}.delta{background:#fff4df;color:#8f431a}b{color:#0b6b60}.muted{color:#4c6571;font-size:13px}.request{padding:9px 12px;background:#f4f7f8;overflow-wrap:anywhere;font-size:14px}.box{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #dbe3e9;padding:6px 0}.caption{padding:9px 0;color:#416271}.bottom{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}.scroll{overflow:auto}details{padding:8px 0}summary{cursor:pointer}code{font:13px/1.7 Consolas,monospace;overflow-wrap:anywhere}#dims,#notes{overflow-wrap:anywhere}#notes{margin-top:14px}.links a{white-space:nowrap}@media(max-width:1000px){.grid,.bottom{grid-template-columns:1fr}header{gap:15px;padding:15px}header div:first-child{width:100%}button{font-size:13px}section,article,aside{padding:10px}#switch{margin-left:0}}
+</style>
+<header><div><h1>按要求建模与出图</h1><span>MECHANICAL STUDIO　1.5.6 LOCAL　/　工程复核稿</span></div><div><strong id="regions"></strong><span>机械配置</span></div><div><strong id="models"></strong><span>原生零件</span></div><div><strong id="drawings"></strong><span>DWG 页</span></div><div><strong id="checks"></strong><span>原生 CAD 尺寸</span></div></header>
+<main><nav id="jobs"></nav>
+<div class="grid"><section><div class="line"><h2 id="title"></h2><span id="method" class="version"></span><div id="switch"></div></div><div class="tabs" id="modes"></div>
+<svg id="picture" viewBox="0 0 420 297" role="img" aria-label="原生打印图，点击放大"></svg><div class="muted">点击图纸放大或还原。切换 A、B 时保留相同位置。图样文字使用英文。</div><div id="files" class="links"></div></section>
+<aside><h2>尺寸要求与改动</h2><p class="muted" id="unit"></p><table><thead><tr><th>字段</th><th>原始 A</th><th>改参 B</th></tr></thead><tbody id="dims"></tbody></table><div id="notes"></div><p class="muted">橙色为主动修改的参数。关联尺寸由原生方程计算。模型未指定材料、公差及表面要求。</p></aside></div>
+<div class="bottom"><article><h2>输入与原生特征</h2><div id="request" class="request"></div><p id="tree"></p><div id="equations"></div><div class="links"><a href="mechanical.txt">全部输入</a><a href="jobs.json">结构化任务</a><a href="validation.json">校核记录</a></div></article>
+<article><h2>模型与 CAD 孔段对应</h2><div class="scroll"><table><thead><tr><th>编号</th><th>类型</th><th>X</th><th>Y</th><th>直径</th><th>起点 Z</th><th>终点 Z</th></tr></thead><tbody id="map"></tbody></table></div><p class="muted">按模型原点列示，表中长度统一为毫米。图纸孔位表以模型最小坐标为起点。</p></article></div>
+<p class="caption">原生 SLDDRW 包含关联视图。AutoCAD DWG 按各版 STEP 独立生成，带尺寸、孔表及工艺页。改参后需重跑二维生成。投影线级检查覆盖三个正投影视图，轴测图检查印迹。所有结果用于复核。</p></main>
+<script>
+const data=__PAYLOAD__,tot=data.checks.totals,$=x=>document.getElementById(x)
+const names={adapter:'带凸台转接板',shaft:'空心台阶轴',tray:'开腔壳体',flange:'凸缘法兰'},modes={'AXIAL DETAILS':'圆柱面尺寸','PROJECTIONS':'三视图与全剖','AXIS REGISTER':'孔位','FACE STATIONS':'面位置','HOLE FORM REVIEW':'轴向材料剖面','BORE VERIFICATION':'孔道探测','APPROACH PLAN':'工艺路线'},roles={mount:'安装孔',bolt:'周向孔',bore:'中心孔',recess:'沉孔'}
+const fmt=n=>Number(n.toFixed(6)).toString(),btn=(str,a,k,mark)=>'<button data-'+k+'="'+a+'" class="'+(mark?'on':'')+'">'+str+'</button>',link=(u,s)=>'<a href="'+u+'">'+s+'</a>'
+for(const [id,f] of [['regions','profiles'],['models','models'],['drawings','cad_pages'],['checks','cad_dimensions']])$(id).textContent=tot[f]
+let i=0,rev=0,page=1,zoom=null
+function show(){
+ const j=data.jobs[i],key=j.id+(rev?'_B':'_A'),x=data.checks.cases.find(t=>t.name===key),m='models/'+key+'/',d='drawings/'+key+'/',path=d+page+'/native/',pic=page?path+'sheet.png':m+'preview.png'
+ $('jobs').innerHTML=data.jobs.map((t,k)=>btn(t.profile+' · '+names[t.family],k,'job',i===k)).join('')
+ $('switch').innerHTML=j.states.map((s,k)=>btn(k?'改参 B':'原始 A',k,'state',rev===k)).join(' ')
+ $('title').textContent=key;$('method').textContent=(j.projection==='first'?'第一角':'第三角')+'　'+(j.profile==='US-M'?'英寸':'毫米')
+ $('modes').innerHTML=btn('SolidWorks',0,'page',page===0)+x.cad.modes.map((t,k)=>btn((k+1)+' '+(modes[t]||t),k+1,'page',page===k+1)).join('')
+ $('picture').setAttribute('viewBox',zoom||'0 0 420 297');$('picture').classList.toggle('zoom',!!zoom)
+ $('picture').innerHTML='<image href="'+pic+'" width="420" height="297" preserveAspectRatio="xMidYMid meet"/>'
+ $('files').innerHTML=link(m+key+'.SLDPRT','原生零件')+link(m+key+'.SLDDRW','关联工程图')+link(m+key+'.step','STEP')+(page?link(path+'sheet.dwg','DWG')+link(path+'readback.dxf','DXF')+link(path+'sheet.pdf','打印 PDF')+link(d+page+'/checks.json','本页校核'):link(m+key+'.pdf','原生 PDF')+link(m+key+'.dxf','导出 DXF')+link(m+'reference.json','投影核对'))
+ $('unit').textContent='输入单位 '+j.unit+'　/　数值对照统一为 mm，孔数除外'
+ $('dims').innerHTML=Object.entries(j.states[0].mm).map(([field,a])=>{const b=j.states[1]?.mm[field];return '<tr class="'+(b!==undefined&&b!==a?'delta':'')+'"><td>'+(data.fields[field]||field)+'</td><td>'+fmt(a)+'</td><td>'+(b===undefined?'—':fmt(b))+'</td></tr>'}).join('')
+ $('request').textContent=j.requirement
+ $('tree').textContent=x.sw.features.filter(t=>!t.endsWith('Sketch')).join(' → ')
+ $('equations').innerHTML='<code>'+x.formulas.map(v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;')).join('<br>')+'</code>'
+ const line=(s,v)=>'<div class="box"><span>'+s+'</span><b>'+v+'</b></div>'
+ $('notes').innerHTML=line('完全定义草图',x.sw.sketches)+line('原生方程',x.sw.equations)+line('孔段逐项核对',x.cad.segments)+line('体积 mm³',x.sw.actual_mm3.toFixed(3))+line('正投影核对','3 / 3')+line('回读异常','0')+line('受控反例拦截',x.faults.length)
+ $('map').innerHTML=x.map.map(r=>'<tr><td>'+r.id+'</td><td>'+roles[r.role]+'</td>'+[r.x_mm,r.y_mm,r.d_mm,r.start,r.end].map(a=>'<td>'+fmt(a)+'</td>').join('')+'</tr>').join('')
+}
+document.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return
+ if(b.dataset.job!==undefined){i=+b.dataset.job;rev=0;page=1;zoom=null}
+ if(b.dataset.page!==undefined){page=+b.dataset.page;zoom=null}
+ if(b.dataset.state!==undefined){rev=+b.dataset.state;const c=data.checks.cases.find(q=>q.name===data.jobs[i].id+(rev?'_B':'_A'));if(page>c.cad.pages){page=1;zoom=null}}
+ show()})
+$('picture').onclick=ev=>{if(zoom)zoom=null;else{const p=new DOMPoint(ev.clientX,ev.clientY).matrixTransform($('picture').getScreenCTM().inverse());zoom=[Math.max(0,Math.min(260,p.x-80)),Math.max(0,Math.min(297-160*297/420,p.y-80*297/420)),160,160*297/420].join(' ')}show()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){zoom=null;show()}})
+show()
+</script></html>

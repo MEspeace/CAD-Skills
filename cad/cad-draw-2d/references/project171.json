@@ -1,0 +1,91 @@
+{
+  "profile": "CN-M",
+  "projection": "first",
+  "unit": "mm",
+  "binding": "left",
+  "organization": "MECHANICAL STUDIO",
+  "revision": "A",
+  "source_id": "DEMO-171-A",
+  "edition_basis": "教学评审样例，指定 A3 零件图和 A1 总装图。未提供工艺、公差和签署数据。",
+  "sheets": [
+    {
+      "role": "part",
+      "paper": "A3",
+      "orientation": "landscape",
+      "number": "T-01",
+      "name": "定位底板",
+      "scale": "1:1",
+      "dimension_basis": "代码示例，定位尺寸自左下角起。先核安装孔距，右段作为参考。",
+      "chain_mm": [
+        {
+          "id": "X1",
+          "lo": 0,
+          "hi": 24,
+          "role": "control",
+          "tier": 0
+        },
+        {
+          "id": "PITCH",
+          "lo": 24,
+          "hi": 136,
+          "role": "control",
+          "tier": 0
+        },
+        {
+          "id": "END",
+          "lo": 136,
+          "hi": 160,
+          "role": "reference",
+          "tier": 0
+        },
+        {
+          "id": "TOTAL",
+          "lo": 0,
+          "hi": 160,
+          "role": "control",
+          "tier": 1
+        }
+      ]
+    },
+    {
+      "role": "assembly",
+      "paper": "A1",
+      "orientation": "landscape",
+      "number": "T-00",
+      "name": "双销定位总成",
+      "scale": "2:1",
+      "dimension_basis": "以底板左下角为原点，保留安装、外形与接口尺寸。",
+      "bom": [
+        {
+          "item": 1,
+          "number": "T-01",
+          "name": "定位底板",
+          "material": "",
+          "bodies": [
+            1
+          ]
+        },
+        {
+          "item": 2,
+          "number": "T-02",
+          "name": "定位销",
+          "material": "",
+          "bodies": [
+            2,
+            3
+          ]
+        },
+        {
+          "item": 3,
+          "number": "T-03",
+          "name": "隔套",
+          "material": "",
+          "bodies": [
+            4,
+            5
+          ]
+        }
+      ]
+    }
+  ]
+}

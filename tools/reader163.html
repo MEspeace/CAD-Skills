@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>斜向特征与剖视复核 · 1.6.3</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.65 'Microsoft YaHei UI',sans-serif;color:#193744;background:#eff3f4}header{background:#123341;color:#fff;padding:18px 3vw}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:1px}h2{font-size:17px}h3{font-size:15px}header small{letter-spacing:1.3px;color:#b5dcd9}main{max-width:1770px;margin:auto;padding:15px 2.7vw}.split,.row,nav{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.split{justify-content:space-between}nav{gap:21px}a{color:#00655d;text-underline-offset:4px}header a{color:white}select,button{border:1px solid #c4d2d6;font:inherit;color:inherit;cursor:pointer;background:#fff;padding:5px 12px;border-radius:5px}select{min-width:247px}.active,button.active:hover{color:#fff;background:#006f68;border-color:#006f68}button:hover{background:#e6f3f2}.layout{display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:15px;margin:14px 0}section,.panel{border-radius:8px;border:1px solid #d5e0e4;overflow:hidden;background:white}.pad,section{padding:12px 16px}.bar{padding:11px 15px}section{margin-bottom:12px}section.primary{border-top:3px solid #047e76}.panel{align-self:start}.board{overflow:auto;height:clamp(435px,calc(100vh - 278px),1030px);padding:8px;background:#dce5e8}.paper{position:relative;margin:auto;aspect-ratio:420/297;box-shadow:0 2px 10px #15344117;background:#fff}.paper img,.paper canvas{width:100%;height:100%;position:absolute;inset:0}.paper canvas{pointer-events:none}.tag{background:#e0f3ef;color:#006759;font-size:12px;display:inline-block;padding:3px 8px;border-radius:5px}.note,p{font-size:13px;color:#48626c}p{margin:6px 0}.hint{margin-top:10px;border-left:3px solid #d59239;padding:6px 10px;background:#fff5e3;font-size:13px;color:#794a12}.sub{font-size:12px;color:#55717d}.line{display:flex;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px solid #e5ebec;font-size:13px}.value{font:600 14px/1.65 Consolas,monospace}.links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px}#tabs{display:flex;flex-wrap:wrap;gap:5px;padding-top:10px}#tabs button{padding:4px 11px;font-size:13px}.mini{font-size:12px;padding:5px 10px}.track{display:flex;overflow:hidden;width:100%;height:8px;margin:12px 0;background:#e0e6e7;border-radius:4px}.track i{display:block;height:100%}.dot{width:9px;height:9px;display:inline-block;margin-right:7px;border-radius:50%}#details{margin-top:10px}#focus{font-weight:600;color:#116c6a}summary{cursor:pointer}.key{font-size:12px;background:#edf3f4;color:#436370;padding:4px 8px;border-radius:4px}.footer{padding-bottom:8px}
+@media(max-width:1110px){.layout{grid-template-columns:1fr}.board{height:66vw}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{grid-row:span 2}section{margin:0}}@media(max-width:760px){header{padding:13px}h1{font-size:20px}nav{gap:13px;font-size:13px}main{padding:10px}.layout{gap:10px}.row{gap:6px}.pad,.bar{padding:10px}.board{height:69vw}aside{display:flex;flex-direction:column}select{width:100%}#context{display:none}.links{gap:11px}#modes button{padding:5px 8px;font-size:13px}}
+</style>
+<header class="split"><div><h1>斜向特征与剖视复核</h1><small>MECHANICAL STUDIO　 /　1.6.3 LOCAL</small></div><nav><a href="../Corpus-163-local/index.html">陌生零件与装配</a><a href="../Shape-163-local/index.html">斜槽与凸台</a><a href="../Coverage-163-local/index.html">旧图槽端补证</a><a href="Sections-A3.pdf">48 页 PDF ↗</a></nav></header>
+<main>
+<div class="split"><div class="row"><div class="row" id="modes"></div><select id="parts" aria-label="选择零件"></select></div><span class="sub" id="context">七项机械配置　·　22 件特征研究　·　仅供复核</span></div>
+<div id="tabs"></div>
+<div class="layout"><div class="panel"><div class="split bar"><h2 id="name"></h2><span class="key" id="tag"></span></div>
+<div class="board" id="box"><div class="paper" id="paper"><img id="image" alt="从核验的 DWG 打印的 A3 图纸"><canvas id="smooth" aria-hidden="true"></canvas></div></div>
+<div class="pad split"><div class="row"><button id="fit" class="mini">整页</button><button id="left" class="mini">左图放大</button><button id="right" class="mini">右图放大</button><span class="sub" id="number"></span></div><div class="links" id="files"></div></div>
+</div><aside>
+<section class="primary"><div class="split"><h3 id="title"></h3><span class="tag" id="role"></span></div><p id="why"></p><div id="details"></div><p id="focus"></p></section>
+<section><div class="split"><h3>本组原面清单</h3><a class="note" id="ledger">逐面记录</a></div><div class="track" id="track"></div><div id="counts"></div>
+<p class="sub">仅统计本组附图的直接证据。投影中出现轮廓、局部截面采样，均不等于整面已完整表达。</p></section>
+<section><div class="split"><h3>本页实测</h3><span class="tag">已保存重开</span></div><p id="meter"></p><div class="hint" id="warn"></div></section>
+</aside></div>
+<div class="split footer"><p class="sub">点击图纸局部放大。字母 P 和 Q 为轴线参考点，坐标取自原模型。合订页码与各独立 DWG 的图号分开。</p><div class="links"><a href="sources.json">样件来源</a><a href="faults.json">故障记录</a><a href="README.md">读图说明</a></div></div>
+</main>
+<script>
+const db=/*DATA*/,q=id=>document.getElementById(id),box=q('box'),img=q('image'),paper=q('paper'),parts=q('parts')
+const labels={mixed:'直孔与斜孔',external:'陌生特征',legacy:'旧图补证'}
+const modes={OPEN:'两端开口的孔壁',BLIND:'平底盲孔',BOSS:'圆柱凸台',PLANE:'斜面真形','INTERNAL SLICE':'局部孔壁截面'}
+let current,page,scale=1
+function button(t,fn,sel=false){let e=document.createElement('button');e.textContent=t;e.onclick=fn;if(sel)e.className='active';return e}
+function redraw(){
+ const c=q('smooth'),r=paper.getBoundingClientRect(),k=window.devicePixelRatio||1
+ c.width=Math.round(r.width*k);c.height=Math.round(r.height*k)
+ if(!img.naturalWidth||!img.complete)return
+ const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high'
+ ctx.drawImage(img,0,0,c.width,c.height)
+}
+img.onload=redraw
+function fit(z=1,x=210,y=148.5){
+ scale=z;let width=Math.min(box.clientWidth-18,(box.clientHeight-18)*420/297)*z;paper.style.width=width+'px'
+ box.scrollLeft=width*x/420-box.clientWidth/2;box.scrollTop=width*(297-y)/420-box.clientHeight/2;paper.style.cursor=z>1?'zoom-out':'zoom-in';redraw()
+}
+const line=(label,v)=>'<div class="line"><span>'+label+'</span><span class="value">'+v+'</span></div>'
+function loadCase(id){
+ current=db.cases.find(x=>x.id===id)
+ q('modes').replaceChildren(...Object.keys(labels).map(t=>button(labels[t],()=>loadCase(db.cases.find(c=>c.kind===t).id),t===current.kind)))
+ parts.replaceChildren(...db.cases.filter(x=>x.kind===current.kind).map(t=>new Option(t.id+'　'+t.name,t.id)));parts.value=id
+ q('ledger').href=id+'/faces.json';let sums='',bars=''
+ for(const [k,t,c] of [['DRAWN','有直接绘图记录','#00786d'],['IDENTIFIED','已识别，待完整表达','#6b91b3'],['UNSUPPORTED','尚未核实','#df9c42']]){
+  const n=current.counts[k];bars+='<i style="width:'+100*n/current.faces+'%;background:'+c+'"></i>'
+  sums+=line('<i class="dot" style="background:'+c+'"></i>'+t,n)
+ }
+ q('track').innerHTML=bars;q('counts').innerHTML=sums;show(0)
+}
+function show(i){
+ const C=current;page=C.pages[i];const p=page,f=p.feature,inch=p.profile==='US-M',unit=inch?'in':'mm',num=x=>Number((x/(inch?25.4:1)).toFixed(5)),ang=x=>Number(x.toFixed(4))+'°'
+ const scaleText=s=>s<1?Math.round(1/s)+'∶1':s===1.5?'2∶3':s===2.5?'2∶5':'1∶'+s
+ q('tabs').replaceChildren(...C.pages.map((a,j)=>button(a.large?'整面放大':C.kind==='mixed'?(j===0?'斜孔纵剖':'直孔纵剖'):a.feature.id+' · '+modes[a.feature.kind],()=>show(j),i===j)))
+ q('name').textContent=C.id+'　'+C.name;q('tag').textContent=p.profile+'　'+scaleText(p.scale)+'　'+unit+'　/　实体 '+f.body+' 共 '+C.bodies+' 件'
+ q('number').textContent='A3　'+p.num+' / '+db.stats.pages
+ q('title').textContent=p.large?'整面放大':modes[f.kind]
+ q('role').textContent=f.id
+ q('files').innerHTML=['dwg','dxf','pdf'].map(x=>'<a href="'+p.id+'.'+x+'">'+x.toUpperCase()+'</a>').join('')+(C.kind==='mixed'?'<a href="'+C.id+'/model.step">STEP</a>':'')+'<a href="'+p.id+'.json">回读记录</a>'
+ img.src=p.id+'.png';fit();q('left').hidden=q('right').hidden=p.large
+ q('why').textContent=p.large?'沿用原参考系，整面单独放大，尺寸见对应主图。':f.view==='RING'?'端部不能由两个平面唯一确定。左图垂直于轴线取截面，右图穿过轴线，四角为局部窗口。':f.view==='AUX'?'左图沿面法线取真形，右图从面内穿过实体，移出显示实际材料。':(f.oblique_entry?'入口相对孔轴倾斜，不能把椭圆长轴当孔径。':'按实际支承面取视向。')+(f.background?'右图保留剖切后方的可见边。':'右图是单件移出断面，仅表示切到的材料。')
+ let info=''
+ if(f.radius)info+=line('真实直径',num(2*f.radius)+' '+unit)
+ if(f.tilt!==undefined)info+=line('轴线与面法线夹角',ang(f.tilt))
+ if(f.length)info+=line('轴线端点 P–Q',num(f.length)+' '+unit)
+ const [x,y,z]=f.direction
+ info+=line('方向与 +Z 夹角',ang(Math.acos(Math.min(1,Math.max(-1,z)))*180/Math.PI))
+ if(Math.hypot(x,y)>1e-7)info+=line('XY 方位角',ang((Math.atan2(y,x)*180/Math.PI+360)%360))
+ info+=line('P 点 XYZ',f.centre.map(num).join(' / '))
+ q('details').innerHTML=info
+ q('focus').textContent=C.kind==='mixed'&&i===0?'20 mm 板厚，轴向距离按两端面与轴线的交点计算。':C.bodies>1?'本图按实体编号单独表达，需结合装配图复核。':''
+ q('meter').textContent=p.paths+' 条图形路径，'+p.dimensions+' 个原生尺寸，'+p.samples.toLocaleString()+' 个打印实线采样点。'
+ q('warn').textContent=f.view==='RING'?'只证实选定截面的孔径与位置。入口、终点及孔深仍待核。':'局部证据已核对，整件仍待复核。未指定加工工艺和生产公差。'
+}
+parts.onchange=()=>loadCase(parts.value)
+q('fit').onclick=()=>fit();q('left').onclick=()=>fit(2.05,124,167);q('right').onclick=()=>fit(2.05,316,167)
+paper.onclick=e=>{let b=paper.getBoundingClientRect();fit(scale>1?1:2.8,(e.clientX-b.left)*420/b.width,(b.bottom-e.clientY)*297/b.height)}
+window.onresize=()=>fit();loadCase(db.cases.some(c=>c.id===location.hash.slice(1))?location.hash.slice(1):'CN')
+</script></html>

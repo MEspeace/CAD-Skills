@@ -1,0 +1,309 @@
+{
+  "date": "2026-12-24",
+  "version": "1.5.5-local",
+  "engine": "1.5.4-local",
+  "implementation": "07afd17",
+  "approval": false,
+  "main": {
+    "jobs": 7,
+    "models": 14,
+    "profiles": 7,
+    "relocated": 14,
+    "orthographic": 42,
+    "negative": 126,
+    "cad_pages": 84,
+    "cad_segments": 98,
+    "cad_dimensions": 178,
+    "cad_entities": 732,
+    "cad_views": 84,
+    "cad_visible_samples": 325387,
+    "sw_sketches": 62,
+    "sw_equations": 32,
+    "sw_driver_count": 140,
+    "sw_visible_samples": 370849,
+    "max_bore_error_mm": 3.08819764427426e-07,
+    "max_driver_error_mm": 1.4210854715202004e-14,
+    "missing_mm3": 0.0,
+    "extra_mm3": 0.0
+  },
+  "UK_first": {
+    "jobs": 1,
+    "models": 1,
+    "profiles": 1,
+    "relocated": 0,
+    "orthographic": 3,
+    "negative": 9,
+    "cad_pages": 6,
+    "cad_segments": 9,
+    "cad_dimensions": 13,
+    "cad_entities": 57,
+    "cad_views": 6,
+    "cad_visible_samples": 24021,
+    "sw_sketches": 5,
+    "sw_equations": 4,
+    "sw_driver_count": 13,
+    "sw_visible_samples": 30535,
+    "max_bore_error_mm": 0.0,
+    "max_driver_error_mm": 5.329070518200751e-15,
+    "missing_mm3": 0.0,
+    "extra_mm3": 0.0
+  },
+  "section_tests": [
+    {
+      "case": "BridgeCN_B",
+      "profile": "CN-M",
+      "layer": "V04",
+      "removed_mm": 272.0,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        69.5,
+        92.5,
+        128.5,
+        101.5
+      ],
+      "faulty_dwg": "bbfeae6a3e045fe1eeab99c1f1d115562a9c5168cdd5fcf8d3af820e6e05167d",
+      "faulty_pdf": "3783f491ee9a59f23689c6a3676116473042222881fe901c1654affebcda1602",
+      "original_dwg": "a223fe39911ed5dc3bb0de0fce5730d00dbe6bc1a943067feffebe8f801763d4",
+      "geometry": "UNMATCHED V04 1 at [139. 203.]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 13451,
+        "max_hidden_blank_mm": 0.799800000000001,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            1,
+            1494,
+            69.5,
+            101.5
+          ]
+        ]
+      }
+    },
+    {
+      "case": "BridgeUS_B",
+      "profile": "US-M",
+      "layer": "V04",
+      "removed_mm": 266.69999999999993,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        208.425,
+        205.2375,
+        265.575,
+        214.76250000000002
+      ],
+      "faulty_dwg": "455a0a1b1faf17ec6a1af9f6318be5aa7421743bdb42d5ee2c70b1392458bc82",
+      "faulty_pdf": "9e894fd8fcb68ab0a5427a48e2d434308644bf5426236b00bade1ad25650d58b",
+      "original_dwg": "1d919260681438507605f26496334d61744a220cc6d6083f17dfab375a088cc3",
+      "geometry": "UNMATCHED V04 1 at [416.85  429.525]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 13087,
+        "max_hidden_blank_mm": 0.7937500000000004,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            1,
+            1448,
+            208.425,
+            214.763
+          ]
+        ]
+      }
+    },
+    {
+      "case": "CarrierUK_B",
+      "profile": "UK-M",
+      "layer": "V04",
+      "removed_mm": 242.0,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        210.25,
+        206.5,
+        263.75,
+        213.5
+      ],
+      "faulty_dwg": "a3d052ef64e0145c953375493f0fdf24971b5890a019b9befeb2ddaec0176a8c",
+      "faulty_pdf": "6ff0c35173acd87e5694309ce6fbe169cf1a86b5eee5d75c412d126ffbc7631e",
+      "original_dwg": "2c6f18492a294c62e668276a8d6b4ee3aec56548b9efc285e2c0ad41d3175258",
+      "geometry": "UNMATCHED V04 1 at [420.5 427. ]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 12200,
+        "max_hidden_blank_mm": 0.8773085106382996,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            1,
+            1336,
+            210.25,
+            213.5
+          ]
+        ]
+      }
+    },
+    {
+      "case": "PilotISO_B",
+      "profile": "ISO-M",
+      "layer": "V04",
+      "removed_mm": 239.4538,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        81.65464,
+        90.4,
+        116.3454,
+        103.6
+      ],
+      "faulty_dwg": "433a8b040804011540558d1ef268c12d71f36f746e7fb25a742af71f3df3a66a",
+      "faulty_pdf": "fa0b8a525834f05ef95e69c53dc640b6c2e7be0a999fbca7d70816921b134d2a",
+      "original_dwg": "99940a34eba87001c0bdbccd1e20654c5270a67309e7ff4d5741f694b347d124",
+      "geometry": "UNMATCHED V04 2 at [223.9045 259.    ]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 11182,
+        "max_hidden_blank_mm": 0.8796700000000015,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            2,
+            1036,
+            89.562,
+            103.6
+          ]
+        ]
+      }
+    },
+    {
+      "case": "PilotJP_B",
+      "profile": "JP-M",
+      "layer": "V04",
+      "removed_mm": 132.0,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        215.4,
+        203.2,
+        228.2,
+        216.8
+      ],
+      "faulty_dwg": "28a76eaf1bb65b96b1b043d939dfc80a12473ee93549e8c625ad85aaa9b7ce7a",
+      "faulty_pdf": "af3b80657d474d5319604aed308e9c9580f0058ab7299cacb8ec3cade59f966b",
+      "original_dwg": "7309c4cf33b276d33440e85cb00e25b1971eb4f1f97cee73f5fa548d8c5fa0b1",
+      "geometry": "UNMATCHED V04 2 at [538.5 508. ]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 12238,
+        "max_hidden_blank_mm": 0.8797066666666624,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            2,
+            585,
+            215.4,
+            203.2
+          ]
+        ]
+      }
+    },
+    {
+      "case": "PocketDE_B",
+      "profile": "DE-M",
+      "layer": "V04",
+      "removed_mm": 344.0,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        68.0,
+        85.0,
+        130.0,
+        109.0
+      ],
+      "faulty_dwg": "1e98a03f427075547fb94fc286f4f672585a6bff0c6eb46c8e3a03167b35fc2a",
+      "faulty_pdf": "8f8639c297a1e2e390d552f2937824c0541d0642f118fda02e51dc9ace8789e6",
+      "original_dwg": "3e0109df2435db290f196f783a52763412217f0bb7f9c35012567d1c306b303d",
+      "geometry": "UNMATCHED V04 1 at [136. 218.]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 14910,
+        "max_hidden_blank_mm": 0.8798900000000005,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            1,
+            1914,
+            68.0,
+            109.0
+          ]
+        ]
+      }
+    },
+    {
+      "case": "ShaftEN_B",
+      "profile": "EN-M",
+      "layer": "V04",
+      "removed_mm": 366.0,
+      "displacement_paper_mm": [
+        1.7,
+        -0.83
+      ],
+      "bounds_paper_mm": [
+        58.5,
+        83.0,
+        139.5,
+        93.5
+      ],
+      "faulty_dwg": "120c2f4e7f1ff5eae4fb4b05b0a4b9e58f4ac1ffd61f5ffb465b5204e0985360",
+      "faulty_pdf": "3282c63af39098babcef137a8c99b1d3c5249925895ee04045a2fe60df7aa8cb",
+      "original_dwg": "1d96da56771b166443b612d185b93c8acf8cae135d5c6e4b40651e0b4106f652",
+      "geometry": "UNMATCHED V04 0 at [279. 178.]",
+      "plot": {
+        "dpi": 254,
+        "search_px": 1,
+        "visible_samples": 13864,
+        "max_hidden_blank_mm": 0.7998285714285722,
+        "failures": 1,
+        "examples": [
+          [
+            "V04",
+            0,
+            2014,
+            139.5,
+            89.0
+          ]
+        ]
+      }
+    }
+  ],
+  "tests": {
+    "new": 22,
+    "previous": 196
+  }
+}

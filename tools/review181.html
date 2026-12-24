@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>1.8.1 · 工程图与特征树复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f0f3f3;color:#172f3c;font:15px/1.65 "Microsoft YaHei","Segoe UI",sans-serif}
+header{background:#112f3e;color:white;padding:23px 4%;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+main{max-width:1740px;margin:auto;padding:19px 3%}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.6px}h2{font-size:19px}h3{font-size:16px;margin:14px 0 6px}header small{color:#a6d5d4;letter-spacing:1.5px}small{color:#506775;font-size:13px}button,select{color:#17384b;font:inherit;cursor:pointer;border:1px solid #c2cfd3;background:#fff;border-radius:5px;padding:7px 12px;max-width:100%}button.active{background:#076759;color:white;border-color:#076759}header button.active{background:#9ee5d7;color:#12313e}button:hover{outline:2px solid #59b89e}.controls,nav,.links,.title{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 352px;gap:16px;margin:14px 0}.box{background:white;border:1px solid #d2dddf;padding:17px;border-radius:9px;min-width:0}.title{justify-content:space-between}p{color:#435e69;margin:9px 0}.paper{overflow:auto;max-height:77vh;margin:11px 0}.paper img{display:block;width:100%;cursor:zoom-in}.paper img.zoom{width:230%;cursor:zoom-out}a{color:#006d66;text-underline-offset:3px;overflow-wrap:anywhere}.links{gap:5px 17px}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:7px 3px;border-bottom:1px solid #e3ebec}td:last-child{text-align:right;font-variant-numeric:tabular-nums}td:first-child{color:#49616f}.ok,.hold{padding:9px 11px;border-left:4px solid #0c8275;background:#e8f6f2;color:#11554f}.hold{border-color:#cf7632;background:#fff1e5;color:#853f17}summary{cursor:pointer}#wide{margin:14px 0}.stats{display:flex;gap:25px;flex-wrap:wrap}.stats b{font-size:26px;color:#09695d}.stats span{display:grid}footer{margin-top:14px}strong{font-weight:600}.small{font-size:13px}
+@media(max-width:940px){.grid{grid-template-columns:100%}main{padding:10px}.box{padding:12px}header{padding:14px}button,select{font-size:14px;padding:7px 9px}h1{font-size:20px}.stats{gap:15px}}
+</style>
+<header><div><h1>工程图与特征树复核</h1><small>MECHANICAL STUDIO　/　1.8.1 LOCAL</small></div><nav id="nav"></nav></header>
+<main><div id="ctrl" class="controls"></div>
+<div class="grid" id="grid"><div class="box"><div class="title"><h2 id="name"></h2><small>点击图纸放大，再次点击还原</small></div><div class="paper" id="frame"><img id="pic" alt="原生图纸打印页"></div><div id="files" class="links"></div></div><aside class="box" id="facts"></aside></div>
+<div id="wide" class="box" hidden></div>
+<footer class="box"><div class="links"><b>本地资料</b><a href="Drawing-1.8.1-review.pdf">30 张对照图册</a><a href="EN-comparison.pdf">相切线呈现对比</a><a href="metrics.json">检测统计</a><a href="registration.json">视图定位记录</a><a href="variants.csv">改错明细</a></div><p class="small">仅供工程复核。故障图禁止用于加工。图号以项目和文件哈希共同识别。未给出的公差、材料、工艺和配合不自动补填。</p></footer></main>
+<script>
+const data=/*DATA*/, el=k=>document.getElementById(k), fmt=x=>x.toLocaleString('en-US'), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function btn(t,f,on){let b=document.createElement('button');b.textContent=t;b.onclick=f;if(on)b.className='active';return b}
+function choose(xs,i,f){let e=document.createElement('select');xs.forEach((s,k)=>e.add(new Option(s,k)));e.value=i;e.onchange=()=>f(+e.value);return e}
+function link(path,name){return '<a target="_blank" href="'+esc(path)+'">'+esc(name)+'</a>'}
+function table(rows){return '<table>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</table>'}
+const fault={gap:'短缺口',hidden:'删隐线',remove:'删除可见路径',shift:'路径移位',extra:'多画斜线',duplicate:'重线',name:'图名错误',number:'图号错误',revision:'版次错误',override:'强改尺寸文字'}
+const swTitles=['定位底板','双销定位总成','双耳孔板','七实体夹具','外来板件 210','外来板件 307']
+function show(m=0,i=4,v=0){
+ const n=el('nav'),c=el('ctrl'),pic=el('pic');n.replaceChildren();c.replaceChildren()
+ ;['CAD 试验','SolidWorks','判定与用量'].forEach((t,k)=>n.append(btn(t,()=>show(k,k?0:4),k===m)))
+ el('grid').style.display=m===2?'none':'grid';el('wide').hidden=m!==2;pic.className='';el('frame').scrollTo(0,0)
+ if(m===2){
+  let u=data.usage.sheets
+  el('wide').innerHTML='<div class="stats">'+[['30','主试验 DWG'],['20 / 20','程序检出植入项'],['306','打印分区'],['90','图面尺寸'],['8 / 10','无位置预设的几何修复']].map(([a,b])=>'<span><b>'+a+'</b>'+b+'</span>').join('')+'</div><h3>三组试验分开计算</h3><p>标准组使用八个外来 STEP 和两个自建模型。每件都有基准、双错、等价三张图。程序在二十张正常对照中未误报植入项。AI 将同一类相切接缝误判成漏线，涉及两张正常对照。它看不清完全重叠的线，仍需逐对象比较。</p><p>从所有 42 张 DWG 隐去预设视图信息，保留对应 STEP。168 个视图中 146 个唯一定位正确，22 个暂停，未发现错位。10 张双错图中，8 张几何修复并回滚，另外 2 张保留。图号、手工指令和尺寸不会因几何定位成功而自动改写。</p><p>另测四张外来机械 DWG 及一张块引用图。四张各复制一条线或删除一条线。三个重线副本完成局部修复，有批准基准时一张缺线副本完成恢复。其余因引用或无关改动暂停。这里没有认定原图本身正确。</p><h3>主试验的 AI 回执</h3>'+table([['批次数',u.batches],['输入总量，含缓存',fmt(u.totalInput)],['缓存读取',fmt(u.cacheReadInputTokens)],['输出，含思考',fmt(u.outputTokens)],['分区和尺寸回执',fmt(u.tasks)]])+'<h3>早期问题对照</h3><div class="links">'+[['wind','风道超界伪线'],['jp','锚座尺寸碰线'],['panel','薄板标注'],['sw-210','原生板 210'],['sw-307','原生板 307']].map(([a,b])=>link('stress/'+a+'-early.pdf',b)).join('')+'</div><p>三张纸图与基准仍有打印像素差异，涉及局部绘制顺序、虚线及尺寸文字位置。修正后仍需复核实际纸图。SolidWorks 投影导出差异单列，不计入上述 20 项。</p>'
+  return
+ }
+ let base,detail,files
+ if(m===0){
+  const item=data.cases[i],bad=item.rows[1],r=item.rows[v===3?1:v],root='cad/'+r.kind+'/',tag=['original','changed','reversed','repaired'][v]
+  c.append(choose(data.cases.map(x=>x.rows[0].profile+'　'+x.title),i,k=>show(m,k,v)))
+  ;['基准图','故意改错','反向等价','有依据修复'].forEach((s,k)=>c.append(btn(s,()=>show(m,i,k),k===v)))
+  base=root+tag;el('name').textContent=item.title+'　'+r.profile
+  const visual=v===3?bad.second:r.opinion
+  files=[link(base+'.pdf','打印 PDF'),link(base+'.dwg',v===1?'故障 DWG':'原生 DWG'),link(root+'model.step','三维 STEP'),link(base+'-visual.json','AI 逐项回执'),link(base+'-evidence.et.json',v===3?'修后纸图 ET':'工程 ET'),link(root+'rollback.json','回滚记录')]
+  let head=v===1?'HOLD · '+bad.faults.map(f=>fault[f.kind]).join('、'):v===3?'已重开并回滚验证，保留修复副本':v===2?'反向绘制同一条路径，几何等价':'独立几何与原生尺寸已核对'
+  detail='<h2>动态清单</h2><p class="'+(v===1?'hold':'ok')+'">'+esc(head)+'</p>'+table([['当前页图元',fmt((v===3?item.rows[0]:r).counts.ENTITY)],['曲面及平面',r.objects.face],['模型边',r.objects.edge],['特征分组',r.objects.feature],['图面尺寸',r.counts.DIMENSION],['全页分区',r.counts.TILE],['AI 已答',visual.answered],['AI 提示 / 未决',visual.flags.length+' / '+visual.unknown.length]])+'<h3>移除视图位置预设后</h3><p>'+(bad.blind.verified?'同一模型的故障副本完成局部几何修复。文字和尺寸仍按原样保留。':bad.blind.reason==='UNEXPLAINED_EXTRA'?'额外路径用途未确认，保留该线。':'对称件方向有多解，暂停修改。')+'</p>'+link(root+'inferred.json','无模板处置记录')
+  if(v===3)detail+='<h3>打印复验</h3><p>相对基准图有 '+fmt(bad.pixels)+' 个差异像素，比较宽度 3000 像素。'+(bad.pixels?'须核对修改区。':'')+'</p>'
+  if(i===2)detail+='<p class="hold">AI 怀疑短线缺边。模型显示这里为相切线省略，另有显式相切线对照。</p>'
+ }else{
+  const x=data.sw[i],root='solidworks/'+x.group+'/';base=root+x.name
+  c.append(choose(swTitles.map((t,k)=>t+' · '+data.sw[k].name),i,k=>show(m,k,0)))
+  el('name').textContent=swTitles[i]+'　'+x.name;files=[link(base+x.ext,x.ext==='.SLDASM'?'原生装配体':'原生零件'),link(base+'.SLDDRW','原生工程图'),link(base+'.step','STEP'),link(base+'.pdf','打印 PDF'),link(root+'hierarchy.json','特征树'),link(base+'-report.json','跨软件校核'),link(base+'-visual.json','AI 回执')]
+  detail='<h2>原生特征树</h2><p class="ok">保留可编辑特征与原生关联标注</p>'+table([['树节点',x.checks.SW_FEATURE],['模型驱动值',x.checks.SW_DIM],['视图',x.checks.SW_VIEW],['图面尺寸',x.checks.DIMENSION],['跨软件差异记录',x.alerts]])+'<p class="hold">HOLD · DXF 与 STEP 的投影仍有差异，涉及重合隐线、额外线迹及轴测图。未自动改写。</p><p>'+(i>=4?'保留欠约束草图。4.00 标注已移到外侧，并重开复验。':'装配按原位固定，未恢复设计历史及配合。')+'</p><p>请整组解压后打开装配体，保留同目录零件。</p>'
+ }
+ el('files').innerHTML=files.join('');el('facts').innerHTML=detail;pic.src=base+'.png'
+}
+el('pic').onclick=()=>el('pic').classList.toggle('zoom');show()
+</script></html>

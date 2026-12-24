@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><title>SolidWorks 原生图模检查 · 1.5.6</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+*{box-sizing:border-box}body{font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;margin:0;background:#eef2f2;color:#18394a}main,header div{max-width:1540px;margin:auto;padding:18px 3vw}header{background:#12394b;color:#fff}h1{font-size:25px;margin:0 0 5px}header small{color:#ccdee4}h3{font-size:17px;margin:0 0 6px}nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}button,a{color:#0b5e66}button{border-radius:5px;border:1px solid #c8d6d8;background:white;padding:8px 12px;font:inherit;cursor:pointer}button.active{background:#126b70;color:white}button.active.warn{background:#8e431a}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,320px);gap:14px}article,aside{padding:14px;background:white;border:1px solid #cfdddf;border-radius:8px;min-width:0}img{width:100%;display:block}#preview{display:block;cursor:zoom-in}p{margin:8px 0;font-size:14px}.muted{color:#536979}.bar{background:#e8f3f2;color:#006c65;border-radius:4px;padding:7px 10px}#status.bad{color:#8b371f;background:#fff1dd}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:5px;text-align:right;border-bottom:1px solid #e0e7e5}td:first-child,th:first-child{text-align:left}tr.changed{background:#fff2df;color:#833c17}#links{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px}@media(max-width:900px){.grid{grid-template-columns:1fr}button{font-size:13px}}
+</style><header><div><h1>SolidWorks 原生图模检查</h1><small id="top"></small></div></header>
+<main><nav id="profiles"></nav><div class="grid"><article><nav id="versions"></nav><div class="bar" id="status"></div>
+<a href="#" id="preview"><img alt="重开后的真实打印预览，点击查看大图" id="plot"></a>
+<div id="links"></div><p class="muted">点击图纸查看大图。工程图与同名零件请保留在同一目录。试验副本仅供观察，未纳入原生图模交付。</p>
+</article><aside><h3 id="name"></h3><div id="value"></div><p class="muted">表格按毫米对照，橙色为改动。美标图面使用英寸。检查原生参数、配置、实际文字、DXF 尺寸和投影。工艺、材料、配合、公差和表面要求尚未批准。</p>
+<a href="validation.json">全部检查记录</a>　<a href="mechanical.txt">需求原文</a></aside></div>
+<p>截面核对采用单独按输入重建的实体，按箭头方向保留后半部，比较完整可见轮廓与切面填充边界。轴测图仅查可见轮廓印迹。转接板剖切上排安装孔，箭头朝下，因此可见背后的凸台。</p></main>
+<script>
+const d=__DATA__,s=d.summary,$=id=>document.getElementById(id)
+$('top').textContent='1.5.6 LOCAL　/　'+s.profiles+' 个配置　·　'+s.pairs+' 套原生图模　·　'+s.dimension_count+' 项可见关联尺寸　·　'+s.cut_count+' 个原生全剖　·　复核稿'
+const dict={Thickness:'板厚',Length:'长',Width:'宽',PitchX:'横距',PitchY:'纵距',MountDia:'安装孔径',HubDia:'凸台直径',CentralDia:'中心孔径',TotalDepth:'总深度',SeatDepth:'沉孔深度',RecessDia:'沉孔直径',Outside:'外径',BoltDia:'螺栓孔径',BoltRadius:'分度圆半径',Overall:'轴全长',JournalDia:'轴径',ShoulderDia:'轴肩直径',ShoulderReach:'轴肩长度',CollarLength:'挡部长度',CollarDia:'挡部直径',CavityDepth:'腔深',CavityLength:'腔长',CavityWidth:'腔宽'}
+let job=0,state=1
+const button=(label,id,k,active,cls='')=>'<button data-'+k+'="'+id+'" class="'+(active?'active ':'')+cls+'">'+label+'</button>'
+function show(){
+ const a=d.cases[job*2],b=d.cases[job*2+1],item=state?b:a,id=item.name,bad=state===2
+ $('profiles').innerHTML=d.cases.filter((v,i)=>i%2===0).map((v,i)=>button(v.profile+' · '+v.name.slice(0,-2),i,'job',job===i)).join('')
+ $('versions').innerHTML=['原始 A','改参 B','故意漏标 · B 副本'].map((t,i)=>button(t,i,'rev',i===state,i===2?'warn':'')).join('')
+ $('status').className=bad?'bar bad':'bar'
+ $('status').textContent=bad?'已拦截　·　原生工程图隐藏了中心孔直径，保存重开后 DXF 中缺少对应尺寸。':(item.angle==='first'?'第一角':'第三角')+'　/　'+item.unit+'　/　A-A 位于 Y = '+item.cut_y_mm+' mm　/　'+item.center_count+' 个中心位置　/　搬移重开通过'
+ $('preview').href=$('plot').src='preview/'+id+(bad?'_wrong':'')+'.png'
+ const f='models/'+id+'/'+id
+ $('links').innerHTML=bad?'<a href="validation.json">检查记录中的 native_faults</a>':Object.entries({SLDPRT:'原生零件',SLDDRW:'关联工程图',step:'STEP',pdf:'打印 PDF',dxf:'回读 DXF'}).map(([k,t])=>'<a href="'+f+'.'+k+'">'+t+'</a>').join('')
+ $('name').textContent=id+'　/　尺寸对照'
+ $('value').innerHTML='<table><tr><th>尺寸</th><th>原始 A</th><th>改参 B</th></tr>'+Object.entries(a.mm).map(([k,x])=>'<tr class="'+(x!==b.mm[k]?'changed':'')+'"><td>'+dict[k.split('@')[0]]+'</td><td>'+x+'</td><td>'+b.mm[k]+'</td></tr>').join('')+'</table>'
+}
+document.addEventListener('click',e=>{const x=e.target.closest('button');if(!x)return;if(x.dataset.job!==undefined)job=+x.dataset.job;else state=+x.dataset.rev;show()});show()
+</script></html>

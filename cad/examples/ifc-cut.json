@@ -1,0 +1,30 @@
+{
+  "kind": "ifc",
+  "profile": "CN-A",
+  "planes": [
+    {
+      "axis": 2,
+      "level_mm": 1200,
+      "types": [
+        "IfcWall",
+        "IfcColumn",
+        "IfcDoor",
+        "IfcWindow"
+      ]
+    },
+    {
+      "axis": 1,
+      "level_mm": 3622.8,
+      "types": [
+        "IfcWall",
+        "IfcColumn",
+        "IfcDoor",
+        "IfcWindow",
+        "IfcBeam",
+        "IfcSlab",
+        "IfcRoof",
+        "IfcStairFlight"
+      ]
+    }
+  ]
+}

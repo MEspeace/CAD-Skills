@@ -1,0 +1,428 @@
+{
+  "project": {
+    "profile": "CN-M",
+    "unit": "mm",
+    "scale": "1:2",
+    "template": "内置评审框",
+    "standards": [
+      "GB/T 14665-2012",
+      "GB/T 4457.4-2002",
+      "GB/T 4458.4-2003",
+      "GB/T 4458.1-2002",
+      "GB/T 1182-2018",
+      "GB/T 4458.6-2002",
+      "GB/T 14689-2008",
+      "GB/T 14690-1993",
+      "GB/T 14691-1993",
+      "GB/T 10609.1-2008"
+    ],
+    "sheet": "A4",
+    "binding": "left",
+    "margins_mm": [
+      25,
+      5,
+      5,
+      5
+    ],
+    "weights_mm": [
+      0.5,
+      0.25
+    ],
+    "output_unit": "mm",
+    "purpose": "独立构造的二维规则核对样图",
+    "view_scope": "single",
+    "decimals": 2,
+    "cn": {
+      "kind": "part",
+      "name": "六孔圆板",
+      "drawing_number": "CNM-102",
+      "revision": "A",
+      "sheet_index": 1,
+      "sheets": 1,
+      "frame": {
+        "origin": [
+          0,
+          0
+        ],
+        "orientation": "portrait"
+      },
+      "leaders_mm": {
+        "pitchSize": 37,
+        "holeSize": 34
+      },
+      "patterns": [
+        {
+          "ids": [
+            "h0",
+            "h1",
+            "h2",
+            "h3",
+            "h4",
+            "h5"
+          ],
+          "count": 6,
+          "center": [
+            228,
+            338
+          ],
+          "diameter_mm": 16,
+          "pcd_mm": 170,
+          "uniform": true,
+          "dimension": "holeSize"
+        }
+      ],
+      "dimension_refs": {
+        "boreDim": "bore",
+        "outerSize": "outer",
+        "pitchSize": "pcd",
+        "holeSize": "h0"
+      }
+    }
+  },
+  "entities": [
+    {
+      "id": "outer",
+      "type": "circle",
+      "center": [
+        228,
+        338
+      ],
+      "radius": 120.0,
+      "layer": "outline"
+    },
+    {
+      "id": "bore",
+      "type": "circle",
+      "center": [
+        228,
+        338
+      ],
+      "radius": 36.0,
+      "layer": "outline"
+    },
+    {
+      "id": "pcd",
+      "type": "circle",
+      "center": [
+        228,
+        338
+      ],
+      "radius": 85.0,
+      "layer": "center"
+    },
+    {
+      "id": "h0",
+      "type": "circle",
+      "center": [
+        301.61215932167727,
+        380.5
+      ],
+      "radius": 8.0,
+      "layer": "outline"
+    },
+    {
+      "id": "cx0",
+      "type": "line",
+      "p": [
+        289.61215932167727,
+        380.5
+      ],
+      "q": [
+        313.61215932167727,
+        380.5
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cy0",
+      "type": "line",
+      "p": [
+        301.61215932167727,
+        368.5
+      ],
+      "q": [
+        301.61215932167727,
+        392.5
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "h1",
+      "type": "circle",
+      "center": [
+        228.0,
+        423.0
+      ],
+      "radius": 8.0,
+      "layer": "outline"
+    },
+    {
+      "id": "cx1",
+      "type": "line",
+      "p": [
+        216.0,
+        423.0
+      ],
+      "q": [
+        240.0,
+        423.0
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cy1",
+      "type": "line",
+      "p": [
+        228.0,
+        411.0
+      ],
+      "q": [
+        228.0,
+        435.0
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "h2",
+      "type": "circle",
+      "center": [
+        154.3878406783227,
+        380.5
+      ],
+      "radius": 8.0,
+      "layer": "outline"
+    },
+    {
+      "id": "cx2",
+      "type": "line",
+      "p": [
+        142.3878406783227,
+        380.5
+      ],
+      "q": [
+        166.3878406783227,
+        380.5
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cy2",
+      "type": "line",
+      "p": [
+        154.3878406783227,
+        368.5
+      ],
+      "q": [
+        154.3878406783227,
+        392.5
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "h3",
+      "type": "circle",
+      "center": [
+        154.38784067832273,
+        295.5
+      ],
+      "radius": 8.0,
+      "layer": "outline"
+    },
+    {
+      "id": "cx3",
+      "type": "line",
+      "p": [
+        142.38784067832273,
+        295.5
+      ],
+      "q": [
+        166.38784067832273,
+        295.5
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cy3",
+      "type": "line",
+      "p": [
+        154.38784067832273,
+        283.5
+      ],
+      "q": [
+        154.38784067832273,
+        307.5
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "h4",
+      "type": "circle",
+      "center": [
+        227.99999999999997,
+        253.0
+      ],
+      "radius": 8.0,
+      "layer": "outline"
+    },
+    {
+      "id": "cx4",
+      "type": "line",
+      "p": [
+        215.99999999999997,
+        253.0
+      ],
+      "q": [
+        239.99999999999997,
+        253.0
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cy4",
+      "type": "line",
+      "p": [
+        227.99999999999997,
+        241.0
+      ],
+      "q": [
+        227.99999999999997,
+        265.0
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "h5",
+      "type": "circle",
+      "center": [
+        301.61215932167727,
+        295.49999999999994
+      ],
+      "radius": 8.0,
+      "layer": "outline"
+    },
+    {
+      "id": "cx5",
+      "type": "line",
+      "p": [
+        289.61215932167727,
+        295.49999999999994
+      ],
+      "q": [
+        313.61215932167727,
+        295.49999999999994
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "cy5",
+      "type": "line",
+      "p": [
+        301.61215932167727,
+        283.49999999999994
+      ],
+      "q": [
+        301.61215932167727,
+        307.49999999999994
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "axisX",
+      "type": "line",
+      "p": [
+        102,
+        338
+      ],
+      "q": [
+        354,
+        338
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "axisY",
+      "type": "line",
+      "p": [
+        228,
+        212
+      ],
+      "q": [
+        228,
+        464
+      ],
+      "layer": "center"
+    },
+    {
+      "id": "boreDim",
+      "type": "diameter",
+      "center": [
+        228,
+        338
+      ],
+      "radius": 36.0,
+      "angle": 49
+    },
+    {
+      "id": "outerSize",
+      "type": "diameter",
+      "center": [
+        228,
+        338
+      ],
+      "radius": 120.0,
+      "angle": 58
+    },
+    {
+      "id": "holeSize",
+      "type": "diameter",
+      "center": [
+        301.61215932167727,
+        380.5
+      ],
+      "radius": 8.0,
+      "angle": 22
+    },
+    {
+      "id": "pitchSize",
+      "type": "diameter",
+      "center": [
+        228,
+        338
+      ],
+      "radius": 85.0,
+      "angle": 315
+    }
+  ],
+  "checks": [
+    {
+      "op": "diameter",
+      "ids": [
+        "outer"
+      ],
+      "mm": 240,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "measure",
+      "ids": [
+        "boreDim"
+      ],
+      "mm": 72,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "distance",
+      "ids": [
+        "h0",
+        "h1"
+      ],
+      "mm": 85,
+      "tolerance_mm": 0.0001
+    },
+    {
+      "op": "count",
+      "type": "circle",
+      "expected": 9
+    }
+  ]
+}

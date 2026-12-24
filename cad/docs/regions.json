@@ -1,0 +1,296 @@
+[
+  {
+    "profile": "CN-M",
+    "units": "mm",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 58,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 576.0,
+      "drawn_mm": 576.0,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "CN-A",
+    "units": "mm",
+    "scale": "1:50",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": null,
+    "certified": false
+  },
+  {
+    "profile": "ISO-M",
+    "units": "mm",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 62,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 535.9999999999999,
+      "drawn_mm": 536.0,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "ISO-A",
+    "units": "mm",
+    "scale": "1:50",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": null,
+    "certified": false
+  },
+  {
+    "profile": "EN-M",
+    "units": "mm",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 70,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 632.0,
+      "drawn_mm": 632.0,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "EN-A",
+    "units": "mm",
+    "scale": "1:50",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": true,
+    "section_witness": null,
+    "certified": false
+  },
+  {
+    "profile": "DE-M",
+    "units": "mm",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 58,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 589.0,
+      "drawn_mm": 589.0,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "DE-A",
+    "units": "mm",
+    "scale": "1:50",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": true,
+    "section_witness": null,
+    "certified": false
+  },
+  {
+    "profile": "UK-M",
+    "units": "mm",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 62,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 576.0,
+      "drawn_mm": 576.0,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "UK-A",
+    "units": "mm",
+    "scale": "1:50",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": true,
+    "section_witness": null,
+    "certified": false
+  },
+  {
+    "profile": "US-M",
+    "units": "in",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 62,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 609.6000000000001,
+      "drawn_mm": 609.6000000000003,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "US-A",
+    "units": "in",
+    "scale": "1:48",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": null,
+    "certified": false
+  },
+  {
+    "profile": "JP-M",
+    "units": "mm",
+    "scale": "1:1",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 5,
+    "matching_geometry_entities": 74,
+    "checks_per_sheet": 18,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": {
+      "reference_mm": 576.0,
+      "drawn_mm": 576.0,
+      "missing_mm": 0.0,
+      "extra_mm": 0.0,
+      "tolerance_mm": 0.001,
+      "missing_groups": 0,
+      "passed": true
+    },
+    "certified": false
+  },
+  {
+    "profile": "JP-A",
+    "units": "mm",
+    "scale": "1:50",
+    "languages": [
+      "zh",
+      "en"
+    ],
+    "dimensions_per_sheet": 4,
+    "matching_geometry_entities": 47,
+    "checks_per_sheet": 6,
+    "dwg_reopen": "ROUNDTRIP_OK",
+    "stale_text_dxf_copies_detected": 2,
+    "edition_hold": false,
+    "section_witness": null,
+    "certified": false
+  }
+]

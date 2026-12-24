@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>原生配合与剖面线 · 1.6.0</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#edf2f5;color:#143348;font:15px/1.65 "Microsoft YaHei",sans-serif}header,nav,footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 2vw}header{background:#122e41;color:white}b{font-size:19px}header span{color:#acdbe2}a{color:#02675e;text-underline-offset:4px}button,select{border:1px solid #b3c9d4;font:inherit;background:white;color:#133448;border-radius:5px;cursor:pointer;padding:5px 11px}button.active{background:#006961;color:white}nav,footer,article,svg{background:white}main{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:12px;padding:12px 2vw}article{padding:13px 19px}svg{width:100%;aspect-ratio:420/297;cursor:zoom-in}p{font-size:14px}th,td{padding:7px 12px 8px 2px;border-bottom:1px solid #d1dddf}table{border-collapse:collapse;width:100%;text-align:left}footer{font-size:14px}#region{margin-left:auto}@media(max-width:850px){main{grid-template-columns:1fr}#region{margin-left:0}nav{gap:5px}}</style>
+<header><b>原生配合与逐件剖面线</b><span>623ZZ　/　SolidWorks 1.6.0</span><select id="region" aria-label="地区配置"></select></header>
+<nav><button id="cut">局部剖视</button><button id="full">整页</button><button id="iso">轴测图</button><a id="assembly">原生装配</a><a id="drawing">原生工程图</a><a id="pdf">矢量 PDF</a><a id="dxf">修正后的 DXF</a><a href="validation.json">校核记录</a></nav>
+<main><svg id="sheet" viewBox="0 0 420 297" role="img" aria-label="工程图实际打印结果"></svg><article><b id="title"></b>
+<p>一个固定外圈，两个可动件各由同心和距离配合约束。由故意偏置姿态求回模型位置。</p>
+<table><thead><tr><th>区域</th><th>DXF</th><th>PDF 实测</th></tr></thead><tbody id="angles"></tbody></table>
+<p>三个区域与原始模型截面逐一对应。PDF 角度由打印图像的笔画方向估算。</p><b>交换文件</b>
+<p>默认与高质量 DXF 均有四段轴测曲线被拟合成圆弧。这里提供另存修正件，对应的原生 PDF 保留。</p>
+<p>点击图像放大，Esc 复位。切换前关闭同名零件，并核实同目录装配引用。</p>
+</article></main><footer>源模型为简化的三实体轴承。锁定旋转只用于静态复核，不能作为运动学结论。<a href="FC467.json">来源与摘要</a><a href="control/overconstraint.json">冲突配合</a></footer>
+<script>
+const items=__DATA__,q=id=>document.getElementById(id),sheet=q('sheet')
+for(const [n,it] of items.entries())q('region').add(new Option(it.profile,n))
+function view(id){
+ const us=items[+q('region').value].profile==='US-M',s=us?420/431.8:1,b=us?(297-279.4*s)/2:0
+ const [x,y,w,h]=id==='cut'?[119,146,218,199]:[322,73,107,123]
+ sheet.setAttribute('viewBox',id==='full'?'0 0 420 297':[s*(x-w/2),297-b-s*(y+h/2),w*s,h*s].join(' '))
+ for(const z of document.querySelectorAll('button'))z.classList.toggle('active',z.id===id)
+}
+function show(){
+ const it=items[+q('region').value],p='models/'+it.id+'/'
+ q('title').textContent=it.profile+'　·　'+it.mates+' 个原生配合'
+ sheet.innerHTML='<image href="'+p+'preview.png" width="420" height="297"/>'
+ for(const [k,v] of Object.entries({assembly:it.id+'.SLDASM',drawing:it.id+'.SLDDRW',pdf:'sheet.pdf',dxf:'exchange.dxf'}))q(k).href=p+v
+ q('angles').innerHTML=it.sections.map((h,i)=>'<tr><td>'+['内圈','中间层','外圈'][i]+'</td><td>'+h.angle+'°</td><td>'+it.angles_pdf[i]+'°</td></tr>').join('')
+ view('cut')
+}
+for(const k of ['cut','full','iso'])q(k).onclick=()=>view(k)
+q('region').onchange=show;document.onkeydown=e=>{if(e.key==='Escape')view('full')}
+sheet.onclick=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(sheet.getScreenCTM().inverse());sheet.setAttribute('viewBox',[p.x-55,p.y-40,110,80].join(' '))}
+show()
+</script></html>

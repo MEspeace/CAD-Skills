@@ -1,0 +1,45 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CAD Skills 1.8.0 · 本地出图与审图实测</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;background:#edf2f4;color:#132f40;font:15px/1.6 "Microsoft YaHei",sans-serif}header{background:#102f41;color:white;padding:20px 4%;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.3px}header small{color:#b9d7df;letter-spacing:1px}button,select,a{font:inherit}button,select{background:#fff;border:1px solid #c2d1d7;color:#17344a;border-radius:6px;padding:7px 13px;cursor:pointer}button.active{color:#fff;background:#06695f;border-color:#06695f}button:hover{outline:2px solid #61beb2}nav,.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}main{max-width:1840px;margin:auto;padding:20px 3%}section{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,345px);gap:16px;margin-top:14px}.card{background:white;padding:18px;border:1px solid #cedcdf;border-radius:10px;min-width:0}h2{font-size:20px}h3{font-size:16px;margin:15px 0 6px}p{margin:9px 0;color:#3c5864}a{color:#075e6f;text-underline-offset:3px;margin-right:10px;overflow-wrap:anywhere}img{width:100%;display:block;cursor:zoom-in}#canvas{overflow:auto;margin:10px 0;max-height:78vh}img.big{width:200%;cursor:zoom-out}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px;text-align:left;border-bottom:1px solid #e1e9ed}td:last-child{text-align:right}small{font-size:13px;color:#55717e}.flag{color:#903717;background:#fff2e9;padding:9px 12px}.ok{color:#005b52;background:#e1f4ef;padding:9px 12px}.info{padding:16px;margin-top:16px}.hint{font-size:13px}summary{cursor:pointer}.metadata{padding-top:9px}#files{display:flex;flex-wrap:wrap;gap:5px}#metrics strong{font-size:25px;color:#0a6b63}.stats{display:flex;gap:36px;flex-wrap:wrap}.stats div{display:grid}.float{margin-left:auto}#statsview{display:none}#controls{min-height:42px}header nav button{border:0}header nav button.active{background:#9be6d7;color:#122e38}
+@media(max-width:970px){section{grid-template-columns:auto}header{padding:13px 3%}main{padding:12px 2%}.card{padding:12px}button{padding:7px 10px}h1{font-size:20px}.stats{gap:12px}select{max-width:100%}}
+</style>
+<header><div><h1>机械出图与审图实测</h1><small>CAD SKILLS　1.8.0 LOCAL　 /　仅供复核</small></div><nav id="nav"></nav></header><main>
+<div id="controls" class="row"></div>
+<section id="work"><div class="card"><div class="row"><h2 id="name"></h2><small class="float">点击图纸放大，拖动滚动条查看细节</small></div><div id="canvas"><img id="paper" alt="原生 DWG 打印预览"></div><div id="files"></div></div><aside class="card" id="panel"></aside></section>
+<section id="statsview" class="card"><div id="metrics"></div></section>
+<div class="card info"><b>离线资料</b>　<a href="A3-A1.pdf">七地区零件与总装图册</a><a href="A3-STEP.pdf">八张外来模型复核页</a><a href="summary.json">原始分项统计</a><a href="endpoint.json">链轮端点复验</a><a href="intrusion.json">越界拦截</a>
+<p class="hint">模型和图纸均为本地试验资料。复核页仅表达选定投影、剖切和外廓尺寸，不能作为生产图。故障样本与对照样本请勿用于加工。图纸中出现的工艺文字不构成授权。</p></div>
+</main><script>
+const data=/*DATA*/, el=id=>document.getElementById(id), enc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const fmt=x=>x.toLocaleString('en-US'),link=(u,t)=>'<a href="'+enc(u)+'" target="_blank" rel="noopener">'+enc(t)+'</a>'
+const table=rows=>'<table>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+enc(x)+'</td>').join('')+'</tr>').join('')+'</table>'
+const btn=(text,fn,active)=>{const b=document.createElement('button');b.textContent=text;b.onclick=fn;b.className=active?'active':'';return b}
+const sel=(bs,i,fn)=>{const s=document.createElement('select');bs.forEach((n,j)=>s.add(new Option(n,j)));s.value=i;s.onchange=()=>fn(+s.value);return s}
+const nameMap={FRONT:'主视图',TOP:'俯视图',RIGHT:'右视图',SECTION:'阶梯剖视',FILL:'剖面填充',NOTE:'技术要求',ID:'图名或版次',ANGLE:'投影方向',COUNT:'实体数量',SIZE:'尺寸',UNITS:'单位',TABLE:'表格',SHEET:'整页',TITLE:'图签'}
+function show(mode=0,i=0,j=0){
+const n=el('nav'),c=el('controls'),p=el('paper');n.replaceChildren();c.replaceChildren();p.className='';el('canvas').scrollTo(0,0)
+;['按要求出图','故障与修正','实测与用量'].forEach((s,k)=>n.append(btn(s,()=>show(k),mode===k)))
+el('work').style.display=mode===2?'none':'grid';el('statsview').style.display=mode===2?'block':'none'
+if(mode===2){const t=data.totals,rows=Object.values(data.paired)
+el('metrics').innerHTML='<div class="stats">'+[['24 张','陌生模型审图样本'],['20 / 20','最终检出错项'],['0 / 268','对照项误报'],['7 / 12','错图自动修复并回滚验证']].map(([a,b])=>'<div><strong>'+a+'</strong>'+b+'</div>').join('')+'</div><h3>首轮漏项和复验</h3><p>初版只发现 19 项。链轮的 0.147 mm 断口处于可选相切边，增加局部连续性核对后检出。第一版修复改变了绘制顺序，出现 151 个灰度差异像素。改为原位修端点后，七张修复件与干净基准的 3000 像素宽打印图差异均为零。</p><p>每张图 12 个检查范围。8 张基准、8 张双错、4 张反向等价、4 张尺寸覆写。另有 4 张尺寸改写、1 张缺填充兼擅改工艺保持停改。三维模型经过预筛，不能外推到任意工程图。</p><h3>实际 Claude 输入量，含重复读取缓存</h3>'+table([['同图对照','按需加载','全量列出','输入变化'],...Object.entries(data.paired).map(([k,[a,b]])=>[data.items.find(x=>x.id===dataId(k))?.name||k,fmt(a.turnInput),fmt(b.turnInput),((a.turnInput/b.turnInput-1)*100).toFixed(1)+'%']),['合计',fmt(t.lazy.turnInput),fmt(t.eager.turnInput),'−43.2%']])+'<p>五对会话每对只测一次，节省中位数 7.9%。后轮辋的异常长会话影响合计。三入口的盲审目录从 1306 降到 267 个估算 token。计数方式与真实会话不同。</p><h3>主试验的 24 次盲审</h3>'+table([['输入，不含缓存',fmt(t.primary.inputTokens)],['写入缓存',fmt(t.primary.cacheCreationInputTokens)],['读缓存',fmt(t.primary.cacheReadInputTokens)],['输出，含思考',fmt(t.primary.outputTokens)]])+'<p>另有三个通用绘图入口复验样本，均只核回读。</p>'+['plan','part','curves'].map((s,k)=>link('portable/'+s+'/drawing.dwg',['建筑平面','二维板件','自由曲线'][k])).join('');return}
+let dir,base,links=[],html=''
+if(!mode){
+const item=data.pairs[i],t=item.task,role=j?'assembly':'part',v=t[role];dir=item.region+'/';base=dir+role
+data.pairs.forEach((o,k)=>c.append(btn(o.region+' · '+o.title,()=>show(0,k,j),k===i)))
+c.append(sel(['A3 零件图','A1 总装图'],j,k=>show(0,i,k)))
+el('name').textContent=v.name+'　'+v.number
+html='<h2>从任务书到图纸</h2><p class="ok">模型已重开 · 原生图与打印页已核</p>'+table([['配置',t.profile],['投影法',t.projection==='first'?'第一角':'第三角'],['图幅与比例',v.paper+'　'+v.scale],['单位',t.unit],['版次',t.revision]])+(j?'<h3>装配明细</h3>'+table(v.bom.map(x=>[x.item,x.name,x.bodies.length+' 件'])):'<h3>定位尺寸链 · mm</h3>'+table(t.spans.map(x=>[x.id,x.role==='reference'?'参考':'控制',+(x.hi-x.lo).toFixed(4)]))+'<p>F5 到最近笔画的纸面净距从 0.5 mm 调至 '+item.gap.F5+' mm，已通过新检查。</p>')+'<h3>适用范围</h3><p>本组沿用双销定位工装。原生表格另按逐行数据和 PDF 核对。未指定的工艺、材料和签审留空。</p>'
+links=[link(dir+'task.json','任务书'),link(dir+'startup.lock.json','冻结配置'),link(dir+'review.json','原生核对'),link(base+'-sheet.json','图纸 ET'),link(base+'-model.json','模型 ET')]
+}else{
+const item=data.items[i],tag=item.tags[j],u=tag.usage;dir=item.id+'/';base=dir+tag.file
+c.append(sel(data.items.map(x=>x.job.profile+'　'+x.name),i,k=>show(1,k,j<data.items[k].tags.length?j:0)))
+item.tags.forEach((x,k)=>c.append(btn(['基准图','双错图',item.tags[2].errors[0],'修复副本'][k],()=>show(1,i,k),k===j)))
+el('name').textContent=item.name+'　'+item.job.profile
+const marked=tag.flags.length>0
+html='<h2>独立审图 · 12 项已回执</h2><p class="'+(marked?'flag':'ok')+'">'+(marked?'发现冲突，暂停使用':'此轮未发现冲突，仍须复核')+'</p>'+table([['模型实体',item.counts.solids],['模型面数',item.counts.faces],['原单位',item.job.unit],['AI 查看',nameMap[tag.view]||tag.view]])+'<h3>实际改动</h3><p>'+enc(tag.errors.join('，')||(j===3?'已修正，打印复验无差异':'保留基准'))+'</p><h3>审图提示</h3><p>'+enc(tag.flags.map(s=>nameMap[s]||s).join('、')||'无提示')+'</p>'+(j===1&&item.id==='FFC695'?'<p class="flag">实体 167 与交点之间缺 0.147 mm，纸图上很难看清，已用三维边与端点定位。</p>':'')+(marked?'<p>'+(j===2?'尺寸文字强改，保留原值和证据。':item.tags.length===4?'可切到修复副本。已另存、复核、回滚并校验原件。':'填充与工艺要求均须设计依据，禁止自动改写。')+'</p>':'')+'<details><summary>AI 图像观察原文与用量</summary><p>'+enc(tag.visual)+'</p><small>含缓存输入 '+fmt(u.inputTokens+u.cacheReadInputTokens+u.cacheCreationInputTokens)+' · 输出 '+fmt(u.outputTokens)+'</small></details><p>'+link(item.source.url,item.source.repo)+'</p>'
+links=[link(base+'-review.json','盲审记录'),link(base+'-ET.json','工程 ET'),link(dir+'contract.json','几何要求')];if(j===3)links.push(link(dir+'transaction.json','回滚记录'))
+}
+p.src=base+'.png';el('panel').innerHTML=html;el('files').innerHTML=[link(base+'.pdf','打印 PDF'),link(base+'.dwg',j===1&&mode?'故障 DWG':'原生 DWG'),link(mode?dir+'model.step':base+'.step','三维 STEP'),...links].join('')}
+function dataId(k){return {'0AE9D53B':'FFC394','18C95886':'FKC1634','273A27E1':'FAF23','2D8ACB5B':'FFC695','77BA42F8':'FAF23'}[k]}
+el('paper').onclick=()=>el('paper').classList.toggle('big');show()
+</script></html>

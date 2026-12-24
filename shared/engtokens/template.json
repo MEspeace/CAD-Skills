@@ -1,0 +1,16 @@
+{
+  "schema": "et/0.1",
+  "language": "en",
+  "length": "mm",
+  "area": "mm2",
+  "volume": "mm3",
+  "angle": "deg",
+  "mass": "kg",
+  "force": "N",
+  "pressure": "MPa",
+  "basis": "right-handed",
+  "pose": "local to parent, row-major 3x4, translation in mm",
+  "numeric": "exact source lexeme and canonical value; no tolerance inferred",
+  "review": "per-scope; unknown or missing evidence holds",
+  "template_revision": 1
+}

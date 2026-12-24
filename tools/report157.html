@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>机械制图 · 1.5.7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eef3f5;color:#123346;font:15px/1.52 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#102c42;color:white}.head,main{max-width:1560px;padding:17px 3vw;margin:auto}.head,nav,.bar,.tabs,.files,.metrics{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.head{gap:3.2vw}.head div:first-child{margin-right:auto}.head small{color:#b2d4e3;display:block;font-size:13px}.head b{font-size:24px;font-weight:600;color:#fff}h1,h2,h3,p{margin:0}h1{font-size:24px}h2{font-size:19px}h3{font-size:16px}a{color:#006566;text-underline-offset:3px;overflow-wrap:anywhere}button{cursor:pointer;font:inherit;border-radius:5px;background:#fff;border:1px solid #bdd0d7;color:#185060;padding:6px 12px}button.on{background:#075b6a;color:white;border-color:#075b6a}button:focus-visible{outline:3px solid #c78332}nav{margin-bottom:14px}#kind{margin-left:auto}.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:15px}aside,section,article{min-width:0;border:1px solid #cedde3;background:white;border-radius:9px;padding:15px}.bar{justify-content:space-between;gap:8px}.tag{color:#085952;background:#e0f0ee;border-radius:4px;padding:5px 9px;font-size:14px}.note,small,footer{color:#456273;font-size:13px}.note{margin:8px 0;overflow-wrap:anywhere}.tabs{margin-top:10px;gap:6px}.tabs button{font-size:14px;padding:5px 10px}.files{gap:15px;margin-top:10px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 6px}figure{margin:0;border:1px solid #d2dde0}figure img{width:100%;display:block}figcaption{background:#e3f3ee;color:#00564d;padding:7px 12px}figure+figure figcaption{background:#fff0de;color:#94420a}#fig{width:100%;display:block;cursor:zoom-in;aspect-ratio:420/297}article{margin-top:15px}.stat{display:flex;justify-content:space-between;border-bottom:1px solid #e0e8ea;padding:6px 0}.stat b{color:#005c5c;font-variant-numeric:tabular-nums}table{border-collapse:collapse;font:14px/1.65 'Segoe UI',sans-serif;width:100%;font-variant-numeric:tabular-nums}td,th{padding:3px 7px;text-align:right;border-bottom:1px solid #d6e3e6}th{background:#edf5f7}td:first-child,th:first-child{text-align:left}aside h3:not(:first-child){margin-top:16px}#source{font-size:13px}#jump{margin-left:auto}footer{margin:15px 0 30px}#notice{margin:10px 0 0;padding:10px 12px;background:#f0f6f7}.muted{color:#476478}#result{overflow-wrap:anywhere}#faultTabs button.on{background:#78522e;border-color:#78522e}#faultInfo{margin:8px 0 4px}.thin{border-top:1px solid #d5e1e5;margin:12px 0}
+@media(max-width:940px){.grid,.pair{grid-template-columns:1fr}.head div:first-child{width:100%}.head{gap:13px}.head b{font-size:19px}h1{font-size:21px}h2{font-size:17px}button{font-size:13px;padding:6px 10px}#kind{margin-left:0}aside,article,section{padding:10px}main{padding:10px 3vw}.files{gap:10px}}
+</style>
+<header><div class="head"><div><h1>机械制图与独立审图</h1><small>MECHANICAL STUDIO　/　1.5.7 LOCAL　·　工程复核稿</small></div>
+<div><b>7 + 7</b><small>零件与多实体装配</small></div><div><b>51</b><small>DWG 图页</small></div><div><b>47</b><small>剖切段</small></div><div><b>71 / 71</b><small>故障图检出</small></div></div></header>
+<main><nav><div id="region" class="bar"></div><div id="kind" class="bar"></div></nav>
+<div class="grid"><section><div class="bar"><h2 id="title"></h2><span id="spec" class="tag"></span></div>
+<div class="tabs" id="pages"></div>
+<svg id="fig" viewBox="0 0 420 297" role="img" aria-label="实际打印图，点击放大"></svg>
+<div class="files" id="files"></div><p class="note">根据回读后的原生打印页展示。点击图纸放大或还原，Esc 复位。图面以英文标识。</p></section>
+<aside><h3>剖切路线 A-A</h3><p class="note">相对主视图左下基准，数值统一为 mm。<br>按各段深度向下剖，转折处不自动添边。</p>
+<table><thead><tr><th>段</th><th>起点 U</th><th>终点 U</th><th>切位 V</th></tr></thead><tbody id="legs"></tbody></table>
+<div id="facts"></div>
+<h3>尺寸与曲面</h3><div id="sizes"></div><p id="notice" class="note"></p>
+<h3>实错对照</h3><p class="note" id="tests"></p><a href="#qa">查看故意漏线的打印结果 ↓</a><div class="thin"></div><a id="source" target="_blank" rel="noreferrer"></a></aside></div>
+<article id="qa"><div class="bar"><h2 id="caseName"></h2><span id="result" class="tag"></span></div>
+<div class="tabs" id="faultTabs"></div><p id="faultInfo"></p><div id="panels" class="pair"><figure><figcaption>原图 · 校核通过</figcaption><img id="good" alt="正常打印"></figure><figure><figcaption>试验副本 · 故意改错</figcaption><img id="bad" alt="故障打印"></figure></div>
+<p id="reason" class="note"></p><p class="note">同一纸面范围来自实际打印 PDF。错误 DWG 隔离保存。检出结果按独立校核判定，像素差仅证明打印发生了变化。</p></article>
+<article><h2>两份补线专项复测</h2><p class="note">装配后景中的细小椭圆交线、环面外轮廓一度缺失。改用原始模型边及视线遮挡核对后重出，两件均通过。随后再次删掉补线，检查均拒绝。专项样本未计入上方 14 件。</p>
+<div class="files"><a href="recovery/Ada184/1/native/sheet.pdf">扬声器全剖</a><a href="recovery/Ada254/1/native/sheet.pdf">按钮总成全剖</a><a href="recovery/verified.json">补线与反例证据</a><a href="recovery/5do1/1/native/sheet.pdf">机械臂遮挡复测</a></div></article>
+<footer><div class="files"><a href="validation.json">全部校核数据</a><a href="samples.json">原始样本及版本</a><a href="README.md">复核说明</a></div>
+<p class="note">纸面曲面表为抽样，数字记录保留全部目标面的内部点。投影视图和剖视均有数值公差。装配实体序号只代表几何对象。功能基准、工艺、公差与采购明细仍需工程批准。</p></footer></main>
+<script>
+const data=__DATA__,E=id=>document.getElementById(id),rows=data.cases
+const labels={Fre480:'微型直线导轨滑块',Too42:'换刀器罩盖', 'V-C356':'热床右支臂',Ada178:'椭圆扬声器',ope183:'机器人背板',Fre236:'双位接线端子',Too29:'换刀停靠座',Fre192:'气缸组件','V-C420':'CoreXY 后座',Ada119:'按键组件','V-C428':'挤出驱动安装件',Ada419:'直流电源插座',pru65:'热床线缆下盖','5do10':'微型舵机'}
+const kinds={rear:'漏画后方线',phantom:'多画转折线',turn:'改切位和路线表',body:'装配位置改写',point:'曲面坐标改写',size:'尺寸覆盖值',display:'尺寸显示文字'}
+const names={'OFFSET SECTION':'三视图与阶梯剖','FEATURE DIMENSIONS':'尺寸与位置','BODY REGISTER':'实体明细','SURFACE SAMPLES':'曲面采样'}
+let i=0,type=1,pg=0,zoom=false,badId='rear'
+function tab(parent,text,selected,fn){let el=document.createElement('button');el.textContent=text;el.className=selected?'on':'';el.onclick=fn;E(parent).append(el)}
+function metric(k,v){return '<div class="stat"><span>'+k+'</span><b>'+v+'</b></div>'}
+const num=x=>Number(x.toFixed(4)).toString()
+function record(){return rows[i*2+type]}
+function sample(){
+ const c=record(),defect=c.physical.find(x=>x.kind===badId),diff=defect.print_delta
+ E('caseName').textContent=labels[c.id]+' · 故障图对照';E('result').textContent=defect.outcome==='BLOCKED'?'已拦截':'待核'
+ E('faultTabs').replaceChildren()
+ for(let k of ['rear','phantom','turn','body','point','size','display'])if(c.physical.some(x=>x.kind===k))tab('faultTabs',kinds[k],k===badId,()=>{badId=k;sample()})
+ E('panels').style.display=diff.unchanged_display?'none':''
+ if(!diff.unchanged_display)for(const tag of ['good','bad'])E(tag).src='compare/'+c.id+'-'+badId+'-'+tag+'.png'
+ E('faultInfo').textContent=diff.unchanged_display?'打印图保持原样，回读发现尺寸被强制覆盖为 '+diff.override+'。原显示仍为 '+diff.cached.join('，')+'。':'第 '+defect.page+' 页，254 dpi 打印比较，减少 '+diff.removed.toLocaleString()+' 个墨迹像素，新增 '+diff.added.toLocaleString()+' 个。'
+ E('reason').textContent=defect.reason
+}
+function reset(){E('fig').setAttribute('viewBox','0 0 420 297');zoom=false}
+function show(){
+ const c=record(),a=c.audit,z=a.section,part=c.kind==='part',path='cases/'+c.id+'/',q=path+(pg+1)+'/',v=q+'native/'
+ for(let k of ['region','kind','pages'])E(k).replaceChildren()
+ for(let j=0;j<7;j++)tab('region',rows[2*j].profile,i===j,()=>{i=j;pg=0;badId='rear';show()})
+ for(let j=0;j<2;j++)tab('kind',j?'装配体':'零件',type===j,()=>{type=j;pg=0;badId='rear';show()})
+ E('title').textContent=labels[c.id]+'　'+c.id;E('spec').textContent=(a.angle==='first'?'第一角':'第三角')+'　·　'+(a.unit==='mm'?'毫米':'英寸')
+ a.pages.forEach((mode,j)=>tab('pages',(j+1)+' '+names[mode],j===pg,()=>{pg=j;show()}))
+ E('fig').innerHTML='<image href="'+v+'sheet.png" width="420" height="297"/>';reset()
+ const link=(name,url)=>'<a href="'+url+'">'+name+'</a>'
+ E('files').innerHTML=link('DWG',v+'sheet.dwg')+link('打印 PDF',v+'sheet.pdf')+link('回读 DXF',v+'readback.dxf')+link('剖切路线',path+'route.json')+link('独立验收',path+'audit.json')+(a.pages[pg]==='SURFACE SAMPLES'?link('完整曲面点表',q+'surface-points.json'):link('几何清单',path+'inventory.json'))
+ E('legs').innerHTML=c.legTable.map(r=>'<tr>'+r.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')
+ E('facts').innerHTML=metric('截到的实体',z.cut_bodies+' / '+a.solids)+metric('剖切材料面积 mm²',z.section_area_mm2.toFixed(2))+metric('后方可见边长 mm',z.rear_mm.toFixed(2))+metric('印迹采样',a.print_samples.toLocaleString())
+ E('sizes').innerHTML=metric('原生尺寸',a.native_dimensions)+(part?metric('三向平面位置数',a.sizes.stations.join(' / '))+metric('轴向柱面数',a.sizes.cylinders):metric('装配实体数',a.assembly.bodies))+metric('纸面采样 / 曲面总数',a.surface.shown+' / '+a.surface.faces)
+ E('notice').textContent=part?'仍有 '+a.sizes.review_faces+' 个面不属于常规平面和完整柱面尺寸组，需按用途复核。':'按 STEP 原位核实各实体的坐标、外包和体积。未还原配合与采购 BOM。'
+ E('tests').textContent=c.physical.length+' 份真实错图已拦截。原图、反向路径与拆分轮廓均通过几何核对。'
+ E('source').textContent=c.repo+' / '+c.file.split('/').pop();E('source').href=c.url
+ sample()
+}
+E('fig').onclick=e=>{if(zoom)return reset();const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(E('fig').getScreenCTM().inverse());E('fig').setAttribute('viewBox',[Math.max(0,Math.min(294,p.x-63)),Math.max(0,Math.min(207.9,p.y-44.55)),126,89.1].join(' '));zoom=true}
+document.onkeydown=e=>{if(e.key==='Escape')reset()};show()
+</script></html>

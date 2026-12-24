@@ -1,0 +1,620 @@
+{
+  "GB/T 4457.5-2013": {
+    "topic": "机械制图 剖面区域的表示法",
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=7E48457ABE06799AEBFB9E7C8651BF63",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 17852-2018": {
+    "topic": "产品几何技术规范（GPS） 几何公差 轮廓度公差标注",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=ZepZzSVznPY%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4458.2-2003": {
+    "topic": "机械制图 装配图中零、部件序号及其编排方法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A184D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4458.3-2013": {
+    "topic": "机械制图 轴测图",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D800A5D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4458.5-2003": {
+    "topic": "机械制图 尺寸公差与配合注法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A186D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.1-1995": {
+    "topic": "机械制图 螺纹及螺纹紧固件表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D76290D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.2-2003": {
+    "topic": "机械制图 齿轮表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A07ED3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.3-2000": {
+    "topic": "机械制图 花键表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D77212D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.4-2003": {
+    "topic": "机械制图 弹簧表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D76906D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.5-1999": {
+    "topic": "机械制图 中心孔表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7C399D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.7-2017": {
+    "topic": "机械制图 滚动轴承表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D81B06D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.8-2009": {
+    "topic": "机械制图 动密封圈 第1部分：通用简化表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D822DAD3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4459.9-2009": {
+    "topic": "机械制图 动密封圈 第2部分：特征简化表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D32DD3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4460-2013": {
+    "topic": "机械制图 机构运动简图用图形符号",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=tXKXKyOkC%2BI%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4457.2-2003": {
+    "topic": "技术制图 图样画法 指引线和基准线的基本规定",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7C32DD3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 6567.1-2008": {
+    "topic": "技术制图 管路系统的图形符号 基本原则",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7756ED3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 6567.2-2008": {
+    "topic": "技术制图 管路系统的图形符号 管路",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D775F8D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 6567.3-2008": {
+    "topic": "技术制图 管路系统的图形符号 管件",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D77CD2D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 6567.4-2008": {
+    "topic": "技术制图 管路系统的图形符号 阀门和控制元件",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7FDBAD3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 6567.5-2008": {
+    "topic": "技术制图 管路系统的图形符号 管路、管件和阀门等图形符号的轴测图画法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D77517D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 10609.2-2009": {
+    "topic": "技术制图 明细栏",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D331D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 10609.4-2009": {
+    "topic": "技术制图 对缩微复制原件的要求",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D330D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 12212-2012": {
+    "topic": "技术制图 焊缝符号的尺寸、比例及简化表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7F252D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 12212-1990": {
+    "topic": "技术制图 焊缝符号的尺寸、比例及简化表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7664FD3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "已废止，仅用于历史版追溯",
+    "registry_status": "废止",
+    "registry_checked": "2026-12-23",
+    "replaced_by": "GB/T 12212-2012"
+  },
+  "GB/T 14689-1993": {
+    "topic": "技术制图 图纸幅面和格式",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D80797D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "已废止，仅用于历史版追溯",
+    "registry_status": "废止",
+    "registry_checked": "2026-12-23",
+    "replaced_by": "GB/T 14689-2008"
+  },
+  "GB/T 14692-2008": {
+    "topic": "技术制图 投影法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D774EED3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 15754-1995": {
+    "topic": "技术制图 圆锥的尺寸和公差注法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7A3B5D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "已废止，仅用于历史版追溯",
+    "registry_status": "废止",
+    "registry_checked": "2026-12-23",
+    "replaced_by": "GB/T 15754-2025"
+  },
+  "GB/T 16675.1-2012": {
+    "topic": "技术制图 简化表示法 第1部分：图样画法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7E333D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 16675.2-2012": {
+    "topic": "技术制图 简化表示法 第2部分：尺寸注法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D802C7D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 17450-1998": {
+    "topic": "技术制图 图线",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D78FA2D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 17451-1998": {
+    "topic": "技术制图 图样画法 视图",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D78FA3D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 17452-1998": {
+    "topic": "技术制图 图样画法 剖视图和断面图",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D78FA4D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 17453-2005": {
+    "topic": "技术制图 图样画法 剖面区域的表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D77C21D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 19096-2003": {
+    "topic": "技术制图 图样画法 未定义形状边的术语和注法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7BA5ED3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.1-2000": {
+    "topic": "产品图样及设计文件 总则",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1EAE1BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.2-2000": {
+    "topic": "产品图样及设计文件 图样的基本要求",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1788CBB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.3-2000": {
+    "topic": "产品图样及设计文件 格式",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F17069BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.4-2000": {
+    "topic": "产品图样及设计文件 编号原则",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F16D22BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.5-2000": {
+    "topic": "产品图样及设计文件 完整性",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F19758BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.6-2000": {
+    "topic": "产品图样及设计文件 更改办法",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1626BBB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.7-2001": {
+    "topic": "产品图样及设计文件 标准化审查",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F19B9FBB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.8-2001": {
+    "topic": "产品图样及设计文件 通用件管理办法",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1F298BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.9-2001": {
+    "topic": "产品图样及设计文件 借用件管理办法",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1ACA1BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "JB/T 5054.10-2001": {
+    "topic": "产品图样及设计文件 管理规则",
+    "link": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=8B1827F1F299BB19E05397BE0A0AB44A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 145-2001": {
+    "topic": "中心孔",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D75E24D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 197-2018": {
+    "topic": "普通螺纹 公差",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D826B6D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 324-2008": {
+    "topic": "焊缝符号表示法",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D77B8DD3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 1144-2001": {
+    "topic": "矩形花键尺寸、公差和检验",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D795F7D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 1443-2016": {
+    "topic": "机床和工具柄用自夹圆锥",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=bCN2s66vNxw%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 1801-2009": {
+    "topic": "产品几何技术规范（GPS）极限与配合 公差带和配合的选择",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=NB8r6hCNNkM%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "已废止，仅用于历史版追溯",
+    "registry_status": "废止",
+    "registry_checked": "2026-12-23",
+    "replaced_by": "GB/T 1800.1-2020"
+  },
+  "GB/T 3478.1-2008": {
+    "topic": "圆柱直齿渐开线花键 （米制模数 齿侧配合） 第1部分：总论",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=nFTLM72sLLs%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 3882-2017": {
+    "topic": "滚动轴承 外球面球轴承和偏心套 外形尺寸",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D818E0D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4728.1-2018": {
+    "topic": "电气简图用图形符号 第1部分：一般要求",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=Bncn2PQXxiQ%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 5185-2005": {
+    "topic": "焊接及相关工艺方法代号",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=RPml2LF3qys%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23",
+    "successor": "GB/T 5185-2026",
+    "transition": "2027-04-01"
+  },
+  "GB/T 5185-1985": {
+    "topic": "金属焊接及钎焊方法在图样上的表示代号",
+    "link": "https://std.samr.gov.cn/search/stdPage?q=GB%2FT5185",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "已废止，仅用于历史版追溯",
+    "registry_status": "废止",
+    "registry_checked": "2026-12-23",
+    "replaced_by": "GB/T 5185-2005"
+  },
+  "GB/T 5796.4-2022": {
+    "topic": "梯形螺纹 第4部分：公差",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailedCNF?id=DAB8B40046B4896BE05397BE0A0A0B32",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 12360-2005": {
+    "topic": "产品几何量技术规范（GPS） 圆锥配合",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=1Vv8ERdFziI%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 15054.2-2018": {
+    "topic": "小螺纹 第2部分：公差和极限尺寸",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=AYJIKwbGIMY%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 15754-2025": {
+    "topic": "产品几何技术规范（GPS） 尺寸和公差标注 圆锥",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=36DE96AA3F70CD71E06397BE0A0A23D9",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 18135-2008": {
+    "topic": "电气工程CAD制图规则",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=lKRHO0DqP3U%3D&mode=p",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "配套目录，按需核对正文",
+    "registry_status": "现行",
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 18135-2000": {
+    "topic": "电气工程CAD制图规则",
+    "link": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D794A2D3A7E05397BE0A0AB82A",
+    "profiles": [
+      "CN-M"
+    ],
+    "basis": "已废止，仅用于历史版追溯",
+    "registry_status": "废止",
+    "registry_checked": "2026-12-23",
+    "replaced_by": "GB/T 18135-2008"
+  }
+}

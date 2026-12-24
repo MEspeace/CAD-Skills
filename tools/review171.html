@@ -1,0 +1,109 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>七地区出图复核 · 1.7.1</title>
+<style>
+*{box-sizing:border-box}body{background:#eff3f5;margin:0;color:#153546;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#112f43;color:white}header>div,main{max-width:1720px;width:95%;margin:auto}
+header>div,nav,.bar,footer{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header>div,nav{justify-content:space-between;padding:15px 0}
+h1,h2,h3,p{margin:0}h1{font-size:24px}h2{font-size:18px}h3{font-size:15px;margin-top:12px}
+.mono,small{font-size:13px;letter-spacing:.2px;color:#4e6674}header a{color:white}header .mono{color:#bddbe3}
+header a,a{font-weight:600;text-underline-offset:4px}main a{color:#096d70}
+section{display:grid;grid-template-columns:minmax(0,1fr) min(340px,30%);gap:14px;align-items:start}
+article,aside{border:1px solid #d3dee4;background:white;border-radius:8px;overflow:hidden}
+aside{padding:16px 18px}
+button{background:white;color:#1d4456;padding:6px 12px;font:inherit;border-radius:5px;font-size:14px;border:1px solid #bcced6;cursor:pointer}
+button.on,button:hover{background:#08676d;color:white;border-color:#08676d}button.alert.on{background:#9d3b1c;border-color:#9d3b1c}
+.bar{padding:11px 16px;border-bottom:1px solid #dce4e8}.bar:last-child{border-top:1px solid #dce4e8;border-bottom:0}
+#info{margin-left:auto}#notice{background:#fff1e4;color:#8d3921;padding:10px 16px;font-weight:600}
+#stage{max-height:84vh;overflow:auto}img{display:block;width:100%;cursor:zoom-in}#stage.big img{width:220%;max-width:none;cursor:zoom-out}
+canvas{display:block;width:100%;aspect-ratio:1.414;touch-action:none;cursor:grab;background:radial-gradient(ellipse,#fff,#dae6ee)}
+#hint{display:block;margin:3px 16px 9px}#links{gap:16px;font-size:14px}
+[hidden]{display:none!important}.data{display:flex;justify-content:space-between;align-items:baseline;gap:6px;padding:6px 0;border-bottom:1px solid #e1e9eb;font-size:14px}.data strong{text-align:right;overflow-wrap:anywhere}
+.pass{color:#03745e}.warn{color:#a13c20}.pill{display:inline-block;color:#196768;background:#e6f5f4;padding:2px 7px;margin:4px 0 6px;border-radius:3px;font-size:13px}
+details{font-size:14px;margin-top:12px}summary{cursor:pointer;color:#126378;font-weight:600}.para{overflow-wrap:anywhere;color:#435e69;font-size:14px;margin:5px 0 9px;white-space:pre-line}footer{margin:10px 0 36px;color:#466675;font-size:13px}
+@media(max-width:950px){section{grid-template-columns:1fr}header>div,nav{gap:8px}button{margin-bottom:4px}#info{margin-left:0}aside{padding:13px}h1{font-size:20px}}
+</style>
+<header><div><div><div class="mono">MECHANICAL STUDIO　 /　 1.7.1 LOCAL</div><h1>七地区出图复核</h1></div><div><span class="mono">七套图模　·　14 页原生 DWG　·　14 份改错验证</span>　<a href="Mechanical-171.pdf" target="_blank">查看合订本 ↗</a></div></div></header>
+<main><nav><div id="regions"></div><div id="types"></div></nav>
+<section><article><div class="bar"><div id="modes"></div><span id="info" class="mono"></span></div>
+<div id="notice" hidden></div><div id="stage"><img id="paper" alt="AutoCAD 保存重开后的打印图"><canvas id="mesh" width="1460" height="1032" hidden></canvas></div>
+<small id="hint"></small><div class="bar" id="links"></div></article>
+<aside><h2 id="title"></h2><div class="pill" id="status"></div><div id="checks"></div><div id="setup"></div><div id="more"></div></aside></section>
+<footer>本地评审稿　·　签署与无依据的生产字段留空　·　只核电子图纸，未做纸质实物打印　·　三维预览请勿用于量测　 <a href="index.json">汇总记录</a></footer></main>
+<script>
+const data=/*INDEX*/,groups=data.groups,regions=Object.keys(groups),$=id=>document.getElementById(id),geo=['中国','国际','欧洲','德国','英国','美国','日本']
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;')
+const link=(f,t)=>'<a href="'+f+'" target="_blank" rel="noopener">'+t+'</a>'
+const row=(a,b,c='')=>'<div class="data"><span>'+a+'</span><strong class="'+c+'">'+esc(b)+'</strong></div>'
+function buttons(id,labels,selected,fn){
+ let n=$(id);n.replaceChildren()
+ labels.forEach((s,i)=>{let b=document.createElement('button');b.textContent=s;b.className=(i===selected?'on ':'')+(id==='modes'&&i===2?'alert':'');b.onclick=()=>fn(i);n.append(b,document.createTextNode(' '))})
+}
+$('paper').onclick=()=>$('stage').classList.toggle('big')
+let serial=0
+function show(k='CN',i=0,mode=0){
+ let record=groups[k][i],title=record.title,p=record.startup,a=p.preset,file=k+'/'+record.role,token=++serial,bad=mode===2
+ buttons('regions',regions.map((x,j)=>geo[j]+' '+x),regions.indexOf(k),j=>show(regions[j],i,mode))
+ buttons('types',['A3　零件图','A1　总装图'],i,j=>show(k,j,mode))
+ buttons('modes',['打印图','旋转实体','改错对照'],mode,j=>show(k,i,j))
+ $('stage').classList.remove('big');$('stage').scrollTo(0,0);$('paper').hidden=mode===1;$('mesh').hidden=mode!==1
+ $('notice').hidden=!bad;$('notice').textContent='已拦截的故障副本　·　'+record.fault
+ $('info').textContent=bad?'测试专用，禁止投产':title.NUMBER+'　/　合订本第 '+record.number+' 页'
+ $('hint').textContent=mode===1?'拖动旋转 · 滚轮缩放 · 双击复位 · 不同颜色表示不同实体':'点击图纸放大或还原，放大后可滚动查看图框和标题栏。'
+ if(mode===1){delete $('mesh').dataset.triangles;let s=document.createElement('script');s.src='mesh/'+k+'-'+record.role+'.js';s.onload=()=>{if(token===serial)paint(window.meshData);s.remove()};document.body.append(s)}
+ else $('paper').src=file+(bad?'-fault-preview':'')+'.png'
+ $('links').innerHTML=(bad?[link(file+'-faults.json','故障与回放证据')]:[link(file+'.pdf','单页 PDF'),link(file+'.dwg','原生 DWG'),link(file+'.step','三维 STEP'),link(k+'/audit.json','独立复核')]).concat([link(k+'/task.json','原始任务'),link(k+'/startup.lock.json','出图前配置')]).join('')
+ $('title').textContent=title.NAME;$('status').textContent=title.PROFILE+'　·　'+title.FORMAT+'　·　'+(title.VIEW==='FIRST'?'第一角':'第三角')+'　·　'+title.UNIT+'　·　'+(bad?'已拦截':'待复核')
+ $('checks').innerHTML=bad?'<h3 class="warn">'+esc(record.fault)+'</h3><p class="para">'+esc(record.why)+'</p>'+row('原生改错','HOLD','warn')+row('其他内存改错',record.replays+' 项已拦截','pass'):
+ row('图框和标题栏','18 项一致','pass')+row('三视图及线型','回读通过','pass')+row('控制尺寸 / 参考尺寸','3 / 1','pass')+row('原生尺寸 / 中心线',Object.keys(record.dimensions.display).length+' / '+record.axes)+row(i?'明细行 / 实例':'特征表',i?record.table.lines+' / '+record.table.occurrences:record.table.features+' 处')+row('打印采样点',record.ink.toLocaleString())
+ $('setup').innerHTML='<h3>出图前配置</h3>'+row('幅面 mm',p.paper.join(' × '))+row('左 下 右 上 mm',p.margin.join(' / '))+row('比例　·　版次',title.SCALE+'　·　'+title.REV)+row('粗线 / 细线 mm',a.weights.map(w=>(w/100).toFixed(2)).join(' / '))+row('字形与标注',p.font===p.numeric?p.font:p.font+' · '+p.numeric)+row('首排 / 外排间隔 mm',a.first_offset+' / '+a.pitch)
+ let desc=i?record.bom.map(x=>row(x.item+' · '+esc(x.name),x.number+'　× '+x.bodies.length)).join(''):'<p class="para">'+esc(record.brief)+'</p>'
+ $('more').innerHTML='<details open><summary>'+(i?'明细表与实例':'零件原文')+'</summary>'+desc+'</details><details><summary>配置依据与核查边界</summary><p class="para">'+esc(p.profile)+'\n按评审样例设置，未认定正式标准合规。额外轴测图用作参考。超短虚线 '+record.short+' 条，须结合比例确认纸面分辨能力。</p></details>'
+}
+function paint(data){
+ const c=$('mesh'),buf=Uint8Array.from(atob(data),ch=>ch.charCodeAt(0)),a=new Float32Array(buf.buffer)
+ const ctx=c.getContext('2d'),w=c.width,h=c.height
+ const rgba=ctx.createImageData(w,h),depth=new Float32Array(w*h)
+ let ax=-.64,ay=.43,z=1,drag=null
+ function draw(){
+  const p=Math.cos(ax),q=Math.sin(ax),r=Math.cos(ay),s=Math.sin(ay),k=h*.245*z
+  depth.fill(-Infinity);rgba.data.fill(0);let triangles=0,colors=[[44,125,152],[220,147,54],[56,152,120],[144,112,165],[190,90,68],[86,117,186]]
+  for(let i=0;i<a.length;i+=21){
+   let v=[],d=[]
+   for(let j=i;j<i+21;j+=7){
+    let x=a[j],y=a[j+1],b=a[j+2],t=x*s+b*r
+    v.push(w/2+k*(x*r-b*s),h/2-k*(y*p+t*q));d.push(t*p-y*q)
+   }
+   let t=a[i+3]*s+a[i+5]*r,n=t*p-a[i+4]*q
+   if(n<-.001)continue
+   let light=.54+.43*n+.22*(a[i+4]*p+t*q)-.15*(a[i+3]*r-a[i+5]*s)
+   let rgb=colors[a[i+6]].map(x=>Math.min(255,Math.round(light*x+18)))
+   // A depth test avoids the false holes caused by sorting long triangles by average depth.
+   const [x1,y1,x2,y2,x3,y3]=v
+   const D=(y2-y3)*(x1-x3)+(x3-x2)*(y1-y3)
+   if(Math.abs(D)<1e-8)continue
+   const xlo=Math.max(0,Math.floor(Math.min(x1,x2,x3))),xhi=Math.min(w-1,Math.ceil(Math.max(x1,x2,x3)))
+   const ylo=Math.max(0,Math.floor(Math.min(y1,y2,y3))),yhi=Math.min(h-1,Math.ceil(Math.max(y1,y2,y3)))
+   for(let y=ylo;y<=yhi;y++)for(let x=xlo;x<=xhi;x++){
+    const u=((y2-y3)*(x-x3)+(x3-x2)*(y-y3))/D
+    const v2=((y3-y1)*(x-x3)+(x1-x3)*(y-y3))/D
+    if(u<-.000001||v2<-.000001||u+v2>1.000001)continue
+    const j=y*w+x,zhit=d[0]*u+d[1]*v2+d[2]*(1-u-v2)
+    if(zhit<depth[j])continue
+    depth[j]=zhit
+    const idx=4*j
+    rgba.data[idx]=rgb[0];rgba.data[idx+1]=rgb[1];rgba.data[idx+2]=rgb[2];rgba.data[idx+3]=255
+   }
+   triangles++
+  }
+  ctx.putImageData(rgba,0,0);c.dataset.triangles=triangles
+ }
+ draw()
+ c.onpointerdown=e=>{drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)}
+ c.onpointermove=e=>{if(!drag)return;ay-=(e.clientX-drag[0])*.01;ax-=(e.clientY-drag[1])*.01;drag=[e.clientX,e.clientY];draw()}
+ c.onpointerup=c.onpointercancel=()=>drag=null
+ c.onwheel=e=>{e.preventDefault();z=Math.max(.3,Math.min(6,z*Math.exp(-e.deltaY*.001)));draw()}
+ c.ondblclick=()=>{ax=-.64;ay=.43;z=1;draw()}
+}
+show()
+</script></html>

@@ -1,0 +1,341 @@
+{
+  "CN-M": {
+    "title": "中国 · 机械",
+    "discipline": "M",
+    "standards": [
+      "GB/T 14665-2012",
+      "GB/T 4457.4-2002",
+      "GB/T 4458.4-2003",
+      "GB/T 4458.1-2002",
+      "GB/T 1182-2018",
+      "GB/T 4458.6-2002",
+      "GB/T 14689-2008",
+      "GB/T 14690-1993",
+      "GB/T 14691-1993",
+      "GB/T 10609.1-2008"
+    ],
+    "fields": [
+      "sheet",
+      "binding"
+    ],
+    "instructions": "按 references/profiles/CN-M.md 选择适用的标准。先查输入、视图、纸面字高和线组，再核对标注、填充、图层及回读。配套目录按需启用，废止版仅可跟踪。",
+    "notes": [],
+    "hold": "",
+    "reference": "profiles/CN-M.md",
+    "title_en": "China · Mechanical",
+    "reference_en": "profiles-en/CN-M.md",
+    "hold_en": ""
+  },
+  "CN-A": {
+    "title": "中国 · 建筑",
+    "discipline": "A",
+    "standards": [
+      "GB/T 50001-2017",
+      "GB/T 50104-2010"
+    ],
+    "fields": [
+      "storey",
+      "grid",
+      "datum",
+      "elevation_unit",
+      "cut_plane"
+    ],
+    "instructions": "先按统一标准明确图幅、图号、比例、定位轴线和索引，再按建筑专业区分平面、立面与剖面。核对轴号与尺寸串、门窗编号与洞口方向、剖切索引去向及图名。用已确认基准换算层高与标高，标高单位独立记录，禁止把毫米坐标直接标成米。结构、给排水与电气另选专业标准。",
+    "notes": [],
+    "hold": "",
+    "reference": "profiles/CN-A.md",
+    "title_en": "China · Architectural",
+    "reference_en": "profiles-en/CN-A.md",
+    "hold_en": ""
+  },
+  "ISO-M": {
+    "title": "国际 · 机械",
+    "discipline": "M",
+    "standards": [
+      "ISO 128-2:2022",
+      "ISO 128-3:2022",
+      "ISO 5456-2:1996",
+      "ISO 129-1:2018",
+      "ISO 129-1:2018/Amd 1:2020",
+      "ISO 1101:2017",
+      "ISO 7200:2004",
+      "ISO 5455:1979"
+    ],
+    "fields": [
+      "gps_basis"
+    ],
+    "instructions": "从合同或投影符号确定第一角或第三角。按 ISO 128-3 校核视图和剖切，尺寸表达同时核 ISO 129-1 及修订。按项目 GPS 依据处理公差，不从图形形状猜测基准。图号、修订与责任信息逐项映射到标题栏。",
+    "notes": [
+      "linespdf"
+    ],
+    "hold": "",
+    "reference": "profiles/ISO-M.md",
+    "title_en": "International ISO · Mechanical",
+    "reference_en": "profiles-en/ISO-M.md",
+    "hold_en": ""
+  },
+  "ISO-A": {
+    "title": "国际 · 建筑",
+    "discipline": "A",
+    "standards": [
+      "ISO 7519:2025",
+      "ISO 128-2:2022",
+      "ISO 128-3:2022",
+      "ISO 13567-2:2017",
+      "ISO 7200:2004"
+    ],
+    "fields": [
+      "drawing_level",
+      "zone",
+      "grid",
+      "datum",
+      "layer_map"
+    ],
+    "instructions": "将总布置、装配和构件详图分级，以区段号和详图索引连接。简化表示要能追到详图，核对剖切方向、楼层、坐标与图层编码表。ISO 7519 国际版使用 2025 第三版，2024 版只用于核对旧合同。",
+    "notes": [
+      "oldiso",
+      "archpdf",
+      "linespdf"
+    ],
+    "hold": "",
+    "reference": "profiles/ISO-A.md",
+    "title_en": "International ISO · Architectural",
+    "reference_en": "profiles-en/ISO-A.md",
+    "hold_en": ""
+  },
+  "EN-M": {
+    "title": "欧洲 EN · 机械",
+    "discipline": "M",
+    "standards": [
+      "EN ISO 128-2:2022",
+      "EN ISO 128-3:2022",
+      "EN ISO 129-1:2019 + A1:2021",
+      "EN ISO 1101:2017"
+    ],
+    "fields": [
+      "country",
+      "gps_basis"
+    ],
+    "instructions": "先核国家采标代号及合同修订，不从欧洲地域推断投影。视图和剖切核 EN ISO 128-3，尺寸按 EN ISO 129-1 的欧洲版年号及修订链，几何公差与项目 GPS 一起检查。不得把 ISO 129-1:2018 的年份直接写作 EN 年份。德国或英国项目优先比较 DE-M 或 UK-M。",
+    "notes": [
+      "linespdf"
+    ],
+    "hold": "",
+    "reference": "profiles/EN-M.md",
+    "title_en": "European EN · Mechanical",
+    "reference_en": "profiles-en/EN-M.md",
+    "hold_en": ""
+  },
+  "EN-A": {
+    "title": "欧洲 EN · 建筑",
+    "discipline": "A",
+    "standards": [
+      "EN ISO 128-2:2022",
+      "EN ISO 128-3:2022",
+      "EN ISO 13567-2:2017"
+    ],
+    "fields": [
+      "country",
+      "national_basis",
+      "grid",
+      "datum",
+      "layer_map",
+      "drawing_level"
+    ],
+    "instructions": "核对交付国、合同版次及图层责任方；对照建筑总图、楼层平面、剖面、详图引用和编号。EN ISO 7519:2024 在 UNI 目录的撤销日为 2025-10-29。不能把 ISO 7519:2025 改名为 EN 版。新项目先核对适用国建筑文件依据，旧项目单独记录冻结版次。",
+    "notes": [
+      "olden",
+      "ia"
+    ],
+    "hold": "需核交付国建筑表示标准",
+    "reference": "profiles/EN-A.md",
+    "title_en": "European EN · Architectural",
+    "reference_en": "profiles-en/EN-A.md",
+    "hold_en": "Confirm the applicable architectural drawing standard in the country of delivery."
+  },
+  "DE-M": {
+    "title": "德国 DIN · 机械",
+    "discipline": "M",
+    "standards": [
+      "DIN EN ISO 128-2:2023-06",
+      "DIN EN ISO 128-3:2024-06",
+      "DIN EN ISO 129-1:2022-02",
+      "DIN EN ISO 1101:2017-09"
+    ],
+    "fields": [
+      "gps_basis",
+      "decimal_mark"
+    ],
+    "instructions": "按德国采标发布日期归档。DIN EN ISO 129-1:2022-02 对应 EN ISO 129-1:2019 加 A1:2021。明确小数点或逗号、数值精度和图签语言。实现时用独立数字字段，避免把德语小数逗号误当列表分隔符，输出后回读尺寸。",
+    "notes": [
+      "edim",
+      "linespdf"
+    ],
+    "hold": "",
+    "reference": "profiles/DE-M.md",
+    "title_en": "Germany DIN · Mechanical",
+    "reference_en": "profiles-en/DE-M.md",
+    "hold_en": ""
+  },
+  "DE-A": {
+    "title": "德国 DIN · 建筑",
+    "discipline": "A",
+    "standards": [
+      "DIN EN ISO 128-2:2023-06",
+      "DIN EN ISO 128-3:2024-06",
+      "DIN EN ISO 13567-2:2018-02"
+    ],
+    "fields": [
+      "national_basis",
+      "grid",
+      "datum",
+      "layer_map",
+      "phase"
+    ],
+    "instructions": "查验合同指定版次。DIN EN ISO 7519:2025-01 曾替代 DIN 1356-1:2024-04，DIN 随后公告拟撤销；DIN 1356-1:2026-09 为草案，禁止自动升为正式版。先核准建筑表达依据，再区分 Bestand、Abbruch、Neu 的项目图例。核对标高基点、剖切与详图引用。",
+    "notes": [
+      "olddin",
+      "notice",
+      "draft",
+      "olden"
+    ],
+    "hold": "德国建筑过渡期，需核原文和合同",
+    "reference": "profiles/DE-A.md",
+    "title_en": "Germany DIN · Architectural",
+    "reference_en": "profiles-en/DE-A.md",
+    "hold_en": "During the German transition, check the original standards and contract."
+  },
+  "UK-M": {
+    "title": "英国 BS · 机械",
+    "discipline": "M",
+    "standards": [
+      "BS 8888:2025",
+      "BS EN ISO 128-2:2022",
+      "BS EN ISO 129-1:2019+A1:2021"
+    ],
+    "fields": [
+      "gps_basis",
+      "revision"
+    ],
+    "instructions": "合同引用 BS 8888 时先核版次及其规范性引用。审查基准、单位、投影符号及尺寸与技术说明的一致性。单独记录 drawing revision，避免旧模板沿用 BS 8888:2020 时被悄悄换版。",
+    "notes": [
+      "linespdf"
+    ],
+    "hold": "",
+    "reference": "profiles/UK-M.md",
+    "title_en": "United Kingdom BS · Mechanical",
+    "reference_en": "profiles-en/UK-M.md",
+    "hold_en": ""
+  },
+  "UK-A": {
+    "title": "英国 BS · 建筑",
+    "discipline": "A",
+    "standards": [
+      "BS EN ISO 13567-2:2017",
+      "BS EN ISO 128-2:2022"
+    ],
+    "fields": [
+      "national_basis",
+      "drawing_level",
+      "grid",
+      "datum",
+      "layer_map",
+      "revision"
+    ],
+    "instructions": "按英国采用目录和项目交付要求核对版本。BSI 对 BS EN ISO 7519:2024 标示复审，不能从欧洲撤销记录直接推断英国项目的合同效力。分开检查平面切高、立剖面索引、标题栏修订和图层命名。",
+    "notes": [
+      "ukarch",
+      "olden"
+    ],
+    "hold": "需确认英国采用版与项目要求",
+    "reference": "profiles/UK-A.md",
+    "title_en": "United Kingdom BS · Architectural",
+    "reference_en": "profiles-en/UK-A.md",
+    "hold_en": "Confirm the UK adoption and project requirements."
+  },
+  "US-M": {
+    "title": "美国 ASME · 机械",
+    "discipline": "M",
+    "standards": [
+      "ASME Y14.2-2014 (R2020)",
+      "ASME Y14.3-2012 (R2024)",
+      "ASME Y14.5-2018 (R2024)"
+    ],
+    "fields": [
+      "gdt_basis",
+      "precision"
+    ],
+    "instructions": "按 Y14.2 核图线文字，按 Y14.3 核正投影和图示，Y14.5 管尺寸与公差。先读图签，确认英寸或毫米、投影角和小数位规则。不得从小数位自行推断未注公差，不将 ISO GPS 的默认解释照搬到 ASME。",
+    "notes": [],
+    "hold": "",
+    "reference": "profiles/US-M.md",
+    "title_en": "United States ASME · Mechanical",
+    "reference_en": "profiles-en/US-M.md",
+    "hold_en": ""
+  },
+  "US-A": {
+    "title": "美国 NCS · 建筑",
+    "discipline": "A",
+    "standards": [
+      "United States National CAD Standard V7"
+    ],
+    "fields": [
+      "sheet_id",
+      "grid",
+      "datum",
+      "layer_map",
+      "phase",
+      "display_unit"
+    ],
+    "instructions": "按 NCS V7 逐项核对 AIA 图层表、UDS 图纸与图组编号、出图要求。把阶段、专业、构件和图形表现分别映射至客户图层表。英尺英寸显示与模型单位分别确认，例如英寸模型中 96 in 显示为 8 ft；不可把模型再放大 12 倍。不要拿 V6 的代码表代替 V7。",
+    "notes": [],
+    "hold": "",
+    "reference": "profiles/US-A.md",
+    "title_en": "United States NCS · Architectural",
+    "reference_en": "profiles-en/US-A.md",
+    "hold_en": ""
+  },
+  "JP-M": {
+    "title": "日本 JIS · 机械",
+    "discipline": "M",
+    "standards": [
+      "JIS B 0001:2019",
+      "JIS Z 8315-2:1999",
+      "JIS Z 8312:1999"
+    ],
+    "fields": [
+      "japanese_font",
+      "fit_basis"
+    ],
+    "instructions": "部品図与組立図分别检查，明确投影符号和单位。记录部品番号、注记字形、数量与装配明细对应关系，配合及表面要求只采用批准值。验证日文字体能显示「穴」「仕上げ」和直径符号，不能套用中国大字体。",
+    "notes": [],
+    "hold": "",
+    "reference": "profiles/JP-M.md",
+    "title_en": "Japan JIS · Mechanical",
+    "reference_en": "profiles-en/JP-M.md",
+    "hold_en": ""
+  },
+  "JP-A": {
+    "title": "日本 JIS · 建筑",
+    "discipline": "A",
+    "standards": [
+      "JIS A 0150:1999"
+    ],
+    "fields": [
+      "storey",
+      "grid",
+      "datum",
+      "layer_map",
+      "japanese_font"
+    ],
+    "instructions": "逐项校核平面図、立面図、断面図中的通り芯、階名、断面位置和建具编号。明确设计 GL 与各层 FL 的基准关系。国土交通省资料仅用于适用项目的补充比对，先核适用年份，不能覆盖 JIS 或发包条件。",
+    "notes": [
+      "jpa2"
+    ],
+    "hold": "",
+    "reference": "profiles/JP-A.md",
+    "title_en": "Japan JIS · Architectural",
+    "reference_en": "profiles-en/JP-A.md",
+    "hold_en": ""
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "profile": "CN-M",
+  "unit": "mm",
+  "scale": "1:1",
+  "template": "内置评审框",
+  "standards": [
+    "GB/T 14665-2012",
+    "GB/T 4457.4-2002",
+    "GB/T 4458.4-2003",
+    "GB/T 4458.1-2002",
+    "GB/T 1182-2018",
+    "GB/T 4458.6-2002",
+    "GB/T 14689-2008",
+    "GB/T 14690-1993",
+    "GB/T 14691-1993",
+    "GB/T 10609.1-2008",
+    "GB/T 4458.2-2003",
+    "GB/T 10609.2-2009",
+    "GB/T 4458.5-2003",
+    "GB/T 4459.1-1995",
+    "GB/T 4457.5-2013",
+    "GB/T 4459.7-2017"
+  ],
+  "sheet": "A3",
+  "binding": "left",
+  "margins_mm": [
+    25,
+    5,
+    5,
+    5
+  ],
+  "weights_mm": [
+    0.5,
+    0.25
+  ],
+  "output_unit": "mm",
+  "purpose": "独立构造的二维规则核对样图",
+  "view_scope": "multi",
+  "decimals": 2,
+  "cn": {
+    "kind": "assembly",
+    "name": "装配规划",
+    "drawing_number": "CNM-201",
+    "revision": "A",
+    "sheet_index": 1,
+    "sheets": 1,
+    "positions": {
+      "left": "right",
+      "top": "below"
+    },
+    "sections": [
+      {
+        "id": "A-A",
+        "kind": "offset",
+        "parent": "front",
+        "direction": "down",
+        "path": [
+          [
+            0,
+            0
+          ],
+          [
+            30,
+            0
+          ],
+          [
+            30,
+            20
+          ],
+          [
+            55,
+            20
+          ]
+        ]
+      }
+    ],
+    "bom": [
+      {
+        "item": "1",
+        "part": "housing",
+        "qty": 1
+      },
+      {
+        "item": "2",
+        "part": "bearing",
+        "qty": 2
+      }
+    ],
+    "balloons": [
+      "1",
+      "2",
+      "2"
+    ],
+    "threads": [
+      {
+        "designation": "M8",
+        "blind": true,
+        "thread_mm": 12,
+        "drill_mm": 18
+      }
+    ],
+    "fits": [
+      {
+        "nominal_mm": 40,
+        "hole": "H7",
+        "basis": "教学示例尺寸表 A"
+      }
+    ],
+    "datums": [
+      "A"
+    ],
+    "gdt": [
+      {
+        "kind": "perpendicularity",
+        "value_mm": 0.02,
+        "datums": [
+          "A"
+        ],
+        "target": "端面",
+        "basis": "教学示例尺寸表 A"
+      }
+    ],
+    "features": [
+      "bearing"
+    ]
+  },
+  "projection": "first",
+  "left_view": "right"
+}

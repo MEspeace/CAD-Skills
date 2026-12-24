@@ -1,0 +1,423 @@
+{
+  "GB/T 14665-2012": {
+    "topic": "机械工程 · CAD制图规则",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=70754D508B84180E47F16754F19E13CE",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2012-05-11",
+      "2012-12-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4457.4-2002": {
+    "topic": "机械制图 · 图样画法 · 图线",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=5B789BF5B537CF6F89B5D743DA71D883",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2002-09-13",
+      "2003-04-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4458.4-2003": {
+    "topic": "机械制图 · 尺寸注法",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=08588A5F3FE19F16B9EE8D5D87E064D5",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2003-04-29",
+      "2003-12-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4458.1-2002": {
+    "topic": "机械制图 · 图样画法 · 视图",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=1B3AE836354647D640A592D775EDB683",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2002-09-13",
+      "2003-04-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 1182-2018": {
+    "topic": "产品几何技术规范（GPS） 几何公差 形状、方向、位置和跳动公差标注",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C87A687A21B36E2F2D3A09BDF03DCA01",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2018-09-17",
+      "2019-04-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 4458.6-2002": {
+    "topic": "机械制图 · 图样画法 · 剖视图和断面图",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=98FC4489987C8309C89CC2816AFFCE9C",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2002-09-13",
+      "2003-04-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 14689-2008": {
+    "topic": "技术制图 · 图纸幅面和格式",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6C3BD0FCD8FFFE7CEC6404FB0180EA96&refer=outter",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2008-06-26",
+      "2009-01-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 14690-1993": {
+    "topic": "技术制图 · 比例",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C111329A862219BCCCAAF32E14FF4CD0",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "1993-11-09",
+      "1994-07-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 14691-1993": {
+    "topic": "技术制图 · 字体",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=44F8A8E5B9D37004AB8445B42992B1BC",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "1993-11-09",
+      "1994-07-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 10609.1-2008": {
+    "topic": "技术制图 · 标题栏",
+    "profiles": [
+      "CN-M"
+    ],
+    "link": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=0F8577CB9AB82D5819048A87920CABAB",
+    "basis": "选版索引，需核项目条文",
+    "registry_status": "现行",
+    "registry_dates": [
+      "2008-06-26",
+      "2009-01-01"
+    ],
+    "registry_checked": "2026-12-23"
+  },
+  "GB/T 50001-2017": {
+    "topic": "房屋建筑制图统一标准",
+    "profiles": [
+      "CN-A"
+    ],
+    "link": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html",
+    "basis": "选版索引，需核项目条文",
+    "public_pdf": "https://www.mohurd.gov.cn/file/old/2017/20170930/GBT%2050001-2017%20%E6%88%BF%E5%B1%8B%E5%BB%BA%E7%AD%91%E5%88%B6%E5%9B%BE%E7%BB%9F%E4%B8%80%E6%A0%87%E5%87%86.pdf"
+  },
+  "GB/T 50104-2010": {
+    "topic": "建筑制图标准",
+    "profiles": [
+      "CN-A"
+    ],
+    "link": "https://shop.chinabuilding.com.cn/zshop/goodsInfo/goodsDetail?SiteID=26&goodsID=594850",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 128-2:2022": {
+    "topic": "图线的基本表示约定",
+    "profiles": [
+      "ISO-M",
+      "ISO-A"
+    ],
+    "link": "https://www.iso.org/standard/83355.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 128-3:2022": {
+    "topic": "视图、剖视图和断面",
+    "profiles": [
+      "ISO-M",
+      "ISO-A"
+    ],
+    "link": "https://www.iso.org/standard/83356.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 5456-2:1996": {
+    "topic": "正投影方法",
+    "profiles": [
+      "ISO-M"
+    ],
+    "link": "https://www.iso.org/standard/11502.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 129-1:2018": {
+    "topic": "尺寸与公差的注法",
+    "profiles": [
+      "ISO-M"
+    ],
+    "link": "https://www.iso.org/standard/64007.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 129-1:2018/Amd 1:2020": {
+    "topic": "尺寸与公差的注法",
+    "profiles": [
+      "ISO-M"
+    ],
+    "link": "https://www.iso.org/standard/75971.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 1101:2017": {
+    "topic": "几何公差及基准表示",
+    "profiles": [
+      "ISO-M"
+    ],
+    "link": "https://www.iso.org/standard/66777.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 7200:2004": {
+    "topic": "标题栏和文件字段",
+    "profiles": [
+      "ISO-M",
+      "ISO-A"
+    ],
+    "link": "https://www.iso.org/standard/35446.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 5455:1979": {
+    "topic": "比例",
+    "profiles": [
+      "ISO-M"
+    ],
+    "link": "https://www.iso.org/standard/11500.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 7519:2025": {
+    "topic": "建筑布置图和装配图的表示",
+    "profiles": [
+      "ISO-A"
+    ],
+    "link": "https://www.iso.org/standard/89718.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ISO 13567-2:2017": {
+    "topic": "CAD 图层组织与命名",
+    "profiles": [
+      "ISO-A"
+    ],
+    "link": "https://www.iso.org/standard/70182.html",
+    "basis": "选版索引，需核项目条文"
+  },
+  "EN ISO 128-2:2022": {
+    "topic": "图线的基本表示约定",
+    "profiles": [
+      "EN-M",
+      "EN-A"
+    ],
+    "link": "https://store.uni.com/en/en-iso-128-2-2022",
+    "basis": "选版索引，需核项目条文"
+  },
+  "EN ISO 128-3:2022": {
+    "topic": "视图、剖视图和断面",
+    "profiles": [
+      "EN-M",
+      "EN-A"
+    ],
+    "link": "https://store.uni.com/en/en-iso-128-3-2022",
+    "basis": "选版索引，需核项目条文"
+  },
+  "EN ISO 129-1:2019 + A1:2021": {
+    "topic": "尺寸与公差的注法",
+    "profiles": [
+      "EN-M"
+    ],
+    "link": "https://store.uni.com/en/en-iso-129-1-2019-a1-2021",
+    "basis": "选版索引，需核项目条文"
+  },
+  "EN ISO 1101:2017": {
+    "topic": "几何公差及基准表示",
+    "profiles": [
+      "EN-M"
+    ],
+    "link": "https://www.dinmedia.de/en/standard/din-en-iso-1101/258479779",
+    "basis": "选版索引，需核项目条文"
+  },
+  "EN ISO 13567-2:2017": {
+    "topic": "CAD 图层组织与命名",
+    "profiles": [
+      "EN-A"
+    ],
+    "link": "https://store.uni.com/en/en-iso-13567-2-2017",
+    "basis": "选版索引，需核项目条文"
+  },
+  "DIN EN ISO 128-2:2023-06": {
+    "topic": "图线的基本表示约定",
+    "profiles": [
+      "DE-M",
+      "DE-A"
+    ],
+    "link": "https://www.dinmedia.de/en/standard/din-en-iso-128-2/361281642",
+    "basis": "选版索引，需核项目条文"
+  },
+  "DIN EN ISO 128-3:2024-06": {
+    "topic": "视图、剖视图和断面",
+    "profiles": [
+      "DE-M",
+      "DE-A"
+    ],
+    "link": "https://www.dinmedia.de/de/norm/din-en-iso-128-3/359489181",
+    "basis": "选版索引，需核项目条文"
+  },
+  "DIN EN ISO 129-1:2022-02": {
+    "topic": "尺寸与公差的注法",
+    "profiles": [
+      "DE-M"
+    ],
+    "link": "https://www.dinmedia.de/de/norm/din-en-iso-129-1/333197796",
+    "basis": "选版索引，需核项目条文"
+  },
+  "DIN EN ISO 1101:2017-09": {
+    "topic": "几何公差及基准表示",
+    "profiles": [
+      "DE-M"
+    ],
+    "link": "https://www.dinmedia.de/en/standard/din-en-iso-1101/258479779",
+    "basis": "选版索引，需核项目条文"
+  },
+  "DIN EN ISO 13567-2:2018-02": {
+    "topic": "CAD 图层组织与命名",
+    "profiles": [
+      "DE-A"
+    ],
+    "link": "https://www.dinmedia.de/en/standard/din-en-iso-13567-2/282800294",
+    "basis": "选版索引，需核项目条文"
+  },
+  "BS 8888:2025": {
+    "topic": "技术产品规范与文件体系",
+    "profiles": [
+      "UK-M"
+    ],
+    "link": "https://knowledge.bsigroup.com/products/technical-product-specification-and-documentation",
+    "basis": "选版索引，需核项目条文"
+  },
+  "BS EN ISO 128-2:2022": {
+    "topic": "图线的基本表示约定",
+    "profiles": [
+      "UK-M",
+      "UK-A"
+    ],
+    "link": "https://knowledge.bsigroup.com/products/technical-product-documentation-tpd-general-principles-of-representation-basic-conventions-for-lines",
+    "basis": "选版索引，需核项目条文"
+  },
+  "BS EN ISO 129-1:2019+A1:2021": {
+    "topic": "尺寸与公差的注法",
+    "profiles": [
+      "UK-M"
+    ],
+    "link": "https://knowledge.bsigroup.com/products/technical-product-documentation-tpd-presentation-of-dimensions-and-tolerances-general-principles",
+    "basis": "选版索引，需核项目条文"
+  },
+  "BS EN ISO 13567-2:2017": {
+    "topic": "CAD 图层组织与命名",
+    "profiles": [
+      "UK-A"
+    ],
+    "link": "https://knowledge.bsigroup.com/products/technical-product-documentation-organization-and-naming-of-layers-for-cad-concepts-format-and-codes-used-in-construction-documentation",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ASME Y14.2-2014 (R2020)": {
+    "topic": "线型及文字",
+    "profiles": [
+      "US-M"
+    ],
+    "link": "https://www.asme.org/codes-standards/find-codes-standards/y14-2-line-conventions-lettering",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ASME Y14.3-2012 (R2024)": {
+    "topic": "正投影和轴测视图",
+    "profiles": [
+      "US-M"
+    ],
+    "link": "https://www.asme.org/codes-standards/find-codes-standards/y14-3-orthographic-pictorial-views?productKey=N00312",
+    "basis": "选版索引，需核项目条文"
+  },
+  "ASME Y14.5-2018 (R2024)": {
+    "topic": "尺寸与公差",
+    "profiles": [
+      "US-M"
+    ],
+    "link": "https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing",
+    "basis": "选版索引，需核项目条文"
+  },
+  "United States National CAD Standard V7": {
+    "topic": "美国建筑 CAD 交付体系",
+    "profiles": [
+      "US-A"
+    ],
+    "link": "https://nationalcadstandard.org/resources/standards/ncs7/",
+    "basis": "选版索引，需核项目条文"
+  },
+  "JIS B 0001:2019": {
+    "topic": "日本机械制图",
+    "profiles": [
+      "JP-M"
+    ],
+    "link": "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+B+0001%3A2019",
+    "basis": "选版索引，需核项目条文"
+  },
+  "JIS Z 8315-2:1999": {
+    "topic": "正投影表达",
+    "profiles": [
+      "JP-M"
+    ],
+    "link": "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+8315-2%3A1999",
+    "basis": "选版索引，需核项目条文"
+  },
+  "JIS Z 8312:1999": {
+    "topic": "制图图线",
+    "profiles": [
+      "JP-M"
+    ],
+    "link": "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+8312%3A1999",
+    "basis": "选版索引，需核项目条文"
+  },
+  "JIS A 0150:1999": {
+    "topic": "建筑制图通则",
+    "profiles": [
+      "JP-A"
+    ],
+    "link": "https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+A+0150%3A1999",
+    "basis": "选版索引，需核项目条文"
+  }
+}

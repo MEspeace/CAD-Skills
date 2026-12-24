@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SolidWorks 原生重建与联动 · 1.5.8</title><style>
+*{box-sizing:border-box}body{color:#12364a;background:#eff3f4;margin:0;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}header{background:#102e44;color:#fff}header>div,main{max-width:1560px;margin:auto;padding:20px 3vw}header>div,.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header>div{gap:3vw}header>div>div:first-child{margin-right:auto}h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:19px}h3{font-size:16px}header b{font-size:24px;display:block}header small{color:#bddeed}button,select{background:white;border:1px solid #afc8d4;color:#133f52;font:inherit;padding:7px 12px;border-radius:6px;cursor:pointer;max-width:100%}.active{background:#006666;color:#fff;border-color:#006666}button[data-r="3"]{color:#963708}button.active[data-r="3"]{background:#a54b1c;color:white;border-color:#a54b1c}section,aside{background:#fff;padding:16px;border-radius:10px;border:1px solid #d2e0e8;min-width:0}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:15px}nav{margin:14px 0}.row{justify-content:space-between}#img{display:block;width:100%;aspect-ratio:420/297;cursor:zoom-in;border:1px solid #d8e1e6;margin:9px 0}#step{padding:9px 12px;background:#e7f4f2;color:#00605e;font-size:14px}#step.warn{background:#fff1e2;color:#9c4b28}a{color:#006863;text-underline-offset:3px;overflow-wrap:anywhere}#files{display:flex;gap:13px;flex-wrap:wrap;margin-top:8px}.hint{color:#566f7d;font-size:13px;margin:6px 0 10px}.fact{display:flex;gap:12px;border-bottom:1px solid #e1eaef;padding:6px 0;justify-content:space-between}.fact b{color:#006360}.facts{margin-bottom:14px}#source{overflow-wrap:anywhere;font-size:14px}#chain{overflow-wrap:anywhere;background:#f1f7f8;padding:8px 12px;font:14px/1.6 Consolas,monospace;margin:8px 0}footer{padding:14px 0;color:#405969}footer a{margin-right:18px}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}header>div>div:first-child{width:100%}h1{font-size:22px}section,aside{padding:12px}button{font-size:14px}main{padding:12px}}
+</style>
+<header><div><div><h1>原生局部放大与改参复验</h1><small>SOLIDWORKS　/　1.5.8 LOCAL　·　索引 B 与剖视 A-A</small></div><div><b id="count"></b><small>外部单件</small></div><div><b id="pairs"></b><small>图模版本</small></div><div><b id="saves"></b><small>保存事件</small></div><div><b id="bad"></b><small>实错拦截</small></div></div></header>
+<main><div class="layout"><section>
+<div class="row"><h2 id="label"></h2><select id="choose" aria-label="样本"></select></div>
+<nav><button data-r="0">原始 A</button><button data-r="1">改参 B</button><button data-r="2">回退 A′</button><button data-r="3">故障 · 隐藏厚度</button></nav>
+<div id="step"></div><nav><button id="full">整页</button><button id="part">主视与索引 B</button><button id="detail">局部放大 B</button><button id="section">剖视 A-A</button><button id="size">厚度标注</button></nav><svg id="img" viewBox="0 0 420 297" role="img" aria-label="真实重开工程图打印预览"></svg>
+<p class="hint">单击图纸放大或还原，切换同一部件的不同状态保留放大位置。Esc 复位。</p><div id="files"></div></section>
+<aside><h2>改参回读　·　mm</h2><div id="values" class="facts"></div><h3>原生特征树</h3><div id="chain"></div><p class="hint">厚度与圆孔组直径可编辑，复杂外廓保留线弧草图。未完全约束的外形仍需复核。</p><div id="stats" class="facts"></div><h3>原始资料</h3><div id="source"></div></aside></div>
+<footer><a href="validation.json">复验记录</a><a href="jobs.json">识别参数</a><a href="sources.json">来源索引</a><p class="hint">所有数值统一换算为 mm，US-M 纸面采用英寸。当天实测独立批处理会话，不含持续后台服务。仅复核几何及选定尺寸，未批准加工。打开同名其他版次之前请先关闭旧文档并确认外部引用。</p></footer></main>
+<script>
+const data=__REPORT__,stats=data.summary,q=id=>document.getElementById(id),title={Core189:'电气板左下段',Core183:'分体侧板下段',Core184:'分体侧板上段',Core255:'双挤出电气板左上段',Core262:'双挤出电气板右下段',Core193:'电气板左上段',OAM238:'激光雷达支座垫块'}
+q('count').textContent=stats.cases;q('pairs').textContent=stats.pairs;q('saves').textContent=stats.events;q('bad').textContent=stats.physical_faults+'/'+stats.cases
+for(const [i,x] of data.items.entries())q('choose').add(new Option(x.profile+' · '+(title[x.id]||x.id),i))
+const line=(k,t)=>'<div class="fact"><span>'+k+'</span><b>'+t+'</b></div>',fmt=x=>Number(x.toFixed(6)).toString(),link=(t,p)=>'<a href="'+p+'">'+t+'</a>'
+let rev=0
+function show(){
+ const x=data.items[+q('choose').value],id=x.id,f=rev===3,r=f?1:rev,tag=f?'failure':'R0'+r,pre='models/'+id+'/',base=f?'faults/'+id+'/':pre+tag+'/',state=x.states[r],a=x.events.stream[r]
+ for(const b of document.querySelectorAll('[data-r]'))b.classList.toggle('active',+b.dataset.r===rev)
+ q('label').textContent=id+'　/　'+(title[id]||x.profile)
+ q('step').className=f?'warn':''
+ q('step').textContent=f?'故障副本已拦截。隐藏与模型关联的厚度，保存并重新打开后缺项仍可检出。':'第 '+a.save+' 次保存　·　'+a.latencyMs+' ms 后处理　·　'+(a.doneMs/1000).toFixed(2)+' s 完成快照　·　重开复核通过'
+ q('img').innerHTML='<image href="preview/'+id+'-'+tag+'.png" width="420" height="297"/>'
+ q('files').innerHTML=(f?'':link('原生零件',base+id+'.SLDPRT')+link('原生工程图',base+id+'.SLDDRW')+link('重建 STEP',base+'body.step'))+link('打印 PDF',base+'sheet.pdf')+link('DXF',base+'sheet.dxf')+link('图纸回读',base+'views.json')+link('保存事件',pre+'events.json')
+ q('values').innerHTML=line('厚度',f?'图上已隐藏':fmt(a.thickness))+line('第一组孔径',a.diameter?fmt(a.diameter):'无圆孔')+line('切线 Y',fmt(x.features.level))+line('实体体积 mm³',state.volume.toFixed(3))+line('图上关联尺寸',Object.keys(state.dimensions).length-(f?1:0))+line('地区配置',x.profile)
+ q('values').innerHTML+=Object.entries(state.dimensions).filter(([name])=>name.startsWith('BoreDia')).map(([name,v],i)=>line('孔组 '+(i+1)+'　直径',fmt(v)+' mm')).join('')
+ q('chain').textContent=state.tree.filter(s=>!s.endsWith('Sketch')).join(' → ')
+ q('stats').innerHTML=line('局部图放大',fmt(state.detail_ratio)+' × 主视')+line('局部图回读边数',state.detail_edges)+line('B 字框到轮廓',state.index_clearance_mm+' mm')+line('原始面数',x.features.faces)+line('轮廓线弧数',x.features.edges)+line('通孔 / 异形内环',x.features.holes+' / '+x.features.slots)+line('厚度回退',fmt(x.events.stream[0].thickness)+' → '+fmt(x.events.stream[1].thickness)+' → '+fmt(x.events.stream[2].thickness))+line('重复保存跳过',x.events.duplicates)
+ const src=x.sourceInfo;q('source').textContent=src.file?src.repo+' / '+src.file:'本机输入 '+id
+ if(src.url&&src.url.startsWith('https://github.com/')){const a=document.createElement('a');a.href=src.url;a.textContent='查看原文件';q('source').append(' ',a)}
+}
+const reset=()=>q('img').setAttribute('viewBox','0 0 420 297')
+q('choose').onchange=()=>{rev=0;reset();show()}
+for(const b of document.querySelectorAll('[data-r]'))b.onclick=()=>{rev=+b.dataset.r;show()}
+q('img').onclick=e=>{if(q('img').getAttribute('viewBox')!=='0 0 420 297')return reset();const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(q('img').getScreenCTM().inverse());q('img').setAttribute('viewBox',[Math.max(0,Math.min(280,a.x-70)),Math.max(0,Math.min(198,a.y-49.5)),140,99].join(' '))}
+document.onkeydown=e=>{if(e.key==='Escape')reset()}
+function region(x,y,w,h){
+ const us=data.items[+q('choose').value].profile==='US-M',scale=us?420/431.8:1
+ const b=us?(297-279.4*scale)/2:0
+ q('img').setAttribute('viewBox',[scale*(x-w/2),297-b-scale*(y+h/2),w*scale,h*scale].join(' '))
+}
+const centers=()=>{const a=data.items[+q('choose').value].features;return a.centers}
+q('full').onclick=reset
+q('part').onclick=()=>region(98,centers()[0],190,135)
+q('detail').onclick=()=>region(228,centers()[1],116,134)
+q('section').onclick=()=>region(343,centers()[0],132,65)
+q('size').onclick=()=>region(131,centers()[1],132,58)
+show()
+q('part').click()
+</script></html>

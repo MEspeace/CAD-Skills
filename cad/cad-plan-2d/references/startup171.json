@@ -1,0 +1,315 @@
+{
+  "schema": "mechanical-startup/1.7.1",
+  "status": "REVIEW",
+  "scope": "local review defaults, check the approved project edition",
+  "precedence": [
+    "task",
+    "approved project",
+    "regional card",
+    "review preset"
+  ],
+  "required": [
+    "profile",
+    "projection",
+    "unit",
+    "binding",
+    "organization",
+    "revision",
+    "part",
+    "assembly"
+  ],
+  "sizes_mm": {
+    "A0": [
+      1189,
+      841
+    ],
+    "A1": [
+      841,
+      594
+    ],
+    "A2": [
+      594,
+      420
+    ],
+    "A3": [
+      420,
+      297
+    ],
+    "A4": [
+      297,
+      210
+    ]
+  },
+  "regional": {
+    "CN-M": {
+      "basis": "GB/T 14689-2008 | 14690-1993 | 14691-1993 | 4457.4-2002 | 4458.4-2003 | 10609.1-2008 | 10609.2-2009 | 14665-2012",
+      "font": "simhei.ttf",
+      "decimal": ".",
+      "card": "profiles/CN-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "CN-review-171",
+      "margin_policy": "CN"
+    },
+    "ISO-M": {
+      "basis": "ISO 5457 | ISO 7200 | ISO 7573 | ISO 128-2 | ISO 129-1",
+      "font": "arial.ttf",
+      "decimal": ".",
+      "card": "profiles/ISO-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "ISO-review-171",
+      "margin_policy": "project"
+    },
+    "EN-M": {
+      "basis": "EN ISO 128-2:2022 | EN ISO 129-1:2019+A1:2021 | project adoption for ISO 5457, 7200 and 7573",
+      "font": "arial.ttf",
+      "decimal": ".",
+      "card": "profiles/EN-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "EN-review-171",
+      "margin_policy": "project"
+    },
+    "DE-M": {
+      "basis": "DIN EN ISO 128-2:2023-06 | DIN EN ISO 129-1:2022-02 | project adoption for ISO 5457, 7200 and 7573",
+      "font": "arial.ttf",
+      "decimal": ",",
+      "card": "profiles/DE-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "DE-review-171",
+      "margin_policy": "project"
+    },
+    "UK-M": {
+      "basis": "BS 8888:2025 | BS EN ISO 128-2:2022 | BS EN ISO 129-1:2019+A1:2021",
+      "font": "arial.ttf",
+      "decimal": ".",
+      "card": "profiles/UK-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "UK-review-171",
+      "margin_policy": "project"
+    },
+    "US-M": {
+      "basis": "ASME Y14.1 | Y14.2 | Y14.3 | Y14.5 | Y14.34 | metric stock by explicit project direction",
+      "font": "arial.ttf",
+      "decimal": ".",
+      "card": "profiles/US-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "US-review-171",
+      "margin_policy": "project"
+    },
+    "JP-M": {
+      "basis": "JIS B 0001:2019 | JIS Z 8312:1999 | JIS Z 8315-2:1999",
+      "font": "simhei.ttf",
+      "decimal": ".",
+      "card": "profiles/JP-M.md",
+      "caption": "arial.ttf",
+      "preset_id": "JP-review-171",
+      "margin_policy": "project"
+    }
+  },
+  "templates": {
+    "part": {
+      "type": "PART",
+      "title": "MS171-P",
+      "signatures": [
+        "DESIGNED",
+        "CHECKED",
+        "APPROVED"
+      ],
+      "fields": [
+        "NAME",
+        "NUMBER",
+        "REV",
+        "SCALE",
+        "UNIT",
+        "FORMAT",
+        "PROFILE",
+        "VIEW",
+        "MATERIAL",
+        "MASS",
+        "ORG",
+        "PAGE",
+        "STATUS",
+        "TYPE",
+        "DATE"
+      ]
+    },
+    "assembly": {
+      "type": "ASSEMBLY",
+      "title": "MS171-A",
+      "signatures": [
+        "DESIGNED",
+        "CHECKED",
+        "APPROVED"
+      ],
+      "fields": [
+        "NAME",
+        "NUMBER",
+        "REV",
+        "SCALE",
+        "UNIT",
+        "FORMAT",
+        "PROFILE",
+        "VIEW",
+        "MATERIAL",
+        "MASS",
+        "ORG",
+        "PAGE",
+        "STATUS",
+        "TYPE",
+        "DATE"
+      ],
+      "columns": [
+        "ITEM",
+        "NUMBER",
+        "NAME",
+        "QTY",
+        "MATERIAL"
+      ],
+      "order": "item ascending",
+      "occurrence": "one leader per instance"
+    }
+  },
+  "dimensions": {
+    "datum": "stock lower left",
+    "priority": [
+      "functional requirements",
+      "datum and installation locations",
+      "feature size",
+      "depth",
+      "envelope"
+    ],
+    "arrangement": "short inner, longer enclosing outer",
+    "control": "connected nonredundant tree per one-dimensional chain",
+    "reference": "parentheses; no driving effect",
+    "linear_units": [
+      "mm",
+      "in"
+    ],
+    "inch_mm": 25.4,
+    "decimal_places": {
+      "mm": 2,
+      "in": 4
+    },
+    "automatic_process": false
+  },
+  "presets": {
+    "small": {
+      "latin": 3.5,
+      "cjk": 5,
+      "caption": 2.5,
+      "weights": [
+        50,
+        25
+      ],
+      "first_offset": 12,
+      "pitch": 11,
+      "arrow": 2.5
+    },
+    "large": {
+      "latin": 5,
+      "cjk": 7,
+      "caption": 3.5,
+      "weights": [
+        70,
+        35
+      ],
+      "first_offset": 18,
+      "pitch": 16,
+      "arrow": 3.5
+    }
+  },
+  "patterns_in_thin_widths": {
+    "CONTINUOUS": [],
+    "MS-DASH": [
+      12,
+      -3
+    ],
+    "MS-AXIS": [
+      24,
+      -3,
+      0.5,
+      -3
+    ],
+    "MS-PHANTOM": [
+      24,
+      -3,
+      0.5,
+      -3,
+      0.5,
+      -3
+    ]
+  },
+  "layers": {
+    "BORDER": [
+      "thick",
+      "CONTINUOUS"
+    ],
+    "CARTOUCHE": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "TITLES": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "NOTES": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "DIM": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "CALLOUT": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "AXIS": [
+      "thin",
+      "MS-AXIS"
+    ],
+    "AXIS-S": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "PHANTOM": [
+      "thin",
+      "MS-PHANTOM"
+    ],
+    "HATCH": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "BOM": [
+      "thin",
+      "CONTINUOUS"
+    ],
+    "V01": [
+      "thick",
+      "CONTINUOUS"
+    ],
+    "V01-HID": [
+      "thin",
+      "MS-DASH"
+    ],
+    "V02": [
+      "thick",
+      "CONTINUOUS"
+    ],
+    "V02-HID": [
+      "thin",
+      "MS-DASH"
+    ],
+    "V03": [
+      "thick",
+      "CONTINUOUS"
+    ],
+    "V03-HID": [
+      "thin",
+      "MS-DASH"
+    ],
+    "AUX": [
+      "thick",
+      "CONTINUOUS"
+    ]
+  }
+}
