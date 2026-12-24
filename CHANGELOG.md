@@ -1,5 +1,10 @@
 # 版本记录
 
+## 仓库整理 / Repository maintenance
+
+- 归档 3 个旧版 SolidWorks 目录及 68 个历史工具，保留原有代码与报告。新增[文档索引](docs/README.md)、[报告目录](reports/README.md)与 [pytest 测试入口](cad/CONTRIBUTING.md)。三个技能入口按任务分流，原规则可从各入口查看。版本仍为 1.8.3 Preview。
+- Archived 123 historical files, added documentation and report indexes, and configured pytest discovery. The three shorter skill guides link to the complete rules. The version remains 1.8.3 Preview.
+
 ## 1.8.3 Preview · 一键安装 / One-click installation
 
 - 支持 Codex 与 Claude Code 同时安装或单独安装。六个技能共享一套 Python、工程 Token 和原生接口。
