@@ -43,9 +43,11 @@ def cli():
     a.add_argument('--dll',type=Path)
     a.add_argument('--base-only',action='store_true')
     a.add_argument('--model',type=Path,help='section comparison for a view crop')
-    a.add_argument('--review',action='store_true',help='Request separate offline review of each native page')
+    a.add_argument('--review',action='store_true',help=argparse.SUPPRESS)
+    a.add_argument('--human-review',action='store_true',help='Also create human review checklists')
+    a.add_argument('--claude',type=Path,help='Authorized Claude executable for this job only')
     args=a.parse_args()
-    if args.review and args.base_only:a.error('--review requires native output, omit --base-only')
+    if (args.human_review or args.claude) and args.base_only:a.error('These options require native pages, omit --base-only')
     root=args.out;root.mkdir(parents=True,exist_ok=False)
     try:
         spec=strict_json(args.spec) if args.spec else dict(name='Review study',number='CNM-DRAFT')
@@ -90,15 +92,17 @@ def cli():
             elif args.base_only:
                 row=dict(status='BASE_ONLY',manual=expected['review'],issues=['NO_NATIVE_OBJECTS_OR_READBACK'])
             else:
-                backend(base,out/'native',expected['native'],args.dll,review=args.review)
+                backend(base,out/'native',expected['native'],args.dll,human_review=args.human_review,claude=args.claude)
                 need(digest(base)==expected['baseline_sha256'],'baseline modified')
                 row=audit(base,expected,out/'native')
                 row['dwg_sha256']=digest(out/'native/sheet.dwg')
-                if args.review:
-                    report=out/'native/review181/report.json'
-                    row['engineering_review']=read(report)['status'] if report.exists() else 'HOLD'
-                    if row['engineering_review']=='HOLD':
-                        row['status']='HOLD';row['issues'].append('INDEPENDENT_REVIEW_HOLD')
+                report=out/'native/review181/report.json'
+                row['engineering_review']=read(report)['status'] if report.exists() else 'HOLD'
+                if args.claude:
+                    receipt=out/'native/review181/ai-session/result.json'
+                    row['ai']=read(receipt)['ai']['status'] if receipt.exists() else 'INCOMPLETE'
+                    if row['ai']!='REVIEW':
+                        row['status']='HOLD';row['issues'].append('AI_REVIEW_HOLD')
                 if witness:
                     geometry=check_views(out/'native/readback.dxf',witness)
                     save(out/'geometry-reopened.json',geometry)

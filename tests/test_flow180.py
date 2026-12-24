@@ -57,7 +57,11 @@ class Guards(unittest.TestCase):
             bad=dict(name='draw_portable',arguments=dict(binding='a'*64,dwg=False))
             self.assertTrue(b.invoke('call_tool',bad)['isError'])
             bad['arguments']['binding']=x['binding']
-            self.assertFalse(b.invoke('call_tool',bad)['isError'])
+            drawn=b.invoke('call_tool',bad)
+            self.assertFalse(drawn['isError'])
+            self.assertEqual(drawn['structuredContent']['status'],'HOLD')
+            self.assertEqual(drawn['structuredContent']['engineering_review']['human_review'],'NOT_REQUESTED')
+            self.assertTrue((root/'output/review181/visual.json').is_file())
             self.assertTrue(b.invoke('call_tool',bad)['isError'])
             (root/'portable.json').write_text('{}')
             self.assertTrue(a.invoke('call_tool',dict(name='plan_portable',arguments={}))['isError'])

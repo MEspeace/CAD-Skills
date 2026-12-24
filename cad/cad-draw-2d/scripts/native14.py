@@ -5,7 +5,7 @@ def write(file,obj):
     with Path(file).open('x',encoding='utf8') as f:json.dump(obj,f,ensure_ascii=False,indent=1,allow_nan=False)
 def read(p):return json.loads(Path(p).read_text('utf-8-sig'))
 def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def backend(source,out,plan,dll=None,plot=True,recheck=False,*,review=False):
+def backend(source,out,plan,dll=None,plot=True,recheck=False,*,human_review=False,claude=None):
     exe=Path(os.getenv('AUTOCAD_CORE',r'C:\Program Files\Autodesk\AutoCAD 2024\accoreconsole.exe')).resolve(strict=True)
     compiled=Path(dll or Path(__file__).resolve().parents[1]/'native/build/CadReview14.dll').resolve(strict=True)
     if compiled.name!='CadReview14.dll':raise ValueError('use native/build.ps1')
@@ -44,8 +44,8 @@ def backend(source,out,plan,dll=None,plot=True,recheck=False,*,review=False):
             if not file.is_file() or file.stat().st_size<2:raise ValueError('missing '+file.name)
             shutil.copyfile(file,out/file.name)
     # Rechecks and patch staging are consumed by the calling transaction.
-    if review is True and plot and not recheck:
+    if plot and not recheck:
         from review181 import handoff
-        handoff(out/'review181',dxf=out/'readback.dxf',measure=out/'measured.json',
+        handoff(out/'review181',human_review=human_review,claude=claude,dxf=out/'readback.dxf',measure=out/'measured.json',
                 dwg=out/'sheet.dwg',pdf=out/'sheet.pdf')
     return read(out/'measured.json')

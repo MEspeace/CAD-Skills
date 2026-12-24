@@ -14,7 +14,7 @@
 python -B scripts/shaft159.py long.step --profile CN-M --projection first --title SHAFT --dll build/CadReview14.dll --out shaft-check
 ```
 
-在 audit.json 中确认 REVIEW 及 approved 为 false，完整图面见 native/sheet.dwg。失败输出不得交付。需要 AutoCAD 2024、原生后端、Poppler 和本项目 CAD Python 运行依赖。
+校核结论见 audit.json，完整图面见 native/sheet.dwg。按记录修正差异后重画。需要 AutoCAD 2024、原生后端、Poppler 和本项目 CAD Python 运行依赖。
 
 ## Broken shaft views
 

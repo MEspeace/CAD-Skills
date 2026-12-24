@@ -18,7 +18,7 @@ python scripts/partial_recovery.py models subject.dxf --mode extents --out prima
 python scripts/partial_recovery.py models plan.dwg --mode storeys --out review --approved-layer GENERATED --trusted-revisions revisions.json --related other --trusted-sheets sheets.json --plot-factor 125 --dll CadReview14.dll
 ```
 
-DWG 使用本机 AutoCAD 2024 和已构建的验证桥，示例出图比例仅适用相应图纸。检查 `summary.json` 和 `drawing/review.json`。退出码 1 为停改，2 为复核。仅在主报告确认成功后使用 `drawing/review-copy.dxf` 或 `drawing/candidate/sheet.dwg`。失败目录内中间文件不可交付。检查重开后的尺寸、保护字段和剩余疑点。所有状态均未签发生产批准。
+DWG 使用本机 AutoCAD 2024 和已构建的验证桥，示例出图比例仅适用相应图纸。检查 `summary.json` 和 `drawing/review.json`。退出码 1 为停改，2 为复核。仅在主报告确认成功后使用 `drawing/review-copy.dxf` 或 `drawing/candidate/sheet.dwg`。失败目录内中间文件不可交付。检查重开后的尺寸、保护字段和剩余疑点。
 
 ## English
 

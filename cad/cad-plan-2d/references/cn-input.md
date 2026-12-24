@@ -41,7 +41,7 @@
 |---|---|
 | BLOCKED、CN_LINE_STYLE、FRAME、CN_OFFSET_PATH | 纠正明确矛盾，保留来源。先不要生成结果文件 |
 | CN_DIAMETER_LINK、CN_HOLE_…、CN_GEAR_…、CN_HATCH_… | 核图元 ID、关联范围和毫米真值；不得把预期改成实测值来消错 |
-| REVIEW、CHECK_SOURCE、CN_…BASIS、CN_WITHDRAWN | 查批准版、原文、模板或特征定义。不得把 REVIEW 标为已签发 |
+| REVIEW、CHECK_SOURCE、CN_…BASIS、CN_WITHDRAWN | 查批准版、原文、模板或特征定义。补齐依据后重跑预检 |
 | PRECHECK_ONLY | 当前已声明的输入通过筛查。几何尚需绘图端验证 |
 | DIFFERENCE、CN_TITLE_KEEP_OUT、CN_OUTSIDE_FRAME | 回读不符或图面越界，定位对象后修正布局，另存新版本 |
 | ROUNDTRIP_OK | 仅已实施的文件检查吻合。尺寸文字避让、线型相位、符号字库、正式图签和最终打印仍需核对 |

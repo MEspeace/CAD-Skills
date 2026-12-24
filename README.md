@@ -4,19 +4,19 @@
 
 [English](#english) · [项目贡献](#contributors) · [绘图与校核流程](cad/cad-draw-2d/references/review182.md) · [本轮实测](reports/1.8.2.md) · [SolidWorks 特征树与配合](reports/tree-1.8.2.md)
 
-这是一套面向 AutoCAD 和 SolidWorks 的工程技能与本地工具。机械制图先核对任务书和单位，再建立或读取三维实体，按项目要求配置图框、投影和线型。出图时保留尺寸回读和防漏线检查。用户要求审图时，再对照设计依据、三维模型、DWG、DXF 和打印页。只有残图时，工具可以根据图内证据提出有限的补线方案。证据不足时保留原件并列出疑点。
+CAD Skills 为 AutoCAD 和 SolidWorks 提供六个技能入口。输入设计要求、已有模型或图纸，AI 可按任务选择建模、投影、出图和校核工具。
 
-## 画图和审图怎么选
+## 从一句需求开始
 
-**独立审图默认关闭，每次任务单独选择。** 在 AI 助手中直接说出需求即可。
+**程序校核和 AI 复审默认开启。人工复核按需开启。**
 
 | 你说 | 助手执行 |
 |---|---|
-| 帮我画一张 A3 零件图 | 生成图纸，保留基本防漏线和文件回读 |
-| 画完后帮我审图 | 出图后额外启动本地独立审图 |
-| 帮我审图，先不要改 | 只读核查指定图纸及可用依据 |
+| 帮我画一张 A3 零件图 | 先建模再出图，回读尺寸和轮廓，由 AI 独立核对图面 |
+| 帮我审图 | 对照现有图纸和可用设计依据，列出差异和位置 |
+| 画完后给我人工复核 | 完成自动检查，另外生成一份人工复核清单 |
 
-命令行用户可在本次出图命令中加 `--review`，SolidWorks 的 `RunTree.ps1` 使用 `-Review`。已有图纸用 `review.py` 单独审查。普通出图生成的 `audit.json` 或 `review.json` 记录流程内自检，`NOT_REQUESTED` 表示没有请求独立审图。外部 AI 看图和修复写入需要另行授权。
+AI 助手默认接收图块和尺寸任务。单独运行脚本时，`PENDING` 表示等待 AI 回执。将图纸发给外部服务或写入修复副本前，分别确认授权。[查看流程和命令](cad/cad-draw-2d/references/review181.md)
 
 ## 为什么还要看打印图
 
@@ -32,10 +32,10 @@
 |---|---|---|
 | 七套机械配置与五个外来模型 | 36 张原生 DWG，24 处注入错误全部检出，9/12 张错图修复通过 | 3 张外来图有 10 条隐线难以辨认，已输出独立放大图并保留主图告警 |
 | 历史投影差异 | 551 项中 514 项有等价或显示依据，37 项为圆弧近似超限 | 修正只用于独立导出副本 |
-| 只提供残缺 DWG | 12 份损坏图中恢复 10 份，9 份未改图均未补线 | 样本来自少量原图，尚不能推断通用成功率 |
+| 只提供残缺 DWG | 12 份损坏图中恢复 10 份，9 份未改图均未补线 | 12 份损坏图取自 4 张原图，恢复结果集中在 2 张 |
 | SolidWorks | 53 张草图完全约束，两个装配恢复 20 个配合 | 部分销套仍可绕轴转动，重开需要检查重建警告 |
 
-以上是主动开启独立审图后的开发验证数据。本次机械配置包括中国、ISO、欧洲、德国、英国、美国和日本。每个配置各验证一个不同结构。测试页包含外廓尺寸，不代表完整的生产图或地区标准认证。`HOLD` 表示有疑点或缺少依据，`REVIEW` 仅覆盖所列检查范围。所有结果均须工程审核。
+中国、ISO、欧洲、德国、英国、美国和日本七个机械配置各验证一种结构。实测页标注外廓尺寸，完整加工尺寸与地区标准符合性另行核对。`HOLD` 表示存在差异或缺少依据，`REVIEW` 表示所列检查未发现待核项。
 
 ## 开始使用
 
@@ -52,14 +52,16 @@ $python = ".\.venv\Scripts\python.exe"
 & $python tests/test_engine182.py
 ```
 
-用自带的二维样例体验普通出图。若随后需要审图，再执行第二条命令。每次请使用新的输出目录。
+用自带样例出图，第二次额外生成供人查看的清单。两次都执行同样的程序校核，并为 AI 生成逐项复审任务。
 
 ```powershell
-& $python cad/cad-draw-2d/scripts/cad.py cad/cad-draw-2d/assets/part.json --out demo-draft
-& $python cad/cad-draw-2d/review.py review --dxf demo-draft/drawing.dxf --out demo-review
+$draw = "cad/cad-draw-2d/scripts/cad.py"
+$job = "cad/cad-draw-2d/assets/part.json"
+& $python $draw $job --out demo-draft
+& $python $draw $job --out demo-human --human-review
 ```
 
-样例只有 DXF，缺少模型和打印依据，独立审图预期返回 `HOLD`。详见[按需审图](cad/cad-draw-2d/references/review182.md)。
+打开 `demo-draft/drawing.dxf` 查看图纸，`review181/visual.json` 包含 AI 任务。第二次输出还包含 `demo-human/review181/human-review.md`。该样例只提供二维几何，文件可以回读，缺少三维和打印依据的检查项仍为 `HOLD`。
 
 | 入口 | 用途 |
 |---|---|
@@ -68,15 +70,17 @@ $python = ".\.venv\Scripts\python.exe"
 | [sw-designer](sw/sw-designer/SKILL.md) · [solidworks-automation](sw/solidworks-automation/SKILL.md) | 参数化建模、特征树、装配配合和原生工程图 |
 | [审图命令](cad/cad-draw-2d/references/review181.md) · [1.8.2 增量说明](cad/cad-draw-2d/references/review182.md) | 动态检查清单、证据绑定、预览和回滚 |
 
-本项目从本地验证版本 `85c9f8f` 整理而来，保留内部标识 `1.8.2-local`。历史报告中提到的本机运行目录、原始 CAD 文件、标准原文、商业字体和会话日志不随仓库提供。部分集成测试需要自备数据和原生软件。外部 AI 观察须在获得图纸传输授权后启用。
+本仓库保留内部标识 `1.8.2-local`。原生集成测试需要自备 CAD 软件、字体和模型，公开仓库提供源码、测试脚本及自制示例。
 
 ## English
 
-CAD Skills is a model-first drafting and review toolkit for AutoCAD and SolidWorks. Built-in readback and missing-line safeguards remain active. **Independent drawing review is off by default.** Ask your assistant to review the specified drawings, invoke `review.py` directly, or use `--review` for a single drawing job (`-Review` with `RunTree.ps1`). An explicit review request covers local inspection only. It does not authorize external AI calls or edits. The repository contains six skill entry points, the local review engine, shared engineering token adapters, source code and validation notes. Keep the directory layout intact and use the PowerShell setup above.
+CAD Skills builds and checks mechanical drawings with AutoCAD and SolidWorks. **Program checks and independent AI review are on by default. Human review is optional.** Ask for a human review or pass `--human-review` to add a checklist. The SolidWorks tree command uses `-HumanReview`.
+
+The calling AI checks the tasks in `visual.json`. A standalone script records `PENDING` until an AI returns its observations. Use the [review guide](cad/cad-draw-2d/references/review181.md) to connect an authorized reviewer. External transfers and edits to copies require separate permissions.
 
 The 1.8.2 preview covers seven mechanical profiles and five additional models. The test set contained 36 native DWG sheets. The checker detected 24 injected changes. Nine of twelve edited copies passed the full repair check. Three remained on hold because ten hidden paths were difficult to read at the printed scale. Enlarged diagnostic views preserve these findings. Separate single-sheet trials recovered 10 of 12 damaged cases. These are development measurements on a limited sample.
 
-See the [bilingual workflow](cad/cad-draw-2d/references/review182.md), [SolidWorks instructions](sw/solidworks-automation/scripts/tree190/refine182/README.md) and [projection evidence](reports/equivalence-1.8.2.md). The local test environment used AutoCAD 2024 and SolidWorks 2025. Raw CAD files, proprietary standards, fonts, binaries and private session logs are excluded. Use authorized copies for repair and obtain permission before sending any drawing to an external AI provider. No result grants manufacturing approval.
+See the [bilingual workflow](cad/cad-draw-2d/references/review182.md), [SolidWorks instructions](sw/solidworks-automation/scripts/tree190/refine182/README.md) and [projection evidence](reports/equivalence-1.8.2.md). The local test environment used AutoCAD 2024 and SolidWorks 2025. The public repository includes source code, tests and original examples.
 
 <a id="contributors"></a>
 ## 项目贡献 · Contributors

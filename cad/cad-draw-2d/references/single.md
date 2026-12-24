@@ -16,7 +16,7 @@ python scripts/single_sheet.py item.dwg --out native --approved-layer GENERATED 
 - 当前试验布局为模型空间三组等宽等高视图，各两项同基点的原生外廓尺寸。第七项是配作基准跨度。可见英文声明如 `3X PART P1 / IDENTICAL EXCEPT HAND`，三组标签分别约束 LH、RH 或 180。建筑同型单元用 UNIT。尺寸、点位、单位和文字须相符。对齐后逐顶点比较，允许反向。两个视图重复的孤立开口线会保留。仅存一份的路径需核验两端连接或节点，多解时待核。不能防止所有同步错误。
 - 图层 SEAT 给出两个配作边界。机械孔系要求 THRU、EQ SP、PCD、水平起始方向及中心匹配声明。建筑套管采用 SLEEVES、PITCH 和居中一排。至少三个原孔中心和跨度尺寸作证。分别使用两个直径。左侧模式与右侧模式的编号约定为 F1/G1 或 W1/S1。
 - INDEX 上的原位索引、对应字母、目标圆与 DETAIL 标题倍率一致时，只传递母图中有证据的内容。详图独有的工艺、符号、剖面填充、倒角或配合要求不自动补充。
-- DWG 需要本机 AutoCAD 2024 及验证桥。--plot-factor 为每毫米纸面对应的模型空间单位数，按本图设置。查看 review.json。退出码 1 为 HOLD，2 为需复核。PARTIAL_REVIEW 交付 review-copy 副本供核对。CANDIDATES_ONLY 仅有建议。MATCHED_SCOPE 只覆盖程序支持的内容。所有状态均未签发生产批准。
+- DWG 需要本机 AutoCAD 2024 及验证桥。--plot-factor 为每毫米纸面对应的模型空间单位数，按本图设置。查看 review.json。退出码 1 为 HOLD，2 为需复核。PARTIAL_REVIEW 交付 review-copy 副本供核对。CANDIDATES_ONLY 仅有建议。MATCHED_SCOPE 只覆盖程序支持的内容。
 
 ## English
 

@@ -16,4 +16,4 @@ online 模式对每个事件先做几何与打印复核，再更新 latest.json�
 
 源 STEP 独立投影和实体体差是几何验收依据。主视中的圆和 B 文字须与计划索引一致，局部视图需独立通过源实体与圆柱交集的投影核对。带至少两个圆孔的等截面板是候选，优先选择首孔组中不带引线的同径孔附近。找不到可提取的孔群、引线通道或独立可核的局部图就停改。本轮并未自动做局部剖切。
 
-See [the run report](../../reports/sw-1.5.8.md) for sample coverage and limitations. Native drawing detail B is a circular enlarged view. A-A is a separate full section. Solid geometry, linked dimensions, DXF paths and printed samples are checked again after reopening. No unattended production release.
+See [the run report](../../reports/sw-1.5.8.md) for sample coverage and limitations. Native drawing detail B is a circular enlarged view. A-A is a separate full section. Solid geometry, linked dimensions, DXF paths and printed samples are checked again after reopening.

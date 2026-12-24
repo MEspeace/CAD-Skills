@@ -7,7 +7,7 @@ For single parts, apply [independent section acceptance](../review156.md). Use t
 [简体中文](../profiles/US-M.md) · [All profiles](../index.md)
 
 ## Basis and scope
-Use these references to identify candidate editions. Confirm the contract, country of adoption and current status. Catalog records cannot establish compliance with individual clauses.
+Use these references to identify candidate editions. Confirm the contract, country of adoption and current status.
 - [ASME Y14.2-2014 (R2020)](https://www.asme.org/codes-standards/find-codes-standards/y14-2-line-conventions-lettering)
 - [ASME Y14.3-2012 (R2024)](https://www.asme.org/codes-standards/find-codes-standards/y14-3-orthographic-pictorial-views?productKey=N00312)
 - [ASME Y14.5-2018 (R2024)](https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing)
@@ -17,7 +17,7 @@ Verify units, scale and the drawing template. For multiple orthographic views, c
 
 Check line conventions and lettering against Y14.2, orthographic and pictorial views against Y14.3, and dimensioning and tolerancing against Y14.5. First read the title block to confirm inches or millimetres, the projection convention and the decimal precision rules. Never infer an unspecified tolerance from the number of decimal places. Do not carry ISO GPS defaults into ASME drawings without an explicit basis.
 
-Additional project fields include `gdt_basis`, `precision`. Use the fields to identify missing information. Confirm applicability against the project.
+Additional project fields include `gdt_basis`, `precision`. Complete the fields that apply.
 
 ## Checking hole openings in a full sectional view
 
@@ -26,4 +26,4 @@ Check cut material boundaries and visible outlines of the retained part separate
 Independently project the retained half with hidden lines removed using the source dimensions, or compare with an approved sectional view. Report both missing and extra lines. Checking only against the generated entity list cannot detect edges omitted by the generator itself.
 
 ## Release conditions
-Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope only. Never claim that clauses, conventions or numbers have been verified without the relevant text. List unresolved questions, editions, units and the actual extent of testing.
+Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope. Mark clauses, conventions and values without source text as pending verification. List unresolved questions, editions, units and the actual extent of testing.

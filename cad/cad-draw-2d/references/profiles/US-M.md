@@ -7,7 +7,7 @@
 [English](../profiles-en/US-M.md) · [返回索引](../index.md)
 
 ## 依据与范围
-以下为选版线索。实施时核实合同、采用国和现行版次，目录记录不能代替标准条文。
+以下为候选版次，按合同、采用国和现行状态选定。
 - [ASME Y14.2-2014 (R2020)](https://www.asme.org/codes-standards/find-codes-standards/y14-2-line-conventions-lettering)
 - [ASME Y14.3-2012 (R2024)](https://www.asme.org/codes-standards/find-codes-standards/y14-3-orthographic-pictorial-views?productKey=N00312)
 - [ASME Y14.5-2018 (R2024)](https://www.asme.org/codes-standards/find-codes-standards/y14-5-dimensioning-tolerancing)
@@ -17,7 +17,7 @@
 
 按 Y14.2 核图线文字，按 Y14.3 核正投影和图示，Y14.5 管尺寸与公差。先读图签，确认英寸或毫米、投影角和小数位规则。不得从小数位自行推断未注公差，不将 ISO GPS 的默认解释照搬到 ASME。
 
-项目检查表还包括 gdt_basis, precision。字段帮助发现漏项，适用性依项目确认。
+项目检查表还包括 gdt_basis, precision。按项目需要填写。
 
 ## 全剖视图的孔口复核
 
@@ -26,4 +26,4 @@
 核对时从源尺寸独立重建保留半体做消隐投影，或对照经批准的剖视图，分别标出漏线和多线。仅将出图结果与生成它的图元清单比对，无法发现清单本身遗漏的边。
 
 ## 出图门槛
-对照项目原版标准、合同与批准模板复核。公开目录仅确认编号和范围，未取得全文的条文、图例和数值不得宣称已通过。未解决的问题逐项列出，注明版本、单位与实际测试范围。
+对照项目原版标准、合同与批准模板复核。公开目录用于核对编号和范围。缺少原文的条文、图例和数值标为待核。未解决的问题逐项列出，注明版本、单位与实际测试范围。

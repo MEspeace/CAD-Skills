@@ -21,4 +21,4 @@
 
 Start from authorized dimensions and intent. Make a separate geometric witness, check STEP volume differences both ways, project it independently, clip the retained half for a full section, and check the hatch against a plane intersection. Validate arrows, projected background, units, center strokes, dimension references, quantity prefixes and displayed values after reopening. A comparison with the generator's own list cannot be the only gate. Keep manufacturing decisions and sign-off pending until supported by project data.
 
-The local 1.5.6 workflow covers a controlled set of native parametric parts in SOLIDWORKS 2025. It does not justify unattended production use or generalize to arbitrary topology changes.
+The local 1.5.6 workflow covers a controlled set of native parametric parts in SOLIDWORKS 2025. Topology changes are outside the tested scope.

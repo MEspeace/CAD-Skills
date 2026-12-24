@@ -25,4 +25,4 @@ Build the local x64 readers and run the commands above against a trusted 1.8.1 c
 
 The profile solution adds driving vertex coordinates and arc radii. It does not lock sketch geometry. Chord endpoints remain fixed by their dimensions when a radius changes. This is a synthetic constraint scheme and does not recover unknown tangent intent. For pin-and-bushing stacks only one base is fixed. The concentric and coincident mates keep each cylindrical component free to spin unless engineering evidence justifies a lock. The method does not infer original fits, loading or assembly history.
 
-Verify linked drawing references after moving the project. Check the rendered sheet, DXF and native evidence together. A negative edge count means optional enumeration was not performed. A geometry review is never production approval.
+Verify linked drawing references after moving the project. Check the rendered sheet, DXF and native evidence together. A negative edge count means optional enumeration was not performed.

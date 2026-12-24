@@ -99,9 +99,13 @@ def dispatch(workspace,name,arguments):
         with tempfile.TemporaryDirectory(prefix='flat-',dir=root) as temp:
             out=Path(temp)/'drawing'
             result=cad.process(job,out,arguments['dwg'])
-            require(result['release']!='HOLD' and bound(root)[0]==binding,'FAILED_OR_CHANGED')
+            # A missing STEP or print is a reported evidence gap, not an I/O failure.
+            # Preserve that HOLD and its documents, while blocking failed file checks.
+            require(result['status'] in ('ROUNDTRIP_OK','REVIEW') and bound(root)[0]==binding,'FAILED_OR_CHANGED')
             out.rename(root/'output')
-        return dict(status='REVIEW',approved=False,scope='PORTABLE_2D_ONLY',geometry=result['geometry_status'],files=result['sha256'])
+        return dict(status=result['release'],approved=False,scope='PORTABLE_2D_ONLY',
+                    geometry=result['geometry_status'],files=result['sha256'],
+                    engineering_review=result['engineering_review'])
     if name=='draft_inventory':
         from draftguard180 import observe
         require('source.dxf' in files,'BIND_INPUT')

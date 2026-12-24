@@ -9,15 +9,15 @@ $bridge = './sw/solidworks-automation/scripts/tree190'
 & "$bridge/RunTree.ps1" -Source ./fixture.step -Name Fixture -OutDir ./runs/fresh-tree -Profile CN-M -Projection first -Python python
 ```
 
-默认只运行建模自检与 ET 采集。用户明确提出审图时，本次命令加 `-Review` 即可调用独立审图，后续任务不会继承。
+重建后自动核对特征树、配合和投影，并生成 AI 复审任务。需要人工清单时加 `-HumanReview`。指定已授权的外部 Claude 客户端时用 `-Claude <claude.exe>`。
 
-Independent drawing review is off by default. Add `-Review` only on the requested run.
+Program checks and AI review run by default. Add `-HumanReview` for a human checklist. The `-Claude` option delegates this job to an authorized external client.
 
 1. plan190.py 根据独立 STEP 的轴向圆柱跨度、端面及闭合内环输出候选工序和坐标变换。当前按 X/Y/Z 对齐识别以原点为左下角的矩形板、贯穿孔、顶面平底盲孔、柱形沉孔、横纵腰槽、轴对齐台阶销与隔套。多件限一底板和能唯一匹配孔位的销套。其他单件仅尝试经过证明的线弧等截面轮廓。先检查实体相交。未识别结构停止，不生成伪造的历史树。
 2. Tree190.exe 用原生草图、尺寸、拉伸和切除建立 SLDPRT。腰槽拆为腹部和两个端部，改长必须同步三个特征。直接修改一个尺寸可能造成非预期缺口。装配按 STEP 中的实际位姿固定，输出 SLDASM。相同直径分组仅为外来等截面板件的重建假设。显示文档为独立 CN-M 几何核验样页时，投影和单位置于页眉；非本轮配置必须另行验证。
 3. 关闭重开，修改底板副本厚度增加 1 mm，原件与改参件分别由 SOLIDWORKS 导出 STEP。verify190.py 比较对齐后的几何、双向残差、新旧外包、面积及惯性矩。装配按世界坐标逐实体核对。程序要求干净布尔结果，几何不等或布尔警告一律停查。只有源文件与双向实体核验都成立才继续。
-4. ET 再以只读方式启动独立进程。hierarchy190.py 按候选特征生成草图和操作顺序、原生驱动尺寸、树节点、装配位姿检查单。每个 ET 文件与实际文档和原生记录绑定。`native/hierarchy.json` 的 PARTIAL 表示部分草图欠约束，REVIEW 表示本次已覆盖项目未发现冲突。均不批准生产。
-5. SLDDRW、DXF 和 PDF 是几何复核页。零件图仅显示部分关联尺寸，总装图是位姿核对，未标完整制造信息。须整套保留 SLDASM 和其同目录 SLDPRT，SLDDRW 与同目录模型一并搬移，重开后检查实际引用。不得把几何复核页当加工图。
+4. ET 再以只读方式启动独立进程。hierarchy190.py 按候选特征生成草图和操作顺序、原生驱动尺寸、树节点、装配位姿检查单。每个 ET 文件与实际文档和原生记录绑定。`native/hierarchy.json` 的 PARTIAL 表示部分草图欠约束，REVIEW 表示本次已覆盖项目未发现冲突。
+5. SLDDRW、DXF 和 PDF 是几何复核页。零件图仅显示部分关联尺寸，总装图是位姿核对，未标完整制造信息。须整套保留 SLDASM 和其同目录 SLDPRT，SLDDRW 与同目录模型一并搬移，重开后检查实际引用。本页用于核对几何。
 
 `sample.py`、`Probe.cs` 与 `adversarial190.py` 用于自制 Anchor 试件的隔离反例测试。生产目录不使用 Probe。单个文件不代表整套工作流。所需源文件以仓库相对路径引用，若只安装本技能需另附完整原生桥和依赖。
 
@@ -25,7 +25,7 @@ Independent drawing review is off by default. Add `-Review` only on the requeste
 
 Run the host command above from the MechanicalStudio source checkout with a trusted STEP, a fresh output path and a closed SOLIDWORKS session. This adapter reconstructs an editable candidate tree from measured geometry. The original authoring order, functional intent, manufacturing data and mates remain unknown. Profiles with unsupported surfaces or ambiguous placement are held. Matched components retain their fixed source pose. Moving a slot end alone does not preserve the slot center. Update the web and both end cuts together.
 
-Distinct reopened exports, a thickness edit and an independently read ET snapshot are checked against the source. The hierarchical ledger binds native features, sketch constraints, dimensions and assembly poses. PARTIAL retains unresolved outlines. REVIEW means the checks in scope passed and is never approval. Keep all related native files together. Drawing exports are geometry-review sheets with selected dimensions only. Test fixtures and intrusion probes are local samples and must not be used on production documents.
+Distinct reopened exports, a thickness edit and an independently read ET snapshot are checked against the source. The hierarchical ledger binds native features, sketch constraints, dimensions and assembly poses. PARTIAL retains unresolved outlines. REVIEW describes the checks in scope. Keep all related native files together. Drawing exports are geometry-review sheets with selected dimensions only. Test fixtures and intrusion probes are local samples and must not be used on production documents.
 
 ### Short-thickness relocation / 短厚度标注
 

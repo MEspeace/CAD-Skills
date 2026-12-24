@@ -6,12 +6,13 @@ STUDIO=HERE.parents[2]
 for folder in (STUDIO/'shared',HERE.parents[1]/'shared',STUDIO.parent/'EngineeringTokens'):
     if (folder/'engtokens/template.json').is_file():sys.path.insert(0,str(folder));break
 
-def handoff(out,**kw):
-    """Run the shared reviewer from an existing skill without granting it external model access."""
+def handoff(out,*,human_review=False,claude=None,**kw):
+    """Run local checks and route AI observations separately from the human option."""
     try:
         from review190.run import review
-        info=review(out,**kw)
-        return {k:info[k] for k in ('status','approved','checks','scope','revision','ai')}
+        from review190.workflow import finish
+        info=finish(out,review(out,**kw),human_review=human_review,claude=claude)
+        return {k:info[k] for k in ('status','approved','checks','scope','revision','ai','human_review')}
     except Exception as err:
         result=dict(status='HOLD',approved=False,reason=type(err).__name__+': '+str(err)[:200])
         p=Path(out)
@@ -40,8 +41,9 @@ def raw_dwg(dwg,out,dll,step=None,contract=None):
     if before!=digest(dwg) or before!=digest(out/'native/sheet.dwg'):raise ValueError('DWG_DRIFT')
     return capture(out/'native',out/'engine',step=step,contract=contract,blind=not contract)
 
-def swset(folder,et,out,witness_dir=None,normalize=False):
+def swset(folder,et,out,witness_dir=None,normalize=False,*,human_review=False,claude=None):
     from review190.solid import inspect_sw
+    from review190.workflow import finish
     from review190.ledger import write
     out.mkdir(exist_ok=False,parents=True)
     results={}
@@ -55,8 +57,8 @@ def swset(folder,et,out,witness_dir=None,normalize=False):
             args.update(drawing=f.with_suffix('.SLDDRW'),views=f.with_name(tag+'-views.json'),pdf=f.with_suffix('.pdf'),dxf=f.with_suffix('.dxf'))
         if 'drawing' in args and witness_dir:
             args.update(witness=witness_dir/(tag+'.json'),normalize=normalize)
-        info=inspect_sw(out/tag,**args)
-        results[tag]={k:info[k] for k in ('status','counts','revision','checks','notes')}
+        info=finish(out/tag,inspect_sw(out/tag,**args),human_review=human_review,claude=claude)
+        results[tag]={k:info[k] for k in ('status','counts','revision','checks','notes','ai','human_review')}
     if not results:raise ValueError('EMPTY_NATIVE_SET')
     report=dict(status='REVIEW' if all(v['status']=='REVIEW' for v in results.values()) else 'HOLD',approved=False,documents=results)
     write(out/'summary.json',report)
@@ -67,11 +69,14 @@ def main():
     for name,req,opt in [
       ('review','out','step dxf pdf measure reference contract et prior native'),
       ('detail','folder out dll',''),('reopen','dwg out dll','step contract'),('case','folder out',''),('sw','folder et out',''),
-      ('visual','folder out claude',''),('combine','folder session out',''),('verify','folder',''),
+      ('respond','folder response out',''),('visual','folder out claude',''),('combine','folder session out',''),('verify','folder',''),
       ('bind','folder out','contract step plot reference'),('preview','workspace',''),
       ('edit','workspace dll',''),('rollback','workspace','')]:
         cmd=sp.add_parser(name)
         for k in (req+' '+opt).split():cmd.add_argument('--'+k,type=Path,required=k in req.split())
+        if name in ('review','case','reopen','sw'):
+            cmd.add_argument('--human-review',action='store_true',help='Also prepare a human checklist for this run')
+            cmd.add_argument('--claude',type=Path,help='Authorized external Claude executable for this job only')
         if name=='sw':
             cmd.add_argument('--witness-dir',type=Path)
             cmd.add_argument('--normalize',action='store_true')
@@ -84,6 +89,9 @@ def main():
         if kw.get(k):kw[k]=kw[k].resolve()
     try:
         from review190 import run,ledger
+        if op in ('review','case','reopen','sw'):
+            from review190.workflow import finish
+            options={k:kw.pop(k) for k in ('human_review','claude')}
         if op=='review':res=run.review(**kw)
         elif op=='case':res=run.case(kw['folder'],kw['out'],blind=a.blind)
         elif op=='detail':
@@ -92,7 +100,11 @@ def main():
         elif op=='reopen':res=raw_dwg(**kw)
         elif op=='sw':
             if a.normalize and not a.witness_dir:raise ValueError('NATIVE_VIEW_EVIDENCE_REQUIRED')
-            res=swset(**kw)
+            res=swset(**kw,**options)
+        elif op=='respond':
+            from review190.workflow import answer
+            res=answer(a.folder,ledger.read(a.response))
+            ledger.write(a.out,res)
         elif op=='verify':res=ledger.load(a.folder)[0]
         elif op=='visual':
             from review190.visual import collect
@@ -121,8 +133,11 @@ def main():
                 res=patch.apply(a.workspace,a.mode,a.revision,a.token,a.dll)
                 if res['status']=='REVIEW':res.update(scope='EDIT_ONLY',independent_review_required=True)
             else:res=patch.cp.rollback(a.workspace,a.revision)
+        if op in ('review','case','reopen'):
+            folder=kw['out']/'engine' if op=='reopen' else kw['out']
+            res=finish(folder,res,**options)
     except Exception as err:res=dict(status='HOLD',approved=False,reason=str(err)[:350])
-    if 'statistics' in res:res={k:res[k] for k in ('status','approved','revision','checks','counts','statistics','notes','ai')}
+    if 'statistics' in res:res={k:res[k] for k in ('status','approved','revision','checks','counts','statistics','notes','ai','human_review','ai_error') if k in res}
     print(json.dumps(res,ensure_ascii=False,allow_nan=False))
     return 2 if res['status']=='HOLD' else 0
 if __name__=='__main__':raise SystemExit(main())

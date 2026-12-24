@@ -31,4 +31,4 @@ $cases = @('Robot6=CN-M','OAM189=ISO-M','FC1830=EN-M','Core177=DE-M','U320=UK-M'
 
 ## Scope
 
-Single-body prismatic recovery, native sketches, grouped through holes, save notifications and rollback. Complex perimeter sketches may remain underdefined. Rebuilt feature history is inferred. Event snapshots stay in review status. No deployment, manufacturing release, or unattended certification.
+Single-body prismatic recovery, native sketches, grouped through holes, save notifications and rollback. Complex perimeter sketches may remain underdefined. Rebuilt feature history is inferred. Event snapshots stay in review status.

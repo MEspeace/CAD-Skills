@@ -7,7 +7,9 @@ param(
     [string]$Python='python',
     [string]$Install='D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS',
     [string]$EngineeringTokens='',
-    [switch]$Review
+    [switch]$Review,
+    [switch]$HumanReview,
+    [string]$Claude
 )
 $ErrorActionPreference='Stop'
 function Assert-TreeExit([string]$StepName){
@@ -39,10 +41,11 @@ try{
     Assert-TreeExit 'ET re-open'
     & $Python -B "$PSScriptRoot/hierarchy190.py" $inputPath "$rootPath/plan.json" "$rootPath/native" "$rootPath/et"
     Assert-TreeExit 'tree obligations'
-    if($Review){
-        & $Python -B "$base/cad/cad-draw-2d/scripts/review181.py" sw --folder "$rootPath/native" --et "$rootPath/et" --out "$rootPath/review181"
-        if($LASTEXITCODE -ne 0){Write-Warning 'HOLD - review drawing and tree evidence before downstream use.'}
-    }
+    $reviewArgs=@('sw','--folder',"$rootPath/native",'--et',"$rootPath/et",'--out',"$rootPath/review181")
+    if($HumanReview){$reviewArgs+='--human-review'}
+    if($Claude){$reviewArgs+=@('--claude',$Claude)}
+    & $Python -B "$base/cad/cad-draw-2d/scripts/review181.py" @reviewArgs
+    if($LASTEXITCODE -ne 0){Write-Warning 'HOLD - see review181 for unresolved drawing and tree checks.'}
     Get-Content "$rootPath/native/hierarchy.json" -Raw -Encoding UTF8|ConvertFrom-Json|Select-Object status,approved,drivers,features,underdefined,flags
 }finally{
     $env:PYTHONPATH=$envBefore

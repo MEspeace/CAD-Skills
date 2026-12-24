@@ -1,14 +1,12 @@
 # 版本记录
 
-## 1.8.2 Preview · 独立审图按需开启
+## 1.8.2 Preview · 人工复核按需开启
 
-普通出图、原生导出、SolidWorks 数据采集和特征树重建默认不启动独立审图。保留内置回读、几何检查和已有告警。用户请求审图时仅对本次任务开启。新增 Claude 和 Codex 的贡献说明。
+程序校核和 AI 复审随出图默认启动。需要人工复核时，使用 `--human-review` 或 `-HumanReview` 生成清单。修正了上一版将开关作用于独立审图引擎的问题。文档保留实测范围、故障数据和未解决项，合并重复说明。
 
-Independent review is opt-in for each job. Routine readback and geometry safeguards stay active. Added Claude and Codex credits.
+Program checks and AI review run by default. Only the optional human checklist depends on the new flag. The earlier switch incorrectly disabled independent review.
 
-## 1.8.2-local · 2026-12-24
-
-[本轮变更与实测](reports/1.8.2.md)。增加原生视图证据、曲面与相切边核验、椭圆派生修正、连续虚线和打印复查、密集区隔离放大、单图无模型恢复、SolidWorks 约束与装配配合验证。七套机械配置和五个新外来模型共 36 张原生图。24 项注入错误检出，9 份修复通过，另三份受纸面可读性限制。仅本地。
+上次提交 `89ab2df` 增加了 Claude 和 Codex 的协作说明。该提交中的审图开关已由本次修改替代。
 
 ## 1.8.1-local · 2026-12-24
 

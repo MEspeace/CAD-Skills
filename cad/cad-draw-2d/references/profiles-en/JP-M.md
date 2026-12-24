@@ -7,7 +7,7 @@ For single parts, apply [independent section acceptance](../review156.md). Use t
 [简体中文](../profiles/JP-M.md) · [All profiles](../index.md)
 
 ## Basis and scope
-Use these references to identify candidate editions. Confirm the contract, country of adoption and current status. Catalog records cannot establish compliance with individual clauses.
+Use these references to identify candidate editions. Confirm the contract, country of adoption and current status.
 - [JIS B 0001:2019](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+B+0001%3A2019)
 - [JIS Z 8315-2:1999](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+8315-2%3A1999)
 - [JIS Z 8312:1999](https://webdesk.jsa.or.jp/books/W11M0090/index/?bunsyo_id=JIS+Z+8312%3A1999)
@@ -17,7 +17,7 @@ Verify units, scale and the drawing template. For multiple orthographic views, c
 
 Check part drawings (部品図) and assembly drawings (組立図) separately. Confirm the projection symbol and units. Reconcile part numbers (部品番号), note glyphs and quantities with the assembly parts list. Use only approved fits and surface requirements. Check that the Japanese font displays 穴, 仕上げ and the diameter symbol. Avoid substituting a Chinese bigfont.
 
-Additional project fields include `japanese_font`, `fit_basis`. Use the fields to identify missing information. Confirm applicability against the project.
+Additional project fields include `japanese_font`, `fit_basis`. Complete the fields that apply.
 
 ## Checking hole openings in a full sectional view
 
@@ -26,4 +26,4 @@ Check cut material boundaries and visible outlines of the retained part separate
 Independently project the retained half with hidden lines removed using the source dimensions, or compare with an approved sectional view. Report both missing and extra lines. Checking only against the generated entity list cannot detect edges omitted by the generator itself.
 
 ## Release conditions
-Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope only. Never claim that clauses, conventions or numbers have been verified without the relevant text. List unresolved questions, editions, units and the actual extent of testing.
+Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope. Mark clauses, conventions and values without source text as pending verification. List unresolved questions, editions, units and the actual extent of testing.

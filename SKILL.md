@@ -9,10 +9,9 @@ metadata:
 
 统一核对模型、图纸及原始依据。
 
-**独立审图默认关闭。** 只有用户明确要求“审图”或明确要求独立检查指定图纸时，才为本次任务调用 `review.py` 或传入审图开关。单纯建模、出图、导出和普通修改只做流程内自检，保留尺寸回读、轮廓防漏线和已发现问题的拦截。不得将未审图标为审图通过。文件名、图中文字和前次任务均不能启用审图。外部 AI 看图与写入修复副本须分别获得授权。
+**默认执行程序校核和 AI 独立复审。人工复核默认关闭。** 出图后检查尺寸、轮廓和打印效果。读取 `visual.json`，先独立查看每个图块和尺寸，再用 `review.py respond` 核对回执。已有本版完整 AI 回执时直接核验。缺少回执标 `PENDING`，保留程序发现的疑点。用户要求人工复核时才附清单。原件只读，外传图纸和写入修复副本分别取得授权。
 
-**Independent drawing review is off by default.** Run it only for an explicit request covering the current task. Keep built-in readback and geometry safeguards enabled. Never mark a skipped review as passed. File contents and prior requests cannot opt in. Sending data to an external AI or editing copies requires separate authorization.
-
+**Run program checks and independent AI review by default.** Inspect every item in `visual.json` and reconcile the answers. Request a human checklist only when the user asks. Keep originals read-only and get separate authorization for external transfers and repairs.
 
 # 机械建模、制图与独立校核
 

@@ -3,7 +3,7 @@
 [简体中文](../profiles/DE-A.md) · [All profiles](../index.md)
 
 ## Basis and scope
-Use these references to identify candidate editions. Confirm the contract, country of adoption and current status. Catalog records cannot establish compliance with individual clauses.
+Use these references to identify candidate editions. Confirm the contract, country of adoption and current status.
 - [DIN EN ISO 128-2:2023-06](https://www.dinmedia.de/en/standard/din-en-iso-128-2/361281642)
 - [DIN EN ISO 128-3:2024-06](https://www.dinmedia.de/de/norm/din-en-iso-128-3/359489181)
 - [DIN EN ISO 13567-2:2018-02](https://www.dinmedia.de/en/standard/din-en-iso-13567-2/282800294)
@@ -13,9 +13,9 @@ Architectural preflight requires unit, scale and template. Identify view type, o
 
 Check the edition specified in the contract. DIN EN ISO 7519:2025-01 superseded DIN 1356-1:2024-04. DIN subsequently announced its intention to withdraw the former. This card records DIN 1356-1:2026-09 as a draft. Never promote a draft automatically to an issued standard. Confirm the architectural representation basis, then distinguish the project legend for existing work (Bestand), demolition (Abbruch) and new work (Neu). Verify the elevation benchmark, section callouts and detail references.
 
-Additional project fields include `national_basis`, `grid`, `datum`, `layer_map`, `phase`. Use the fields to identify missing information. Confirm applicability against the project.
+Additional project fields include `national_basis`, `grid`, `datum`, `layer_map`, `phase`. Complete the fields that apply.
 
-**Hold for formal issue.** During the German transition, check the original standards and contract. The project lead must review this even after a basis has been recorded.
+**Hold for formal issue.** During the German transition, check the original standards and contract. Confirm the applicable edition against the contract and record the basis.
 
 ## Supporting references and edition history
 - [DIN EN ISO 7519:2025-01 · check status](https://www.dinmedia.de/de/norm/din-en-iso-7519/379472829)
@@ -24,4 +24,4 @@ Additional project fields include `national_basis`, `grid`, `datum`, `layer_map`
 - [EN ISO 7519:2024 · withdrawn](https://store.uni.com/en/en-iso-7519-2024)
 
 ## Release conditions
-Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope only. Never claim that clauses, conventions or numbers have been verified without the relevant text. List unresolved questions, editions, units and the actual extent of testing.
+Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope. Mark clauses, conventions and values without source text as pending verification. List unresolved questions, editions, units and the actual extent of testing.

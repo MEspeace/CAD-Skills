@@ -7,7 +7,7 @@ For single parts, apply [independent section acceptance](../review156.md). Use t
 [简体中文](../profiles/ISO-M.md) · [All profiles](../index.md)
 
 ## Basis and scope
-Use these references to identify candidate editions. Confirm the contract, country of adoption and current status. Catalog records cannot establish compliance with individual clauses.
+Use these references to identify candidate editions. Confirm the contract, country of adoption and current status.
 - [ISO 128-2:2022](https://www.iso.org/standard/83355.html)
 - [ISO 128-3:2022](https://www.iso.org/standard/83356.html)
 - [ISO 5456-2:1996](https://www.iso.org/standard/11502.html)
@@ -22,12 +22,12 @@ Verify units, scale and the drawing template. For multiple orthographic views, c
 
 Determine first-angle or third-angle projection from the contract or the projection symbol. Check views and sections against ISO 128-3. Check dimensions against ISO 129-1 and its applicable amendments. Use the project's geometrical product specifications (GPS) basis for tolerances. Never infer datums from shape. Map the drawing number, revision and responsible parties to the corresponding title-block fields.
 
-Additional project fields include `gps_basis`. Use the fields to identify missing information. Confirm applicability against the project.
+Additional project fields include `gps_basis`. Complete the fields that apply.
 
 ## Supporting references and edition history
 - [ISO 128-2:2022 §5.1 public preview](https://cdn.standards.iteh.ai/samples/83355/10bb39d36fc34caeb80ecd25347ddb0c/ISO-128-2-2022.pdf#page=12)
 
-Only if the project confirms ISO 128-2:2022 §5.1, check extra-wide, wide and narrow lines in the ratio 4∶2∶1. One example uses 1.00, 0.50 and 0.25 mm. Do not impose the three-width ratio on the two-width system for Chinese mechanical drawings.
+Only if the project confirms ISO 128-2:2022 §5.1, check extra-wide, wide and narrow lines in the ratio 4∶2∶1. One example uses 1.00, 0.50 and 0.25 mm. See CN-M for its two-width system.
 
 ## Checking hole openings in a full sectional view
 
@@ -36,4 +36,4 @@ Check cut material boundaries and visible outlines of the retained part separate
 Independently project the retained half with hidden lines removed using the source dimensions, or compare with an approved sectional view. Report both missing and extra lines. Checking only against the generated entity list cannot detect edges omitted by the generator itself.
 
 ## Release conditions
-Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope only. Never claim that clauses, conventions or numbers have been verified without the relevant text. List unresolved questions, editions, units and the actual extent of testing.
+Verify against the project editions of the original standards, the contract and approved template. Public catalogs confirm identifiers and scope. Mark clauses, conventions and values without source text as pending verification. List unresolved questions, editions, units and the actual extent of testing.

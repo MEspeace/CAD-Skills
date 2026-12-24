@@ -2,7 +2,7 @@
 
 [1.7.1-local · 机械任务启动规则 / Mechanical startup](../cad-draw-2d/references/startup171.md) · [预设 / Preset](../cad-draw-2d/references/startup171.json) · [图纸目录 / Sheet register](../cad-draw-2d/references/project171.json)
 
-接到任务后先配置图纸要求、图层线型线宽、字体和字高、标题栏、标注顺序、尺寸链与装配明细，再建模出图。本轮七种机械配置用双销定位件各实画一张 A3 零件图和一张 A1 总装图。试验版未发布，均保留生产复核。
+接到任务后先配置图纸要求、图层线型线宽、字体和字高、标题栏、标注顺序、尺寸链与装配明细，再建模出图。本轮七种机械配置用双销定位件各实画一张 A3 零件图和一张 A1 总装图。
 
 Freeze sheet, font, line, title, dimension and parts-list settings before modeling. The seven mechanical profiles were tested on an A3 part and a matching A1 assembly of the same fixture family per profile. Review only.
 
@@ -10,7 +10,7 @@ Freeze sheet, font, line, title, dimension and parts-list settings before modeli
 
 [1.7.0-local · 机械先建模再投影 / Model first](../cad-draw-2d/references/triangle170.md) · [原文校核 / Original brief](../cad-draw-2d/references/intent170.md) · [图模校核 / Projection audit](../cad-draw-2d/references/projection170.md)
 
-本机试验版。七个机械配置使用同一入口。受控板件可执行三方校核，只有 STEP 的复杂件仅报告几何范围。未授权生产或发布。
+七个机械配置使用同一入口。受控板件可执行三方校核，只有 STEP 的复杂件仅报告几何范围。
 
 Local evaluation only. Supported plate briefs have three evidence checks. Imported STEP samples receive geometry-only review. No production approval or release.
 
@@ -20,7 +20,7 @@ Local evaluation only. Supported plate briefs have three evidence checks. Import
 
 AutoCAD 2024 本机验证，七机械配置。125 张正常复核图含补读及局部附页。另有 24 张故障 DWG 和按回读数据制作的反例。陌生样本 14 套从已通过预检的候选选择。三件旧图复验 HOLD。未验证建筑、SolidWorks、实物或工艺。
 
-Local testing covered seven mechanical profiles. The 125 review sheets include enlargements and focused studies. The combined checks rejected all 24 damaged native DWGs. The 14 unfamiliar master sets came from a preflighted subset. Three legacy cases remain on hold. Results do not certify arbitrary models or production compliance.
+Local testing covered seven mechanical profiles. The 125 review sheets include enlargements and focused studies. The combined checks rejected all 24 damaged native DWGs. The 14 unfamiliar master sets came from a preflighted subset. Three legacy cases remain on hold. Results cover the listed models and checks.
 
 # 1.6.2 本机复核 / Local verification
 

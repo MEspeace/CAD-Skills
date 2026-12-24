@@ -45,4 +45,4 @@
 
 在项目 CAD Python 环境从 MechanicalStudio 运行 `python -B -m unittest discover -s tests -p test_projection170.py` 和 `python -B -m unittest discover -s tests -p test_brief161.py`。本机明细位于 `runs/1.7.0/projection/summary.json`，重画与原生故障样本分别位于其同级 clean、faults 目录，Claude 记录为 opus.json。该目录不纳入源码。
 
-范围限于轴对齐矩形板、互不相交的正面切除体、完整的圆柱壁、直角贯穿开口和轴对齐贯穿圆端槽。相交孔系、斜面、背面特征、倒角、自由曲面和任意工业零件不在本流程内。当前检查不能取代输入意图、材料、公差、规范及制造审查。
+范围限于轴对齐矩形板、互不相交的正面切除体、完整的圆柱壁、直角贯穿开口和轴对齐贯穿圆端槽。相交孔系、斜面、背面特征、倒角、自由曲面和任意工业零件不在本流程内。输入意图、材料、公差、规范及制造要求另行核对。

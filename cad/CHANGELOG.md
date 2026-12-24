@@ -2,9 +2,9 @@
 
 [投影、纸面与单图恢复 / Projection, print and recovery](cad-draw-2d/references/review182.md)
 
-机械图新增原生视图见证、连续虚线校核、密集区域放大及工作副本恢复。模型、人工要求和图纸仍分别核对。本地验证记录。
+机械图新增原生视图见证、连续虚线校核、密集区域放大及工作副本恢复。模型、任务要求和图纸分别核对。默认执行程序校核和 AI 复审，人工复核按需开启。
 
-The local mechanical update adds native view evidence, plotted dash checks, crowded-path details and guarded restoration on private copies. No production approval.
+This update adds native view evidence, plotted dash checks, crowded-path details and guarded restoration on private copies.
 
 # CAD Skills 1.8.1-local
 
@@ -12,15 +12,15 @@ The local mechanical update adds native view evidence, plotted dash checks, crow
 
 本地复核版。新引擎按实际结构出具台账，重开检查，按区域审阅真实打印图。未经授权不调用外部模型。六个本地技能共用完整套件中的 shared 库和工程入口，单独安装旧版两个技能无法获得跨软件能力。1.8.0 的固定模板接口仍可按其限制单独使用。
 
-The complete local kit includes shared engineering adapters, guarded native repair and a STEP feature recovery route. Keep the directory structure. Unresolved geometry and visual alerts require review. No production approval.
+The complete local kit includes shared engineering adapters, guarded native repair and a STEP feature recovery route. Keep the directory structure. Unresolved geometry and visual alerts require review.
 
 # 1.8.0-local · 规划和绘图 / Planning & drafting
 
 [使用说明 / Workflow](cad-draw-2d/references/mcp180.md) · [规划技能 / Plan](cad-plan-2d/SKILL.md) · [绘图技能 / Draw](cad-draw-2d/SKILL.md)
 
-按需加载配置、规划、出图与审图工具。入口仍可离线使用。原二维任务与配套机械图已接入绘图阶段观察。默认只读，修改仅限新输出或检查点副本。保留本地复核，未发布。双销定位模板与 OFFSET-180 复核页有不同的适用范围。仅后者支持本轮按预案修改 DWG。其他图纸不得直接套用。
+按需加载配置、规划、出图与审图工具。入口仍可离线使用。原二维任务与配套机械图已接入绘图阶段观察。默认只读，修改仅限新输出或检查点副本。该版按预案修改 DWG 的范围为 OFFSET-180 复核页。
 
-Load drafting tools on demand. Observe the existing DXF, plan and draw to a new folder, reopen and review. Stdio MCP defaults to read-only. Native repair is limited to explicitly bound offset-section review sheets. Optional provider calls must be authorized separately. No production approval or publication.
+Load drafting tools on demand. Observe the existing DXF, plan and draw to a new folder, reopen and review. Stdio MCP defaults to read-only. Native repair is limited to explicitly bound offset-section review sheets. Optional provider calls must be authorized separately.
 
 # 1.7.1-local · 机械任务先配置 / Setup before geometry
 
@@ -50,9 +50,9 @@ Inventory STEP faces by body, preserve gaps in evidence, and verify axial sectio
 
 [1.6.2 多向孔位 / Hole locations](cad-draw-2d/references/bore162.md) · [跨页标注 / Dimension ownership](cad-draw-2d/references/ownership162.md) · [工序与装夹 / Operation drawings](cad-draw-2d/references/process162.md)
 
-对原生投影与 STEP 逐项核回孔心和槽端，分开校核尺寸归属和数值。按有依据的工序组织加工、找正和终检。新增尺寸块内部延伸线与其他数字的碰撞检查。所有示例仅供复核。
+对原生投影与 STEP 逐项核回孔心和槽端，分开校核尺寸归属和数值。按有依据的工序组织加工、找正和终检。新增尺寸块内部延伸线与其他数字的碰撞检查。示例采用合成工艺记录。
 
-Reconcile native axial location sheets with STEP, assign each controlled span to its view and stage, and check dimension extension strokes against other labels. The operation examples use synthetic manufacturing records and remain unapproved.
+Reconcile native axial location sheets with STEP, assign each controlled span to its view and stage, and check dimension extension strokes against other labels. The operation examples use synthetic manufacturing records.
 
 # 1.6.1-local · 机械选图与尺寸链 · Unpublished
 
@@ -82,7 +82,7 @@ Seven mechanical profiles, with one part and one multi-solid assembly per profil
 
 [使用方法 / Workflow](cad-draw-2d/references/coord154.md) · [测试记录 / Evaluation](docs/REVIEW154.md)
 
-按孔段规划进刀方向，筛查刀杆刀柄干涉，核对装配接口。新增共坐标 IFC、吊锚配筋、接缝及机电穿板专项。仅供复核。
+按孔段规划进刀方向，筛查刀杆刀柄干涉，核对装配接口。新增共坐标 IFC、吊锚配筋、接缝及机电穿板专项。
 Adds axial access planning, tool screening, assembly interfaces and coordinated IFC detail reviews for lifting anchors, seams and service penetrations. Review use only.
 
 # 1.5.3 本机复核 · Unpublished
@@ -96,7 +96,7 @@ Added guarded bore probes, local overlap checks, opening and wall junctions and 
 
 [入口 / Commands](cad-draw-2d/references/detailed152.md) · [验证和限制 / Evaluation](docs/DETAILED152.md)
 
-新增轴向剖面、加工特征建议、装配实体截切与后方可见线、建筑四向立面、补充楼层、楼梯冲突核对及同版打印比较。仅供复核。
+新增轴向剖面、加工特征建议、装配实体截切与后方可见线、建筑四向立面、补充楼层、楼梯冲突核对及同版打印比较。
 Added axial form checks, assembly sections with retained geometry, four building elevations, extra plans, stair discrepancies and paired print comparison. Review use only.
 
 # 1.5.1 本地验证 · Unpublished
@@ -119,7 +119,7 @@ Adds ranked views, a cylindrical feature register, indexed bodies, architectural
 
 [单张残图 / Single damaged sheet](cad-draw-2d/references/single.md) · [实测数据 / Evidence](docs/SINGLE.md)
 
-增加只读重线、平移、镜像和墙线核对。限定布局可从同图的配作、手性、尺寸和详图索引推导部分改动。工程复核仍必需。
+增加只读重线、平移、镜像和墙线核对。限定布局可从同图的配作、手性、尺寸和详图索引推导部分改动。
 
 Read-only screening now covers duplicates, offsets, symmetry and wall clues. A constrained layout supports partial reconstruction from mates, handedness, dimensions and indexed details. Engineering review remains essential.
 
@@ -166,3 +166,9 @@ Compare complete edits across possible levels. Use native dimension witnesses fo
 ## 1.4-beta
 
 增加 CN-M 高级候选剖面、原生公差框、明细表和自动排版。Introduced the CN-M section, native table and tolerance frame workflows with automatic placement.
+
+## 1.4.1-beta · 原生图实测 / Native test
+
+Windows 与 AutoCAD 2024 保存重开 5 张对照图和 6 张错图，指定错误全部检出。升级原生桥需用配套源码重新编译本机 DLL。[实测记录](docs/VERIFICATION.md)
+
+Five controls and six altered drawings were saved and reopened in AutoCAD 2024. All injected changes were detected. Rebuild the local DLL when upgrading the native bridge.
