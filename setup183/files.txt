@@ -829,6 +829,7 @@ tests/test_brief161.py
 tests/test_chain161.py
 tests/test_checkpoint180.py
 tests/test_coverage163.py
+tests/test_diameter_print.py
 tests/test_draftguard180.py
 tests/test_engine181.py
 tests/test_engine182.py
