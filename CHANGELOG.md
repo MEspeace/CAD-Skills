@@ -1,4 +1,10 @@
-# 本地版本记录
+# 版本记录
+
+## 1.8.2 Preview · 独立审图按需开启
+
+普通出图、原生导出、SolidWorks 数据采集和特征树重建默认不启动独立审图。保留内置回读、几何检查和已有告警。用户请求审图时仅对本次任务开启。新增 Claude 和 Codex 的贡献说明。
+
+Independent review is opt-in for each job. Routine readback and geometry safeguards stay active. Added Claude and Codex credits.
 
 ## 1.8.2-local · 2026-12-24
 

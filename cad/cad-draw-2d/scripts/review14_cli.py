@@ -35,7 +35,7 @@ def pages(spec):
     return result
 
 def cli():
-    a=argparse.ArgumentParser()
+    a=argparse.ArgumentParser(allow_abbrev=False)
     a.add_argument('source',type=Path)
     a.add_argument('--kind',choices=['offset','aligned','assembly','crop'],required=True)
     a.add_argument('--out',type=Path,required=True)
@@ -43,7 +43,9 @@ def cli():
     a.add_argument('--dll',type=Path)
     a.add_argument('--base-only',action='store_true')
     a.add_argument('--model',type=Path,help='section comparison for a view crop')
+    a.add_argument('--review',action='store_true',help='Request separate offline review of each native page')
     args=a.parse_args()
+    if args.review and args.base_only:a.error('--review requires native output, omit --base-only')
     root=args.out;root.mkdir(parents=True,exist_ok=False)
     try:
         spec=strict_json(args.spec) if args.spec else dict(name='Review study',number='CNM-DRAFT')
@@ -88,10 +90,15 @@ def cli():
             elif args.base_only:
                 row=dict(status='BASE_ONLY',manual=expected['review'],issues=['NO_NATIVE_OBJECTS_OR_READBACK'])
             else:
-                backend(base,out/'native',expected['native'],args.dll)
+                backend(base,out/'native',expected['native'],args.dll,review=args.review)
                 need(digest(base)==expected['baseline_sha256'],'baseline modified')
                 row=audit(base,expected,out/'native')
                 row['dwg_sha256']=digest(out/'native/sheet.dwg')
+                if args.review:
+                    report=out/'native/review181/report.json'
+                    row['engineering_review']=read(report)['status'] if report.exists() else 'HOLD'
+                    if row['engineering_review']=='HOLD':
+                        row['status']='HOLD';row['issues'].append('INDEPENDENT_REVIEW_HOLD')
                 if witness:
                     geometry=check_views(out/'native/readback.dxf',witness)
                     save(out/'geometry-reopened.json',geometry)

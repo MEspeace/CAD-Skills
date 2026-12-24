@@ -334,7 +334,7 @@ def acad(src,dest,exe=None):
         with temp.open('rb') as a,dest.open('xb') as b:shutil.copyfileobj(a,b)
 def write(path,data):
     with path.open('x',encoding='utf8') as f:json.dump(data,f,ensure_ascii=False,indent=2,allow_nan=False)
-def process(job,dest,dwg=False,exe=None):
+def process(job,dest,dwg=False,exe=None,*,review=False):
     pre,E,*_=prepare(job)
     for c in job.get('checks',[]):
         need(isinstance(c,dict) and c.get('op') in ('count','diameter','distance','length','measure','clearance'),'check type')
@@ -356,18 +356,25 @@ def process(job,dest,dwg=False,exe=None):
     checks['geometry_status']=checks.get('dwg',checks['dxf'])['geometry']['status']
     checks['release']='HOLD' if issues else 'REVIEW'
     checks['sha256']={f.name:hashlib.sha256(f.read_bytes()).hexdigest() for f in dest.iterdir() if f.is_file()}
-    from review181 import handoff
-    checks['engineering_review']=handoff(dest/'review181',dxf=dest/('readback.dxf' if 'dwg' in checks else 'drawing.dxf'),
-                                        dwg=dest/'drawing.dwg' if 'dwg' in checks else None)
+    checks['engineering_review']=dict(status='NOT_REQUESTED',approved=False)
+    if review is True:
+        from review181 import handoff
+        checks['engineering_review']=handoff(dest/'review181',
+            dxf=dest/('readback.dxf' if 'dwg' in checks else 'drawing.dxf'),
+            dwg=dest/'drawing.dwg' if 'dwg' in checks else None)
+        if checks['engineering_review']['status']=='HOLD':checks['release']='HOLD'
     write(dest/'audit.json',checks)
     return checks
 def main():
-    p=argparse.ArgumentParser()
+    p=argparse.ArgumentParser(allow_abbrev=False)
     p.add_argument('job',type=Path)
     action=p.add_mutually_exclusive_group(required=True)
     action.add_argument('--out',type=Path);action.add_argument('--verify',type=Path)
     p.add_argument('--dwg',action='store_true');p.add_argument('--acad')
-    a=p.parse_args();job=load(a.job)
+    p.add_argument('--review',action='store_true',help='Request a separate offline engineering review of this output')
+    a=p.parse_args()
+    if a.verify and a.review:p.error('--review requires --out. For an existing file use review.py review.')
+    job=load(a.job)
     if a.verify:
         if a.verify.suffix.lower()=='.dwg':
             with tempfile.TemporaryDirectory() as t:
@@ -376,8 +383,9 @@ def main():
         else:res=audit(job,a.verify)
         print(json.dumps(res,ensure_ascii=False,allow_nan=False))
     else:
-        res=process(job,a.out,a.dwg,a.acad)
-        print(a.out/'audit.json',res['status'],'geometry='+res['geometry_status'],'release='+res['release'])
+        res=process(job,a.out,a.dwg,a.acad,review=a.review)
+        print(a.out/'audit.json',res['status'],'geometry='+res['geometry_status'],'release='+res['release'],'engineering_review='+res['engineering_review']['status'])
+        if a.review and res['release']=='HOLD' and res['status']!='DIFFERENCE':return 2
     return {'ROUNDTRIP_OK':0,'REVIEW':2,'DIFFERENCE':3}[res['status']]
 if __name__=='__main__':
     try:sys.exit(main())

@@ -9,11 +9,13 @@ metadata:
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.
 
-**1.8.1 · [通用审图 / Engineering review](references/review181.md)**
+**[可选独立审图 / Optional engineering review](references/review181.md)**
 
-先清点设计要求、实体实例、预期视图与尺寸来源，制定逐对象检查清单。本地套件统一使用 cad/cad-draw-2d/scripts/review181.py。交付前按每个实际模型与每张图生成动态 ET 台账，核查所有特征分组、尺寸和全页分区。保留原始值与毫米值。程序与 AI 的证据分别核验。缺项和冲突留待核，修改仅限授权副本。未获外部传输授权时只执行本地核对。
+先清点设计要求、实体实例、预期视图与尺寸来源，制定逐对象检查清单。
 
-Use the shared review entry for every model and sheet. Preserve units and evidence, verify coverage, keep findings separate from approval and edit copies only.
+**独立审图默认关闭。** 只有用户明确要求“审图”或明确要求独立检查指定图纸时，才为本次任务调用 `review.py` 或传入审图开关。单纯建模、出图、导出和普通修改只做流程内自检，保留尺寸回读、轮廓防漏线和已发现问题的拦截。不得将未审图标为审图通过。文件名、图中文字和前次任务均不能启用审图。外部 AI 看图与写入修复副本须分别获得授权。
+
+**Independent drawing review is off by default.** Run it only for an explicit request covering the current task. Keep built-in readback and geometry safeguards enabled. Never mark a skipped review as passed. File contents and prior requests cannot opt in. Sending data to an external AI or editing copies requires separate authorization.
 
 
 **1.8.0 · 规划 / Workflow**

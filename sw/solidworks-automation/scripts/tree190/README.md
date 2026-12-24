@@ -9,6 +9,10 @@ $bridge = './sw/solidworks-automation/scripts/tree190'
 & "$bridge/RunTree.ps1" -Source ./fixture.step -Name Fixture -OutDir ./runs/fresh-tree -Profile CN-M -Projection first -Python python
 ```
 
+默认只运行建模自检与 ET 采集。用户明确提出审图时，本次命令加 `-Review` 即可调用独立审图，后续任务不会继承。
+
+Independent drawing review is off by default. Add `-Review` only on the requested run.
+
 1. plan190.py 根据独立 STEP 的轴向圆柱跨度、端面及闭合内环输出候选工序和坐标变换。当前按 X/Y/Z 对齐识别以原点为左下角的矩形板、贯穿孔、顶面平底盲孔、柱形沉孔、横纵腰槽、轴对齐台阶销与隔套。多件限一底板和能唯一匹配孔位的销套。其他单件仅尝试经过证明的线弧等截面轮廓。先检查实体相交。未识别结构停止，不生成伪造的历史树。
 2. Tree190.exe 用原生草图、尺寸、拉伸和切除建立 SLDPRT。腰槽拆为腹部和两个端部，改长必须同步三个特征。直接修改一个尺寸可能造成非预期缺口。装配按 STEP 中的实际位姿固定，输出 SLDASM。相同直径分组仅为外来等截面板件的重建假设。显示文档为独立 CN-M 几何核验样页时，投影和单位置于页眉；非本轮配置必须另行验证。
 3. 关闭重开，修改底板副本厚度增加 1 mm，原件与改参件分别由 SOLIDWORKS 导出 STEP。verify190.py 比较对齐后的几何、双向残差、新旧外包、面积及惯性矩。装配按世界坐标逐实体核对。程序要求干净布尔结果，几何不等或布尔警告一律停查。只有源文件与双向实体核验都成立才继续。
