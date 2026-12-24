@@ -1,6 +1,6 @@
 # CAD Skills · 1.8.3 Preview
 
-[English](README_EN.md) · [下载安装包](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) · [安装与更新](docs/INSTALL.md) · [实测记录](reports/1.8.3.md)
+[English](README_EN.md) · [下载安装包](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) · [安装与更新](docs/INSTALL.md) · [实测记录](reports/1.8.3.md) · [文档索引](docs/README.md) · [全部报告](reports/README.md)
 
 在 **Codex 或 Claude Code** 中描述零件、提供模型或交付一张旧图。CAD Skills 把需求整理成尺寸与约束，调用本机绘图工具，再将保存后的图纸和模型逐项核对。
 

@@ -1,6 +1,6 @@
 # CAD Skills · 1.8.3 Preview
 
-[中文](README.md) · [Download ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) · [Installation guide](docs/INSTALL_EN.md) · [Validation notes](reports/1.8.3.md)
+[中文](README.md) · [Download ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip) · [Installation guide](docs/INSTALL_EN.md) · [Validation notes](reports/1.8.3.md) · [Documentation](docs/README.md) · [All reports](reports/README.md)
 
 Describe a part in **Codex or Claude Code**, supply a STEP model, or open an existing drawing. Six skills turn those inputs into drafting instructions, call the local CAD tools and check the saved files against the design inputs.
 
