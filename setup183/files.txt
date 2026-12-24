@@ -118,6 +118,7 @@ cad/cad-draw-2d/references/startup171.json
 cad/cad-draw-2d/references/startup171.md
 cad/cad-draw-2d/references/triangle170.md
 cad/cad-draw-2d/references/unlinked.md
+cad/cad-draw-2d/references/workflow-history.md
 cad/cad-draw-2d/references/workflow.md
 cad/cad-draw-2d/review.py
 cad/cad-draw-2d/scripts/assembly151.py
@@ -438,6 +439,7 @@ cad/cad-plan-2d/references/startup171.json
 cad/cad-plan-2d/references/startup171.md
 cad/cad-plan-2d/references/triangle170.md
 cad/cad-plan-2d/references/unlinked.md
+cad/cad-plan-2d/references/workflow-history.md
 cad/cad-plan-2d/references/workflow.md
 cad/cad-plan-2d/review.py
 cad/cad-plan-2d/scripts/bom171.py
@@ -507,6 +509,7 @@ docs/INSTALL_EN.md
 docs/README.md
 docs/cam-after.png
 docs/cam-before.png
+docs/references/mechanical-studio.md
 examples/bridge156.txt
 examples/mechanical.txt
 examples/single.txt
