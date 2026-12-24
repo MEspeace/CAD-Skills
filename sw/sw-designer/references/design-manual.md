@@ -4,7 +4,7 @@
 
 先写“改哪个量，哪里应该变，哪里必须不变”。由此确定基准、驱动和验收，避免把看起来相同的几何当作相同的设计。
 
-参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
+[MIT 许可](../LICENSE)
 
 <a id="brief"></a>
 ## 从任务书提取约束 / Design intent

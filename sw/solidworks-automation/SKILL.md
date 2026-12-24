@@ -4,7 +4,7 @@ description: "在本机 SolidWorks 创建和验证零件、装配及工程图，
 metadata:
   category: engineering-cad
   version: "1.8.3-preview"
-  author: Delancy
+  author: mespeace
 ---
 
 # 创建并重开可修改的三维文件
@@ -62,4 +62,4 @@ Do not modify unrelated documents, close a user’s files or kill processes. Res
 <a id="扩展手册"></a>
 [分项验收与扩展手册 / Detailed rules and manuals](references/workflow-history.md#rule-15)
 
-基于 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284) 的本地修订，保留 [MIT 许可](LICENSE)。
+按 [MIT 许可](LICENSE) 提供。

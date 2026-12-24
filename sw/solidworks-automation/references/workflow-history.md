@@ -140,4 +140,4 @@ For native detail views on prismatic parts, follow [the 1.5.8 procedure](mechani
 
 ## 来源与许可
 
-基于 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284) 的本地修订，保留 [MIT 许可](../LICENSE)。
+按 [MIT 许可](../LICENSE) 提供。

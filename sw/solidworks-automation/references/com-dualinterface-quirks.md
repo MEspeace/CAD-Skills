@@ -4,7 +4,7 @@
 
 旧 Python 动态绑定案例只用来提出排查假设。先区分本机类型库、C# Interop 与脚本绑定，再查相应版本的参数和返回值。下述做法均有仓库代码或案例可查。
 
-参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
+[MIT 许可](../LICENSE)
 
 <a id="interop"></a>
 ## 接口不存在、空返回或返回码可疑 / Binding and status

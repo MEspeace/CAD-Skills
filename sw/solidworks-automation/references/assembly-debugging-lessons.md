@@ -4,7 +4,7 @@
 
 先确定要验证静态摆位、配合关系还是运动。三者分别给结论。每次更新后都要核对实际文档与实例。
 
-参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
+[MIT 许可](../LICENSE)
 
 <a id="placement"></a>
 ## 孔心重合，零件仍装反 / Placement

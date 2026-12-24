@@ -4,7 +4,7 @@
 
 先区分图纸推断与已有 STEP 的特征重建。`tree` 接收 STEP，不能把 PDF 或 DXF 直接交给它。以下流程用于建立有来源的建模要求，旧图有歧义时保留候选和缺口。
 
-参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
+[MIT 许可](../LICENSE)
 
 <a id="views"></a>
 ## 先确认视图对应 / View registration

@@ -28,4 +28,4 @@ Deliver a dimensioned part drawing with a title block. File internal projection 
 
 Keep originals read-only. Obtain separate authorization for transfers and writing a repair copy. Mark missing evidence `HOLD`. Run program checks and AI review by default. Keep unanswered tasks `PENDING` and add human checklists only on request.
 
-本版基于 [Delancy 的 cad-skills](https://github.com/delancy827/cad-skills) 修订，保留 [MIT 许可](LICENSE.txt)。第三方标准原文不在许可范围内。
+按 [MIT 许可](LICENSE.txt) 提供。第三方标准原文不在许可范围内。

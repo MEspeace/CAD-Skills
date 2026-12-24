@@ -1,8 +1,8 @@
 # 来源和授权范围 / Attribution and scope
 
-本项目由 [Delancy 的 cad-skills](https://github.com/delancy827/cad-skills) 衍生，保留上游的 [MIT 许可和版权声明](https://github.com/delancy827/cad-skills/blob/main/LICENSE)。本仓库的程序、项目说明和自制试件按 [MIT](LICENSE) 提供。第三方标准、文字、字体、商标和软件各自适用其原有条款。与软件厂商及标准发布机构没有从属或认证关系。
+CAD Skills 由 [mespeace](https://github.com/MEspeace) 开发。程序、项目说明和自制试件按 [MIT](LICENSE) 提供。第三方标准、文字、字体、商标和软件各自适用其原有条款。与软件厂商及标准发布机构没有从属或认证关系。
 
-Derived from [Delancy's cad-skills](https://github.com/delancy827/cad-skills). The [upstream MIT notice](https://github.com/delancy827/cad-skills/blob/main/LICENSE) is retained. Code, project documentation and original fixtures are offered under [MIT](LICENSE). Third-party standards, texts, fonts, marks and software remain subject to their own terms. No vendor or standards-body endorsement is implied.
+CAD Skills is developed by [mespeace](https://github.com/MEspeace). Code, project documentation and original fixtures are offered under [MIT](LICENSE). Third-party standards, texts, fonts, marks and software remain subject to their own terms. No vendor or standards-body endorsement is implied.
 
 ## 资料来源 / References
 

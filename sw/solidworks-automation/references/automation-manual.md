@@ -4,7 +4,7 @@
 
 以下命令供完整安装使用。PowerShell 中 `$run` 指向技能目录的 `run.cmd`，例如 `$HOME\.agents\skills\solidworks-automation\run.cmd`。Claude Code 用户将 `.agents` 换为 `.claude`。路径均为占位示例。
 
-参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
+[MIT 许可](../LICENSE)
 
 <a id="session"></a>
 ## 先确认会话和模板 / Session ownership

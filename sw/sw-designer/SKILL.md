@@ -4,7 +4,7 @@ description: "规划 SolidWorks 零件与装配的特征顺序、约束、参数
 metadata:
   category: engineering-cad
   version: "1.8.3-preview"
-  author: Delancy
+  author: mespeace
 ---
 
 # 把尺寸与功能转成建模方案
@@ -58,4 +58,4 @@ Keep originals read-only. Ask separately before transferring data externally or 
 <a id="扩展手册"></a>
 [分项验收与扩展手册 / Detailed rules and manuals](references/workflow-history.md#rule-15)
 
-基于 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284) 的本地修订，保留 [MIT 许可](LICENSE)。
+按 [MIT 许可](LICENSE) 提供。

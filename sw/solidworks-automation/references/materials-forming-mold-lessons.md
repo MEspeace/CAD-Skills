@@ -4,7 +4,7 @@
 
 以下是资料核对方法。项目中的零件、板件和销套试验没有验证真实模具工艺。没有获批的工艺单、材料参数和设备依据时，只做有据可查的几何工作。
 
-参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
+[MIT 许可](../LICENSE)
 
 <a id="process"></a>
 ## 先确定交付对象 / Part or tooling

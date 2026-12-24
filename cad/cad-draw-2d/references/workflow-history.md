@@ -156,4 +156,4 @@ Draft and verify editable 2D drawings from user-supplied evidence. Read [profile
 4. 在全新目录创建成果。执行 `python scripts/cad.py 任务.json --out 新目录` 生成 DXF 并回读，必要时加 `--dwg`。输出需求超出内置图元范围时，使用可用的原生后端或单独适配，明确未实现项。不得静默忽略未知图元。
 5. 回读最终文件，核对单位、图层、实际图元、关键尺寸和未覆盖对象，检查图面可读性。发生差异时先定位、修改任务或实现，用新目录重试。不得改写来源来消除差异。交付源参数、可编辑图、验证结果与风险。原文核对或审签未完成时，图纸标为评审稿。
 
-本版基于 [Delancy 的 cad-skills](https://github.com/delancy827/cad-skills) 修订，保留 [MIT 许可](../LICENSE.txt)。第三方标准原文不在许可范围内。
+按 [MIT 许可](../LICENSE.txt) 提供。第三方标准原文不在许可范围内。
