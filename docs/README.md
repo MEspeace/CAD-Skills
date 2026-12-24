@@ -5,7 +5,7 @@
 | 要找什么 / Topic | 从这里开始 / Start here |
 |---|---|
 | 安装 / Installation | [Windows 一键安装](INSTALL.md) · [English guide](INSTALL_EN.md) · [两技能便携安装 / Portable setup](../cad/docs/SETUP.md) |
-| 使用 / Usage | [任务输入 / Input](INPUT.md) · [示例 / Examples](../examples/mechanical.txt) · [二维制图](../cad/README.md) · [Drafting](../cad/README_EN.md) · [SolidWorks](../sw/README.md) · [14 套规则卡 / Regional profiles](../cad/cad-plan-2d/references/index.md) |
+| 使用 / Usage | [任务输入 / Input](INPUT.md) · [国标 A3 法兰](FLANGE.md) · [A3 flange tutorial](FLANGE_EN.md) · [示例 / Examples](../examples/mechanical.txt) · [二维制图](../cad/README.md) · [Drafting](../cad/README_EN.md) · [SolidWorks](../sw/README.md) · [14 套规则卡 / Regional profiles](../cad/cad-plan-2d/references/index.md) |
 | 审图 / Review | [工程 Token / Tokens](../shared/README.md) · [分区复审 / Review workflow](../cad/cad-draw-2d/references/review181.md) · [模型与投影核对 / Projection checks](../cad/cad-draw-2d/references/review182.md) · [修复副本 / Repair](../cad/docs/REPAIR.md) |
 | 开发 / Development | [贡献与测试 / Testing](../cad/CONTRIBUTING.md) · [安装清单 / Payload](../setup183/files.txt) · [Studio 入口 / Entry point](../tools/studio.py) · [原生桥 / Native build](../native/build.ps1) |
 | 历史 / History | [版本记录 / Changelog](../CHANGELOG.md) · [实测及限制 / Evidence and limits](../reports/README.md) · [旧版验证步骤 / Earlier runs](../cad/使用与验证.md) |

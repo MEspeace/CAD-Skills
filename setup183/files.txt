@@ -503,14 +503,19 @@ cad/tools/doctor.py
 cad/tools/install_skills.py
 cad/tools/setup_env.py
 cad/使用与验证.md
+docs/FLANGE.md
+docs/FLANGE_EN.md
 docs/INPUT.md
 docs/INSTALL.md
 docs/INSTALL_EN.md
 docs/README.md
 docs/cam-after.png
 docs/cam-before.png
+docs/flange-a3.png
 docs/references/mechanical-studio.md
 examples/bridge156.txt
+examples/flange-cn.txt
+examples/flange_a3.py
 examples/mechanical.txt
 examples/single.txt
 native/FeaturePlan.cs
@@ -774,6 +779,7 @@ tests/test_brief161.py
 tests/test_chain161.py
 tests/test_checkpoint180.py
 tests/test_coverage163.py
+tests/test_diameter_print.py
 tests/test_draftguard180.py
 tests/test_engine181.py
 tests/test_engine182.py

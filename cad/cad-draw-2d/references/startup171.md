@@ -6,14 +6,14 @@ Resolve the task, approved project template, applicable edition and review defau
 
 ## 首次配置 / Before geometry
 
-1. 先编图纸目录。逐张记录用途、张数、图名、图号、版次、所属单位、引用来源、图幅、横竖方向、装订、比例、投影法、模型和输出单位。图号加页号唯一，图号与对应明细行的名称一致。缺图名或图号要求补证；材料、重量、热处理、公差或工艺没有依据时留空、待核。设计、校核、批准、日期只留空栏。禁止用账号名、系统时间或 AI 代签。
+1. 先编图纸目录。逐张记录用途、张数、图名、图号、版次、所属单位、引用来源、图幅、横竖方向、装订、比例、投影法、模型和输出单位。图号加页号唯一，图号与对应明细行的名称一致。缺图名或图号要求补证；材料、重量、热处理、公差或工艺没有依据时留空、待核。签署栏默认留空。用户要求标明生成模型时，可在评审图的设计署名栏填写实际生成模型的名称。人员签字、校核、批准和日期仍留空。
 2. 在纸面毫米中计算可用矩形，预留标题栏、明细表、序号、注释和尺寸区。再选择视图与比例。模型坐标乘单位因子得到毫米，图纸比例单独应用。1 inch = 25.4 mm，所有计算保留原精度，末端显示时一次舍入。图框禁止随图形任意拉伸，打印不得用适配凑尺寸。
 3. 先配置线型、线宽、颜色、字体文件、字号、标注样式和小数格式。检查文件可读、所用字形齐全、DWG 重开样式和 PDF 实际字形。缺字体、问号、缺字、未预期回退或替代文字须停止。预设字体是本机评审选择，企业字体另核授权、映射和试印。审查前清点没有意外显示的图层、文字和框外对象。
 4. 先确认功能尺寸和基准，再安排孔距、定位、定形与深度、最后外廓。短尺寸靠内，包容其余跨度的长尺寸靠外。先满足功能关系，再选择连续、基准或混合形式；没有依据不擅自改基准。单轴链以控制边构成连通无环图，可推导闭合边用括号标参考，不参与独立定位。图上一个控制量只有一个归属。每一段都核实界线起点、实测值、原生占位和印出文本。参考[尺寸链](chain161.md)、[跨页归属](ownership162.md)和[工艺依据](process162.md)。
 5. 总装图按批准零件清单、数量与实例定位编明细。每一行记录序号、零件号、名称、数量、材料。先定义编号、同件多实例处理、表格排序与引出位置规则。这里的项目示例按序号升序，逐实例标圈号，数量由实例计数生成。保存后沿引线尖端反投到 STEP，检查首次命中的实体及周边采样。没有明确同件关系时禁止自行认定。明细与零件号冲突、漏行、数量变化、重号、漏件、交叉引线均退回。
 6. 先冻结配置，后建模、保存、重开、量测、生成视图。正文采用已有的[三方核查](triangle170.md)。独立判断器从外部原文、冻结配置、真实 STEP、DWG、PDF 取证，核对图框四边、字高、分栏、名称、版次、标注顺序、尺寸链、线迹及打印缩放。缺失时不允许以绘图清单取代原始依据。保存重开并回读原生尺寸精度，避免 DXF 缺省值掩盖英制错误。所有状态的 approved 均为 false。
 
-Declare the sheet register, binding, title fields, blank signature slots, projection, fonts and line conventions up front. Reserve space for the title block, table, dimensions, callouts and views. Lock functional dimensions before arranging locations, features and outer spans. Put nested short spans on the inside. A reference dimension may close the chain in parentheses without driving it. Reopen the STEP and native drawings, verify the true occurrence under each balloon and compare the rendered PDF with the contract. Reject stale titles, wrong physical media, missing geometry, overprints, rewritten measurements or missing evidence.
+On a review copy, credit the actual model in the design field if requested. Leave personal signatures, checks, approval and dates blank. Declare the sheet register, binding, title fields, blank signature slots, projection, fonts and line conventions up front. Reserve space for the title block, table, dimensions, callouts and views. Lock functional dimensions before arranging locations, features and outer spans. Put nested short spans on the inside. A reference dimension may close the chain in parentheses without driving it. Reopen the STEP and native drawings, verify the true occurrence under each balloon and compare the rendered PDF with the contract. Reject stale titles, wrong physical media, missing geometry, overprints, rewritten measurements or missing evidence.
 
 ## 地区与项目约定 / References and review choices
 

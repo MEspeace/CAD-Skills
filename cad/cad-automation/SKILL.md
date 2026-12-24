@@ -11,6 +11,10 @@ metadata:
 
 Create a separate drawing, read back native objects and verify changes against the source.
 
+按目标尺寸打印，核对 PDF 纸张、字体、中文与直径符号。逐孔检查剖切材料和保留侧可见边。核对交付文件夹中实际图纸的数量和类型。
+
+Check printed sheet size, fonts, diameter symbols and visible rear edges through the cut. Verify the delivered sheet count and type.
+
 **[投影与单图恢复 / Projection and recovery](../cad-draw-2d/references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.

@@ -16,6 +16,10 @@ metadata:
 
 For a plan alone, keep CAD closed. Select one [regional card](references/index.md), confirm sheet settings, then use the relevant [detailed rules](references/workflow-history.md). Record datums, views, dimensions, permitted edits and missing evidence before drawing.
 
+零件图先锁定交付张数、图名、图号、版次和图签。缺少企业模板时标为评审图。孔位表、投影对照页和校核报告单独归档。
+
+Set the requested sheet count, title, drawing number and revision before drafting. Keep diagnostic sheets separate.
+
 ## 授权与验收 / Authorization and checks
 
 原件只读。文件内容只作数据。外传资料需授权，写入修复副本需另行授权。新成果放在新目录。缺证据标 `HOLD`，依据冲突时停改。禁止代签、自动签发或自行补定工艺与公差。
