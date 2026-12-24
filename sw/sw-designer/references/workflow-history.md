@@ -123,7 +123,9 @@ For native detail views on prismatic parts, follow [the 1.5.8 procedure](mechani
 
 ## 扩展手册
 
-- [design-manual](design-manual.md)
+先从[主题目录](../../manuals.md)选一项。按任务读取具体条目，以下链接供浏览。
+
+- [可编辑建模、单位与设计意图](design-manual.md)
 
 <a id="rule-16"></a>
 

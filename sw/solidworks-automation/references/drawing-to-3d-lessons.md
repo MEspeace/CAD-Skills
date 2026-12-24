@@ -1,177 +1,70 @@
-﻿# SolidWorks Drawing-to-3D Lessons (field, 2026-07-12)
+# 从图纸反推模型 / Drawing to 3D
 
-Lessons from converting open mechanical shop drawings (DXF/PDF) into SolidWorks parts,
-then comparing simplified automated models against drawing-implied secondary features
-and imported STEP ground truth.
+[问题索引](../../manuals.md) · [制图规划](../../../cad/cad-plan-2d/SKILL.md) · [图模校核](../../../cad/cad-draw-2d/references/review182.md)
 
-Source set used in the loop:
+先区分图纸推断与已有 STEP 的特征重建。`tree` 接收 STEP，不能把 PDF 或 DXF 直接交给它。以下流程用于建立有来源的建模要求，旧图有歧义时保留候选和缺口。
 
-- `whitequark/mechanical-parts` shop drawings (NW flanges / nipples / viewport base)
-- STEP ground truth: `whatever-part/whatever.step`
-- Local working tree (F drive only): `<example-workspace>\sw-drawing-to-3d`
+参考 [Delancy 的 SolidWorks 技能](https://github.com/delancy827/solidworks-skills/tree/33bc2c04e8105f1c85630170a95cec16c98a6284)及本项目验证记录。[MIT 许可](../LICENSE)
 
-## 1. Do not trust bbox-only pass/fail
+<a id="views"></a>
+## 先确认视图对应 / View registration
 
-Outer bounding box can match while the model is still wrong.
+**触发**　只有 DWG、DXF、PDF 或扫描图，缺少与模型的关联。
 
-Measured / estimated gaps when secondary drawing features are ignored:
+1. 记录图号、版次、页码、投影法、原单位及各视图比例。区分模型空间、布局和打印页。断裂、旋转和局部放大区域单列比例与方向。不要直接量 PDF 像素作为设计尺寸。
+2. 对照轴线、孔心、对称面、尺寸基准、剖切箭头和局部索引，建立视图到部位的映射。碎线可用于拟合候选圆，但要另找中心、半径或投影佐证。文字覆盖值和实测几何分开记录。
+3. 按“来源视图、目标特征、定形尺寸、定位尺寸、深度、冲突”列清单。只对有唯一依据的部分建模，保留不可判定项。仅有外廓不能确定背面台阶或内部孔深。
 
-| Part | Simple model | Drawing-implied improved estimate | Volume delta |
-|---|---:|---:|---:|
-| NW40 blank | OD55 x 6 solid | minus OD41.2 x depth 2.5 recess | **~23%** |
-| NW25 nipple | OD40 x 30 tube ID21.4 | flange OD40 land 2.5 + tube OD26.4 | **~72%** |
-| Viewport base | OD180 / ID101 / thk12 + 2x M5 | + ring groove ~OD153 depth 2 | **~10%** |
+**实测边界**　[单张 DWG 恢复记录](../../../reports/1.8.2.md)中 W1001 的缺段依据不足，W1003 有线未定位。这是旧图核对结果，不能据此承诺从单图恢复完整零件。
 
-Rule:
+[无关联图纸](../../../cad/cad-draw-2d/references/unlinked.md) · [单图证据](../../../cad/cad-draw-2d/references/single.md)
 
-- **BBox check is necessary, not sufficient.**
-- Always compare **volume / surface area** and a **feature inventory** from the drawing:
-  recesses, ridges, PCD holes, chamfers, O-ring grooves, land thickness.
+<a id="holes"></a>
+## 同心圆是什么孔 / Holes and recesses
 
-## 2. DXF geometry is often exploded
+**触发**　有圆、槽、沉孔、凸台或环形槽，但孔型和朝向不明确。
 
-These shop DXFs store most circles as many short LINE segments, not CIRCLE entities.
+- 端视图给圆心和直径，剖视或深度标注给起始面、方向和终止条件。两个同心圆也可能表示凸台、锪平、台阶孔或环槽。缺少轴向证据时列可能解释，不直接切穿。
+- 把孔组数量、首孔方向、孔径、分度圆直径、角距和反面特征分别登记。检查直径与半径、中心距与边距。对重复孔逐孔核位置，不因对称外观补齐无依据的孔。
+- 原生模型中区分实体、通孔切除、二次沉孔与阵列。保存重开后检查两个端面、实际圆柱跨度、孔壁和台阶深度。只核外径、总高或总体积都可能漏错。
 
-Observed:
+**反例**　[STEP 重建试验](../../../reports/tree-1.8.1.md)把一个通孔右移 0.10 mm，总体积不变，双向实体差仍检出位移。该证据适用于检查方法，不代表自动读图已识别任意孔型。
 
-- `nw40-blank.dxf`: almost no CIRCLE entities; dimensions live in MTEXT (`55.0`, `6.0`, `41.2`, `15%%D`)
-- `nw25-nipple-30mm.dxf`: dims in MTEXT (`40.0`, `30.0`, `21.4`, `26.4`, `25.4`, `2.5`)
-- `nw160-viewport-base.dxf`: only tiny CIRCLE radii (M5), major dims in MTEXT (`180.0`, `12.0`, `101.3`, `130.0`, `153.0`, `M5x1`)
+[孔段对应与定位](../../../cad/cad-draw-2d/references/bore162.md)
 
-Rule:
+<a id="section"></a>
+## 剖面材料正确，孔口仍可能漏线 / Cut material and rear edges
 
-1. Parse **DIMENSION / MTEXT / TEXT** first for authoritative sizes.
-2. Use arc/line clustering only as fallback.
-3. Never assume CIRCLE entities exist just because the drawing looks circular.
+**触发**　剖视中开口异常、填充跨孔或轮廓不完整。
 
-## 3. Robust modeling pattern for through holes
+1. 先按剖切符号确定剖切路线、观察方向和保留半体。阶梯剖逐段记录转折和深度，不能把所有剖切面投到同一条直线上反建。
+2. 分别推导切开的材料边界和保留实体的可见投影。对孔口逐侧查后方可见边，排除被遮挡的部分。中心线、尺寸界线与剖面线不能代替可见轮廓。
+3. 原生视图、导出矢量和实际打印各自复核。用批准尺寸或独立源模型作依据，避免生成图与自己的图元表互相证明。
 
-On this SolidWorks 2024 + Python COM install:
+**实例**　[法兰图核查](../../../examples/flange_a3.py)对中心孔和剖到的两个安装孔另查六段可见后缘。该数目仅适用于此例，其他零件须按实际开口重新推导。
 
-- `FeatureCut4` / multi-arg cut paths are fragile / often return None or type mismatch
-- **One sketch with outer profile + inner closed loops + `FeatureExtrusion2`** is robust
-- SolidWorks treats inner closed contours as holes during extrude
+[独立剖面验收](mechanical/verification156.md) · [阶梯剖](../../../cad/cad-draw-2d/references/offset157.md)
 
-Use:
+<a id="detail"></a>
+## 局部放大还是局部剖视 / Details versus broken-out sections
 
-```python
-select_plane(doc)  # "前视基准面" then "Front Plane"
-SketchManager.InsertSketch(True)
-CreateCircle(outer...)
-for hole in holes:
-    CreateCircle(hole...)
-SketchManager.InsertSketch(True)
-FeatureManager.FeatureExtrusion2(...)  # blind depth in meters
-```
+- **看得见但太密**　选局部放大。标母图索引、范围和倍率，先从母图或源实体独立裁取，逐项核对孔群和局部轮廓。不要把放大倍数乘进模型。
+- **被材料遮挡**　要揭示内部结构，先确定剖切轮廓、朝向和深度。局部剖视只去除指定区域。深度不明时标 `HOLD`，保留待确认位置。
+- **有引线干扰**　按种子孔调整原生标注，检查箭杆、字框、引线与轮廓。改参、重开及回退后分别看打印图。不能为避让隐藏必要标注。
 
-Still required separately:
+**实测**　[放大图试验](../../../reports/sw-1.5.8.md)出现引线穿过剖切箭杆、索引字框触及轮廓。[装配局部剖视](../../../reports/sw-1.5.9.md)另核实际移除深度、剩余轮廓和填充环。两套检查不能互相替代。
 
-- face recesses / grooves / non-through pockets
-- stepped OD (nipple ridge / flange land)
-- chamfers and fillets
+[局部图核验](mechanical/detail158.md)
 
-Do **not** claim those are done if only the through-hole extrude path succeeded.
+<a id="readback"></a>
+## 模型新值，图纸旧字 / Annotation and print checks
 
-## 4. COM quirks that burned runtime
+**触发**　改尺寸或公差后图纸没有跟上，或 DXF、PDF 与原生图不一致。
 
-### Rebuild
+1. 先看图纸引用的文件、配置和版次。核真实驱动、模型测量值、显示精度、孔数及直径前缀、公差上下偏差和覆盖文字。不要通过替换文本掩盖几何问题。
+2. 在副本重建并保存，关闭再打开，读回同一标注的实际值与显示。核对 PDF 同一位置的完整标注。转斜文字可能被拆段，不能仅因某个片段匹配数字就判定一致。
+3. 有独立 STEP 时，在同一坐标系比对双向实体差和局部截面，布尔警告要保留。只有图纸时写明核过的尺寸与投影，不能宣称恢复了未知设计意图。
 
-- `EditRebuild3` may be a **bool property**, not a callable
-- Prefer `doc.ForceRebuild3(False)`
+**失败案例**　[交换图试验](../../../reports/sw-1.6.0.md)的轴测椭圆导出后变成圆弧，不能据此反推实体半径。分别交付原生、导出、打印及修复副本的结论。
 
-### Mass properties
-
-- `doc.GetMassProperties` works and returns a tuple:
-  `(comx, comy, comz, volume_m3, area_m2, mass_kg, ...)`
-- `Extension.CreateMassProperty2()` also works (`Volume`, `SurfaceArea`, `Mass`, `CenterOfMass`)
-- `CreateMassProperty()` alone was unreliable earlier in this environment
-
-### Bounding box
-
-- `GetPartBox(True)` works on native parts built in-session
-- Imported STEP docs may **not** expose `GetPartBox` / `GetBodies2` on the early-bound wrapper
-- For imports, use mass props first; bbox may need extreme-point / visible-box fallbacks
-
-### Open / import
-
-- Prefer `GetActiveObject` then `Dispatch`
-- `LoadFile4(step_path, "", None, None)` can return **`(doc, status)` tuple** — unwrap before use
-- `OpenDoc(path, 1)` is a good first path for existing SLDPRT reopen
-- `OpenDoc6` byref error/warning VARIANTs are easy to get wrong
-
-### SaveAs
-
-```python
-export_data = VARIANT(pythoncom.VT_DISPATCH, None)
-err = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
-warn = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
-doc.Extension.SaveAs(path, 0, 1, export_data, err, warn)
-```
-
-Passing Python `None` where a COM dispatch/export object is required fails.
-
-### SelectByID2
-
-Use a real COM null variant for the selection object argument:
-
-```python
-vn = VARIANT(pythoncom.VT_DISPATCH, None)
-doc.Extension.SelectByID2(name, "PLANE", 0, 0, 0, False, 0, vn, 0)
-```
-
-Bare `None` can raise type mismatch on this machine.
-
-## 5. Calibration loop that actually teaches the modeler
-
-Minimum W-A-R checks after each part:
-
-1. **Feature count increased** after intended features
-2. **Body count == expected**
-3. **BBox sorted dims** within tolerance
-4. **Volume** within tolerance of drawing-derived estimate (not just outer cylinder)
-5. **Secondary feature checklist** from drawing text:
-   - groove/recess diameters and depths
-   - ridge / land / step lengths
-   - hole counts and PCDs
-   - chamfer angle notes (`15%%D` etc.)
-
-If volume error is large but bbox is perfect, the model is almost certainly missing internal/secondary features — rebuild feature tree, do not "scale to fit".
-
-## 6. Ground-truth workflow (self-model then compare)
-
-Recommended loop for skill improvement:
-
-1. Download shop drawing (DXF/PDF) **and** any official STEP/SLDPRT if present
-2. Extract dims from drawing text first
-3. Build automated model from drawing only
-4. Import ground-truth STEP (`LoadFile4`, unwrap tuple)
-5. Compare volume/area/COM and feature inventory
-6. Write the delta back into this lesson / builders
-7. Re-run revalidate (multi-pass open + measure)
-
-Do **not** put project outputs on the Desktop. Keep real files under `<example-workspace>\...`.
-Desktop launchers are optional and only when the user asks.
-
-## 7. Practical interpretation notes for KF / vacuum parts
-
-- Blank flanges often include sealing recess / counterbore text that simple OD×thickness disks miss
-- Nipples are rarely constant outer cylinders; look for ridge OD + tube OD + land thickness
-- Viewport bases often have central bore + bolt holes + face grooves; outer 180×12 bbox can stay identical after groove cuts
-
-## 8. What to optimize in automation code next
-
-Priority order:
-
-1. Drawing-text dimension parser (MTEXT/DIMENSION), not only entity geometry
-2. Feature checklist generator from parsed dims
-3. Multi-step builders: flange land + tube + bore; disk + face groove
-4. Volume estimator from the same checklist used by the builder
-5. Ground-truth STEP import + compare harness
-6. Keep multi-contour extrude as default through-hole strategy
-
-## Evidence files from this loop
-
-- Build: `<example-workspace>\sw-drawing-to-3d\reports\latest_report.json` (5/5 simple builds)
-- Revalidate: `<example-workspace>\sw-drawing-to-3d\reports\latest_revalidate.json` (15/15)
-- Gap analysis: `<example-workspace>\sw-drawing-to-3d\reports\drawing_feature_gap_analysis.json`
-- STEP measure probe: `<example-workspace>\sw-drawing-to-3d\reports\ground_truth_step_measure.json`
+[图面读数核对](../../../cad/cad-draw-2d/scripts/review190/drawing.py) · [标注反例测试](../../../tests/test_diameter_print.py)

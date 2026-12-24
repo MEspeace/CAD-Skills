@@ -96,7 +96,7 @@ Suite: {path}
 & {ps_quote(python)} -B {ps_quote(path+"/setup183/launch.py")} review --help
 ```
 
-Commands: plan, draw, preview, review, mcp, studio, tree, refine, sample, python. Use a fresh output path in the user's job directory.
+Commands: plan, draw, preview, review, mcp, studio, tree, refine, sample, manual, python. Use a fresh output path in the user's job directory.
 """
     entry="""from pathlib import Path
 import subprocess,sys

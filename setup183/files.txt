@@ -592,6 +592,8 @@ shared/gate.py
 shared/inspect04.py
 shared/ledger.py
 sw/README.md
+sw/manual.py
+sw/manuals.md
 sw/solidworks-automation/LICENSE
 sw/solidworks-automation/SKILL.md
 sw/solidworks-automation/references/assembly-debugging-lessons.md
@@ -817,6 +819,7 @@ tests/test_studio.py
 tests/test_sw158_layout.py
 tests/test_sw159.py
 tests/test_sw160_mate.py
+tests/test_sw_manual.py
 tests/test_tree182.py
 tests/test_tree190.py
 tests/test_triangle170.py

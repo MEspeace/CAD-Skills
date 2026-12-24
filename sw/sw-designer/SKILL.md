@@ -11,6 +11,14 @@ metadata:
 
 机械设计先区分用户给定值、推导值和示例值。只做方案时，列出特征顺序、驱动尺寸和预期改动。需要实际建模或调用 API 时交给 [solidworks-automation](../solidworks-automation/SKILL.md)。
 
+## 按需查阅 / On demand
+
+助手只取当前问题对应的一节。用 `run.cmd manual 主题` 或仓库根目录的 `python sw/manual.py 主题`。不确定时查[主题索引](../manuals.md)或 `manual --find 关键词`。不要预读全部手册。
+
+`brief` 需求、`tree` 特征树、`units` 单位、`gear` 齿轮、`variants` 配置、`process` 工艺。
+
+Read one section at a time. `manual tree` reads guidance. The separate `tree` action runs SolidWorks.
+
 ## 任务分流 / Choose a starting point
 
 - **尺寸或任务书**　按[零件树说明](references/five.md)规划基体、切除、阵列和倒角。需要修改模数、齿数或压力角时用[参数化齿轮](references/parametric-gear.md)。

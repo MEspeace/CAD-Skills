@@ -126,13 +126,15 @@ For native detail views on prismatic parts, follow [the 1.5.8 procedure](mechani
 
 ## 扩展手册
 
-- [assembly-debugging-lessons](assembly-debugging-lessons.md)
-- [automation-manual](automation-manual.md)
-- [com-dualinterface-quirks](com-dualinterface-quirks.md)
-- [drawing-to-3d-lessons](drawing-to-3d-lessons.md)
-- [materials-forming-mold-lessons](materials-forming-mold-lessons.md)
+先从[主题目录](../../manuals.md)选一项。按任务读取具体条目，以下链接供浏览。
 
-examples/ 是随附的上游样例，未作为本机执行入口。示例 03 的投影和模板已要求调用者显式指定。先检查文件与模板，执行自动化前核对实际操作对象。
+- [原生建模、改参与交付](automation-manual.md)
+- [COM 和 Interop 排错](com-dualinterface-quirks.md)
+- [装配位置、配合和警告](assembly-debugging-lessons.md)
+- [旧图反建与标注复核](drawing-to-3d-lessons.md)
+- [成形和模具的工艺依据](materials-forming-mold-lessons.md)
+
+旧版上游样例仅供参考。投影、模板和操作对象以本次任务为准，不执行未经核对的宏和清理命令。
 
 <a id="rule-16"></a>
 
