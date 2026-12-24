@@ -2,6 +2,7 @@ CHANGELOG.md
 CURRENT.md
 Install.cmd
 Install.ps1
+LICENSE
 README.md
 README_EN.md
 SKILL.md
