@@ -29,7 +29,7 @@ Install and sign in to Codex or Claude Code. Setup can install Python and its de
 
 > Draw the sample plate as a DXF in a new folder. Reopen it, check the center bore and overall dimensions, and tell me which checks still need evidence.
 
-`ROUNDTRIP_OK` means the file passed the readback check. A check marked `HOLD` still lacks evidence or has an unresolved issue. For example, the plate sample has no 3D model to compare against. `PENDING` means the AI reviewer has yet to return its findings.
+Expect an overall size of 140 × 88 mm and a Ø34 mm center bore. `ROUNDTRIP_OK` means the file passed the readback check. A check marked `HOLD` still lacks evidence or has an unresolved issue. For example, the plate sample has no 3D model to compare against. `PENDING` means the AI reviewer has yet to return its findings.
 
 [Install for one client or project](docs/INSTALL_EN.md#clients) · [Prepare an offline kit](docs/INSTALL_EN.md#offline)
 
@@ -56,7 +56,7 @@ For mechanical work, establish the 3D geometry before projecting views. With a d
 | [sw-designer](sw/sw-designer/SKILL.md) | Plan the feature tree, driving dimensions and assembly motion |
 | [solidworks-automation](sw/solidworks-automation/SKILL.md) | Build native parts, assemblies and drawings, then verify changes after a rebuild |
 
-[Bilingual profiles](cad/cad-plan-2d/references/index.md) cover mechanical and architectural drafting for China, ISO, European EN, Germany, the UK, the US and Japan. Length checks use millimeters and retain the original values and units.
+The [14 bilingual profiles](cad/cad-plan-2d/references/index.md) cover mechanical and architectural drafting for China, ISO, European EN, Germany, the UK, the US and Japan. Length checks use millimeters and retain the original values and units.
 
 ## Why check the plotted sheet?
 

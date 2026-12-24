@@ -18,11 +18,11 @@
 | [cad-draw-2d](cad-draw-2d/SKILL.md) | 从任务 JSON 生成 DXF，回读尺寸和图层，导出 SVG 预览 | 基础 Python 环境 |
 | [绘图技能的高级路径](cad-draw-2d/references/advanced.md) | 从 STEP 推导候选剖面，写原生公差框和分层明细表，重开 DWG 核对并打印 | 高级 Python 环境。原生输出另需 Windows 和 AutoCAD 2024 |
 
-中国、ISO、欧洲 EN、德国、英国、美国、日本各有机械与建筑卡，见[中英文规则卡](cad-plan-2d/references/index.md)。[中英文样图及核验方法](docs/REGIONS.md)可按配置查阅。配置用于选版和检查输入。原生公差框与装配明细的实测范围为 **CN-M、毫米、A3 横向**。EN-A、DE-A、UK-A 仍需复核项目适用版次。
+中国、ISO、欧洲 EN、德国、英国、美国、日本各有机械与建筑卡，见 [14 套中英文规则卡](cad-plan-2d/references/index.md)。[中英文样图及核验方法](docs/REGIONS.md)可按配置查阅。配置用于选版和检查输入。原生公差框与装配明细的实测范围为 **CN-M、毫米、A3 横向**。EN-A、DE-A、UK-A 仍需复核项目适用版次。
 
 ## 第一张图
 
-新建会话，告诉助手“使用 cad-draw-2d 画内置孔板，回读中心孔直径并列出待核项”。也可以用下面的命令直接生成图纸。将回读值与样例输入的中心孔直径对照。
+新建会话，告诉助手“使用 cad-draw-2d 画内置孔板，回读中心孔直径并列出待核项”。也可以用下面的命令直接生成图纸。外形应为 140 × 88 mm，中心孔应为 ⌀34 mm。
 
 ```powershell
 $run = "$HOME\.agents\skills\cad-draw-2d\run.cmd"

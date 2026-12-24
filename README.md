@@ -29,7 +29,7 @@
 
 > 用内置孔板样例画一张 DXF，存到新文件夹。重新打开，核对中心孔直径和外形尺寸，告诉我哪些项目还缺依据。
 
-看到 `ROUNDTRIP_OK` 表示文件回读通过。`HOLD` 表示该项缺少依据或仍有问题，暂不能判定通过。例如，孔板样例只有二维数据，无法与三维模型比对。`PENDING` 表示还在等待 AI 返回复审结果。
+正确读数是外形 140 × 88 mm、中心孔 ⌀34 mm。看到 `ROUNDTRIP_OK` 表示文件回读通过。`HOLD` 表示该项缺少依据或仍有问题，暂不能判定通过。例如，孔板样例只有二维数据，无法与三维模型比对。`PENDING` 表示还在等待 AI 返回复审结果。
 
 [只装一个客户端或一个项目](docs/INSTALL.md#clients) · [准备离线安装](docs/INSTALL.md#offline)
 
@@ -55,7 +55,7 @@
 | [sw-designer](sw/sw-designer/SKILL.md) | 规划特征树、驱动尺寸和装配自由度 |
 | [solidworks-automation](sw/solidworks-automation/SKILL.md) | 建立原生零件、装配体和工程图，重建后核对改动 |
 
-[中英文规则卡](cad/cad-plan-2d/references/index.md)覆盖中国、ISO、欧洲 EN、德国、英国、美国和日本的机械与建筑制图。核对长度时保留原值和原单位，统一换算为毫米。
+[14 套中英文规则卡](cad/cad-plan-2d/references/index.md)覆盖中国、ISO、欧洲 EN、德国、英国、美国和日本的机械与建筑制图。核对长度时保留原值和原单位，统一换算为毫米。
 
 <a id="为什么还要查看打印图"></a>
 ## 为什么要检查打印图

@@ -18,11 +18,11 @@ Double-click `Install.cmd` in the repository root. Tell your assistant what to d
 | [cad-draw-2d](cad-draw-2d/SKILL.md) | Turn a JSON job into DXF, verify dimensions and layers, render SVG | Basic Python environment |
 | [Advanced drawing workflow](cad-draw-2d/references/manual.en.md) | Propose STEP sections, add native tolerance frames and hierarchical parts lists, reopen DWG and plot | Advanced Python environment. Native output also requires Windows and AutoCAD 2024 |
 
-The [bilingual profiles](cad-plan-2d/references/index.md) cover mechanical and architectural work for China, ISO, European EN, Germany, the UK, the US and Japan. Native tolerance frame and parts list tests cover **CN-M, millimetres and landscape A3**. EN-A, DE-A and UK-A require project-specific edition review. See the [English profile guide](cad-plan-2d/references/guide.en.md) and the [regional plot checks](docs/REGIONS.md).
+The [14 bilingual profiles](cad-plan-2d/references/index.md) cover mechanical and architectural work for China, ISO, European EN, Germany, the UK, the US and Japan. Native tolerance frame and parts list tests cover **CN-M, millimetres and landscape A3**. EN-A, DE-A and UK-A require project-specific edition review. See the [English profile guide](cad-plan-2d/references/guide.en.md) and the [regional plot checks](docs/REGIONS.md).
 
 ## First drawing
 
-Open a new session and ask the assistant to use `cad-draw-2d` to draw the bundled plate, read it back and report any missing evidence. Compare the measured bore diameter with the sample input.
+Open a new session and ask the assistant to use `cad-draw-2d` to draw the bundled plate, read it back and report any missing evidence. Expect an overall size of 140 × 88 mm and a Ø34 mm center bore.
 
 ```powershell
 $run = "$HOME\.agents\skills\cad-draw-2d\run.cmd"
