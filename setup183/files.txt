@@ -501,12 +501,17 @@ cad/tools/doctor.py
 cad/tools/install_skills.py
 cad/tools/setup_env.py
 cad/使用与验证.md
+docs/FLANGE.md
+docs/FLANGE_EN.md
 docs/INPUT.md
 docs/INSTALL.md
 docs/INSTALL_EN.md
 docs/cam-after.png
 docs/cam-before.png
+docs/flange-a3.png
 examples/bridge156.txt
+examples/flange-cn.txt
+examples/flange_a3.py
 examples/mechanical.txt
 examples/single.txt
 native/FeaturePlan.cs

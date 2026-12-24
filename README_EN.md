@@ -16,6 +16,14 @@ The plate measures 140 × 88 mm and has a Ø34 mm center bore. Expect the DXF re
 
 The installer finds compatible CAD software and compiles the appropriate bridges. You can also install for [one client or a single project](docs/INSTALL_EN.md#clients), or [prepare an offline kit](docs/INSTALL_EN.md#offline). DXF, STEP and the review engine work without running either commercial application.
 
+## Draw a flange on one A3 sheet
+
+[Follow the worked example](docs/FLANGE_EN.md) · [Input](examples/flange-cn.txt) · [Sheet script](examples/flange_a3.py)
+
+Build an editable SolidWorks part from eight inputs. Place the axial section and end view in first-angle projection, then check the DWG and its A3 print. The guide includes a prompt, commands and recorded results.
+
+[![A3 flange drawing with axial section, end view and Chinese title block](docs/flange-a3.png)](docs/FLANGE_EN.md)
+
 ## Pick the input you have
 
 | Starting point | Example request | Output |

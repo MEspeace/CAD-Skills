@@ -11,6 +11,10 @@ metadata:
 
 Choose a regional profile and document the units, layout and evidence needed by the drafting tools.
 
+零件图先锁定交付张数、图名、图号、版次和图签。缺少企业模板时标为评审图。孔位表、投影对照页和校核报告单独归档。
+
+Set the requested sheet count, title, drawing number and revision before drafting. Keep diagnostic sheets separate.
+
 **[投影与单图恢复 / Projection and recovery](references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.

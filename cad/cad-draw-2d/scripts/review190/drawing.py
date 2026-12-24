@@ -38,6 +38,31 @@ def graphics(e):
         return [x.plain_text() for x in e.virtual_entities() if x.dxftype()=='MTEXT']
     except Exception:return []
 def canon_text(s):return ' '.join(str(s).split())
+
+def diameter_text(text):
+    # Native AutoCAD uses U+2205. Its PDF text layer can use U+00D8 instead.
+    return canon_text(text).replace('∅','Ø').replace('⌀','Ø')
+
+def diameter_words(near,words,box,axis):
+    """Join a rotated dimension split by Poppler, in physical reading order.
+
+    Never select a subset to fit the expected number. Ambiguous runs stay split.
+    """
+    if not 2<=len(near)<=12:return None
+    lo,bot,hi,top=box
+    norm=math.hypot(*axis)
+    if norm<1e-6:return None
+    dx,dy=axis/norm
+    if dx<0 or (dx==0 and dy<0):dx,dy=-dx,-dy
+    row=[]
+    for _,i,text in near:
+        x,y,_=words[i]
+        if not (lo<=x<=hi and bot<=y<=top and re.fullmatch(r'[Ø⌀∅×0-9.,]+',text)):return None
+        row.append((x*dx+y*dy,y*dx-x*dy,i,text))
+    row.sort()
+    if np.ptp([p[1] for p in row])>1.3:return None
+    if any(not .25<b[0]-a[0]<8 for a,b in zip(row,row[1:])):return None
+    return ''.join(p[3] for p in row),{p[2] for p in row}
 def base_doc(path):
     d=ezdxf.readfile(path)
     return d,{e.dxf.handle:e for e in d.modelspace()}
@@ -60,7 +85,13 @@ def dim(e,native,spec,unit,words,contract,used):
         shown=graphics(e);digits=d.get('dimdec',None) if d.is_supported('dimdec') else None
         factor=None;unknown.append('NO_NATIVE_RECORD');actual=m
     override=d.get('text','')
-    if override not in ('',None,'<>','(<>)'):
+    diameter=bool(spec and spec.get('diameter') is True and kind in (0,1,3))
+    times=(spec.get('count') if diameter else None)
+    prefix=(str(times)+'×' if times is not None else '')
+    symbol=prefix+('' if kind==3 else '%%c')
+    if diameter and override!=symbol+'<>':
+        issues.append('DIAMETER_OVERRIDE')
+    elif not diameter and override not in ('',None,'<>','(<>)'):
         (issues if spec and '<>' not in override else unknown).append('LITERAL_OVERRIDE' if '<>' not in override else 'PREFIX_SUFFIX')
     if len(shown)!=1:unknown.append('NATIVE_DISPLAY_UNRESOLVED')
     literal=canon_text(shown[0]) if len(shown)==1 else ''
@@ -69,7 +100,11 @@ def dim(e,native,spec,unit,words,contract,used):
     if actual is not None and type(digits)==int and literal and factor is not None:
         v=literal.strip('() ').strip()
         if angular:v=v.rstrip('°')
-        if kind==3:v=re.sub('^[Ø⌀Φ] *','',v)
+        if diameter:
+            v=diameter_text(v)
+            if v.startswith(prefix+'Ø'):v=v[len(prefix)+1:]
+            else:issues.append('DIAMETER_PREFIX')
+        elif kind==3:v=re.sub('^[Ø⌀Φ] *','',v)
         if kind==4:v=re.sub('^R *','',v)
         if re.fullmatch(r'[-+]?(?:\d+[.,]?\d*|[.,]\d+)',v) and 0<=digits<=10:
             if abs(float(v.replace(',','.'))-actual*(1 if angular else factor))>.5*10**(-digits)+1e-7:
@@ -109,8 +144,17 @@ def dim(e,native,spec,unit,words,contract,used):
         near=sorted((math.hypot(px-x,py-y),i,w) for i,(px,py,w) in enumerate(words)
           if left-1.8<=px<=right+1.8 and bottom-1.8<=py<=top+1.8 and i not in used)
         if near:
-            _,i,printed=near[0];used.add(i)
-            if canon_text(printed)!=literal:
+            run=None
+            if kind==3 and len(near)>1:
+                axis=np.subtract(list(d.defpoint4)[:2],list(d.defpoint)[:2])
+                run=diameter_words(near,words,(left,bottom,right,top),axis)
+            if run:
+                printed,ids=run;used.update(ids)
+            else:
+                _,i,printed=near[0];used.add(i)
+                if diameter and len(near)>1:unknown.append('AMBIGUOUS_DIAMETER_TEXT')
+            normal=diameter_text if diameter or kind==3 else canon_text
+            if normal(printed)!=normal(literal):
                 (issues if spec else unknown).append('PDF_DISPLAY_MISMATCH')
         else:unknown.append('PDF_GLYPHS_NOT_LOCATED')
     elif native:unknown.append('NO_PRINT_MAPPING')

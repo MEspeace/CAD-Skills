@@ -11,6 +11,10 @@ metadata:
 
 Project the model, create editable geometry, then compare native measurements and plotted views.
 
+交付零件图时，单独排布主视图、剖视与必要尺寸，保留右下图签。禁止把内部四格投影检查页、坐标表或任务看板当成零件图。需要模型署名时仅填写实际生成者。
+
+Deliver a dimensioned part drawing with a title block. File internal projection grids and inspection tables separately.
+
 **[投影与单图恢复 / Projection and recovery](references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.

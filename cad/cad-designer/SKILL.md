@@ -11,6 +11,10 @@ metadata:
 
 Turn the brief into a drawing plan with traceable datums, sections and dimensions.
 
+机械零件图采用能完整表达结构的最少视图。法兰等回转件优先考虑轴向剖视与对正的端视图。只有密集细节或内部结构无法辨明时再加视图。
+
+For turned parts, consider an axial section aligned with an end view. Add views only when details would otherwise be ambiguous.
+
 **[投影与单图恢复 / Projection and recovery](../cad-draw-2d/references/review182.md)**
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.

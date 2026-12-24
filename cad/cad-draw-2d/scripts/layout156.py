@@ -97,7 +97,9 @@ def front_page(file,key,title,views,meta,third):
         length,_,a,b=max(pairs)
         if length<22*s:continue
         c=front['origin']+a;d=front['origin']+b
-        base=(c+d)/2;base[1-k]=front['bounds'][1,1-k]+10*s
+        # Vertical pitch labels share the right margin with the A-A marker.
+        # Reserve the first 10 paper mm for the arrow and its lettering.
+        base=(c+d)/2;base[1-k]=front['bounds'][1,1-k]+(16 if k else 10)*s
         dimension(p,front['layer'],c,d,base,k,'pitch')
     h=(intersection+front['origin'][1])/s
     for side in (0,1):

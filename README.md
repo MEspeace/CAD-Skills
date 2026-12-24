@@ -16,6 +16,14 @@
 
 可以只装 [Codex 或 Claude Code](docs/INSTALL.md#clients)，也可以[准备离线环境](docs/INSTALL.md#offline)。本机有兼容的 AutoCAD、SolidWorks 时，安装器会自动编译对应接口。只有 Python 环境也可以生成 DXF、读取 STEP 和检查几何。
 
+## 从零开始画一张国标 A3 零件图
+
+[跟做连接法兰](docs/FLANGE.md) · [任务输入](examples/flange-cn.txt) · [单张出图脚本](examples/flange_a3.py)
+
+从八个输入量建立可编辑的 SolidWorks 特征树，按第一角法排布轴向全剖和端视图。教程提供可复制的提问、命令和实际检查结果。
+
+[![连接法兰 A3，左侧全剖，右侧端视图，右下为中文标题栏](docs/flange-a3.png)](docs/FLANGE.md)
+
 ## 从手头的资料开始
 
 | 你有的资料 | 可以这样提要求 | 主要结果 |
