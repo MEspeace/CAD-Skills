@@ -1,100 +1,107 @@
-# CAD Skills · 1.8.3 Preview
+# CAD Skills
 
-[English](README_EN.md) · **[下载 Windows ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)** · [安装指南](docs/INSTALL.md)
+**告诉 AI 你要什么零件，它帮你画图、建模，再检查一遍。**
 
-把尺寸、STEP 模型或旧图交给 **Codex 或 Claude Code**，生成可编辑的 DXF、DWG 图纸或 SolidWorks 零件，再重开文件检查尺寸、漏线和打印效果。
+CAD Skills 装在 Codex 或 Claude Code 里用。你用平常的话说尺寸，它操作你电脑上的 AutoCAD 和 SolidWorks。做出来的图纸和模型都是普通文件，可以自己接着改。
+
+**[下载 Windows 版](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)** · [安装指南](docs/INSTALL.md) · [English](README_EN.md) · 1.8.3 预览版
 
 <a id="从零开始画一张国标-a3-零件图"></a>
-<p align="center">
-  <a href="docs/FLANGE.md"><img src="docs/flange-a3.png" width="460" alt="连接法兰 A3 零件图，左侧为轴向全剖，右侧为端视图。点击查看教程"></a><br>
-  <a href="docs/FLANGE.md">从尺寸到国标 A3 法兰图</a>
-</p>
+## 你这样说
 
-## 需要什么软件
+> 做一个法兰，再出一张中文 A3 零件图。圆盘外径 140、厚 16。凸台直径 76、高 12。中间开 40 的孔，外圈均匀分布 6 个 12 的孔，孔心在直径 110 的圆上。
 
-| 实测环境 | 能做什么 |
+## 它画出这张图
+
+[![连接法兰 A3 零件图，左侧剖视图，右侧端视图，右下角中文标题栏](docs/flange-a3.png)](docs/FLANGE.md)
+
+除了图纸，还会给你 SolidWorks 零件和 PDF。这里的说法有简化，[教程](docs/FLANGE.md)里有完整的提问和步骤。
+
+<a id="从手头的资料开始"></a>
+## 还能做什么
+
+| 你手上有 | 可以这样说 |
 |---|---|
-| Windows x64 + Python | 画 DXF、读 STEP、检查几何 |
-| 加装 AutoCAD（2024） | 重开和打印 DWG，修复授权副本 |
-| 加装 SolidWorks（2025） | 建立可编辑的零件、装配体和工程图 |
+| 只有尺寸 | “按国标画这块板，给我零件和 A3 图。” |
+| 三维模型 | “给这个模型出图，孔太密的地方放大画。” |
+| 一张旧图 | “看看这张图有没有漏线，尺寸有没有被改过。先别动原图。” |
+| 图纸和模型 | “对一下图纸和模型，哪里不一样？” |
 
-先安装并登录 Codex 或 Claude Code。安装器可准备 Python 和依赖。商业软件及许可需自备。
+除了中国标准，也支持国际、欧洲、德国、英国、美国和日本的制图规则。机械图和建筑图都有，共 [14 套](cad/cad-plan-2d/references/index.md)。
 
-<a id="第一次使用"></a>
-## 安装三步，画第一张图
+<a id="为什么要检查打印图"></a><a id="为什么还要查看打印图"></a>
+## 画完会自己检查
 
-1. [下载 ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)，选择“全部解压”。
-2. 双击 **`Install.cmd`**。默认给两个客户端安装六个技能。若提示已存在同名技能，按 `Y` 备份并迁移，按 `N` 取消。
-3. 重新打开助手，新建会话，发送下面这句话。
+有些错误在屏幕上看不出来，打印后才会发现。比如下面这个零件，右下方的弧线被挡住了，应该画成虚线，第一次却印成了实线。AI 看打印图时发现了问题，然后重画。
 
-> 用内置孔板样例画一张 DXF，存到新文件夹。重新打开，核对中心孔直径和外形尺寸，告诉我哪些项目还缺依据。
-
-正确读数是外形 140 × 88 mm、中心孔 ⌀34 mm。看到 `ROUNDTRIP_OK` 表示文件回读通过。`HOLD` 表示该项缺少依据或仍有问题，暂不能判定通过。例如，孔板样例只有二维数据，无法与三维模型比对。`PENDING` 表示还在等待 AI 返回复审结果。
-
-[只装一个客户端或一个项目](docs/INSTALL.md#clients) · [准备离线安装](docs/INSTALL.md#offline)
-
-## 从手头的资料开始
-
-| 手头资料 | 可以这样提要求 | 主要结果 |
-|---|---|---|
-| 尺寸或任务书 | 按国标画转接板，给我可改的零件和 A3 图。 | 尺寸清单、支持的原生特征和投影视图 |
-| STEP 或 SolidWorks 模型 | 选好剖切位置，放大密集孔区，查有没有漏线。 | 视图、剖面、标注和打印检查结果 |
-| 陌生 DWG | 找出缺线、重线和改过的尺寸文字，先列修改依据。 | 问题位置、证据和修复方案 |
-| 模型和图纸 | 核对孔位、曲线、隐线和标注，按风险列出差异。 | 对应视图和图元、程序结果与 AI 复审记录 |
-
-机械制图先确认三维结构再投影。只有旧图时，助手根据尺寸、剖面和几何关系提出候选解释。原件只读。外传资料和写入修复副本需分别授权。
-
-## 六个技能如何分工
-
-| 技能 | 负责什么 |
+| 第一次打印 | 重画之后 |
 |---|---|
-| [cad-plan-2d](cad/cad-plan-2d/SKILL.md) | 确定地区规则、单位、图幅、线型和标题栏 |
-| [cad-designer](cad/cad-designer/SKILL.md) | 选择基准、尺寸链、剖切位置和局部放大范围 |
-| [cad-draw-2d](cad/cad-draw-2d/SKILL.md) | 生成可编辑二维图，回读几何和尺寸 |
-| [cad-automation](cad/cad-automation/SKILL.md) | 调用 AutoCAD 重开 DWG、打印并验证修复副本 |
-| [sw-designer](sw/sw-designer/SKILL.md) | 规划特征树、驱动尺寸和装配自由度 |
-| [solidworks-automation](sw/solidworks-automation/SKILL.md) | 建立原生零件、装配体和工程图，重建后核对改动 |
+| ![弧线印成了实线](docs/cam-before.png) | ![弧线正确显示为虚线](docs/cam-after.png) |
 
-[14 套中英文规则卡](cad/cad-plan-2d/references/index.md)覆盖中国、ISO、欧洲 EN、德国、英国、美国和日本的机械与建筑制图。核对长度时保留原值和原单位，统一换算为毫米。
+每次画完，程序先核对尺寸和线条，AI 再看一遍图。拿不准的地方会标上 `HOLD`，告诉你还缺什么资料。
 
-<a id="为什么还要查看打印图"></a>
-## 为什么要检查打印图
+你的原图不会被改动。需要修改时，它会先问你，再改复制出来的那一份。
 
-凸轮轴的隐线在 CAD 里由许多短段组成。每段都从虚线的实笔部分开始，打印后看起来像一条实线。首轮程序检查漏掉了这个问题，Claude 在打印图上发现了它。重绘时让虚线连续排布，程序也增加了对纸面间隔的检查。
+<a id="需要什么软件"></a><a id="第一次使用"></a>
+## 安装
 
-| 首次打印 | 重绘后 |
+你需要一台 64 位 Windows 电脑，并装好、登录 Codex 或 Claude Code。
+
+1. [下载 ZIP](https://github.com/MEspeace/CAD-Skills/archive/refs/heads/main.zip)，全部解压。
+2. 双击 **`Install.cmd`**，等它装完。如果提示已有同名技能，按 `Y` 会先备份旧的再安装。
+3. 重新打开 Codex 或 Claude Code，新建对话，发这句话试试：
+
+> 用自带的孔板样例画一张图，存到新文件夹。画完重新打开，告诉我中心孔直径和外形尺寸。
+
+如果它回答外形 140 × 88 mm、中心孔 34 mm，就说明装好了。
+
+**一定要有 AutoCAD 和 SolidWorks 吗？** 不一定，看你要做什么：
+
+| 你要做的事 | 需要的软件 |
 |---|---|
-| ![隐线看起来像实线](docs/cam-before.png) | ![虚线间隔清晰可见](docs/cam-after.png) |
+| 画 DXF 图纸，读取 STEP 模型 | 不用另装 |
+| 生成、打印和修改 DWG 图纸 | AutoCAD，在 2024 版上测试过 |
+| 做可以修改的三维零件和装配体 | SolidWorks，在 2025 版上测试过 |
 
-[工程 Token](shared/README.md)是图元、尺寸与来源文件及版次的对应记录，和大模型计费用的 token 无关。程序据此逐项核对，AI 再检查打印图块和尺寸。两项默认开启。需要人工清单时，可以说“请再给我一份人工复核清单”。
+[只装到其中一个助手](docs/INSTALL.md#clients) · [没有网络时怎么装](docs/INSTALL.md#offline) · [更新和退回旧版](docs/INSTALL.md)
 
-<a id="实测与使用范围"></a>
-## 实测结果与使用限制
+<a id="实测与使用范围"></a><a id="实测结果与使用限制"></a>
+## 准不准
 
-[1.8.2 绘图试验](reports/1.8.2.md)共 **36 张 DWG**。其中 **12 张**各注入 **2 处**错误，另 **24 张**作为对照。
+我们拿 12 张图做试验，每张故意改错 2 处，程序把 24 处全找了出来。随后自动修复，9 张成功。另外 3 张因为有些虚线印出来仍看不清，程序撤回了修改并提醒人来看。没改错的 24 张对照图里，也有 6 张因为打印后可能看不清而被提醒。[试验记录](reports/1.8.2.md)
 
-- **检出**　程序检出了全部 **24 处**注入错误。AI 对每张错图都发出了告警，无法据此认定它单独找全了每处错误。
-- **修复**　9 张错图的修复副本通过复验。其余 3 张的主图上仍有 10 条隐线难以辨认。程序回滚了修复，保留告警，并另出放大图。终版 AI 复审未单独指出这 10 条隐线。
-- **对照**　24 张对照图中，6 张因原有的打印可读性风险被拦下。几何和文字检查没有产生额外告警。
+使用前请知道：
 
-[SolidWorks 试件](reports/tree-1.8.2.md)中，53 张草图达到完全约束，两个装配体共恢复 20 个配合。[1.8.3 安装验证](reports/1.8.3.md)覆盖双客户端、离线安装、原生接口编译和回滚。
+- **图纸要由工程师检查后才能用于生产。**
+- 材料、公差和表面要求要由你提供，它不会替你编。
+- 把 STEP 模型变成可修改的零件，目前只支持部分形状。
+- 公差框和零件明细表，目前只在中国机械标准的 A3 横版图上测试过。
+- 欧洲、德国、英国的建筑图规则，使用前要确认标准是不是项目要求的版本。
 
-### 使用限制
+## 更多
 
-- 输出供评审，不能代替工程师校核和签发。材料、公差和表面要求须由用户提供。
-- STEP 特征重建只支持部分结构，无法还原原始设计历史。
-- 原生形位公差框和装配明细表的[实测范围](cad/README.md)为 CN-M、毫米、A3 横向。
-- 建筑配置 EN-A、DE-A、UK-A 仍需核对项目适用的标准版次。
+[全部文档](docs/README.md) · [二维绘图](cad/README.md) · [SolidWorks](sw/README.md) · [检查图纸](cad/cad-draw-2d/references/review181.md) · [测试报告](reports/README.md) · [版本记录](CHANGELOG.md)
 
-## 文档
+<a id="六个技能如何分工"></a>
+<details>
+<summary>里面有哪六个技能</summary>
 
-[文档索引](docs/README.md) · [法兰示例尺寸](examples/flange-cn.txt) · [法兰出图脚本](examples/flange_a3.py)
+平时不用记名字，直接说要做什么就行。
 
-[二维绘图与建筑](cad/README.md) · [SolidWorks 使用说明](sw/README.md) · [审图命令](cad/cad-draw-2d/references/review181.md) · [全部报告](reports/README.md) · [版本记录](CHANGELOG.md)
+| 技能 | 做什么 |
+|---|---|
+| [cad-plan-2d](cad/cad-plan-2d/SKILL.md) | 选定制图标准、图纸大小和单位 |
+| [cad-designer](cad/cad-designer/SKILL.md) | 决定画哪些视图、怎么标尺寸 |
+| [cad-draw-2d](cad/cad-draw-2d/SKILL.md) | 画二维图，画完检查 |
+| [cad-automation](cad/cad-automation/SKILL.md) | 操作 AutoCAD |
+| [sw-designer](sw/sw-designer/SKILL.md) | 规划三维零件怎么建、哪些尺寸可以改 |
+| [solidworks-automation](sw/solidworks-automation/SKILL.md) | 操作 SolidWorks |
+
+</details>
 
 <a id="contributors"></a>
-## 项目开发
+## 关于项目
 
-CAD Skills 由 **[mespeace](https://github.com/MEspeace)** 开发，**Claude** 和 **Codex** 协助。
+由 **[mespeace](https://github.com/MEspeace)** 开发，**Claude** 和 **Codex** 协助。
 
-[Delancy 来源与许可](cad/ATTRIBUTION.md) · [CAD 许可](cad/LICENSE) · [SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) · [设计技能许可](sw/sw-designer/LICENSE) · [参与开发](cad/CONTRIBUTING.md)
+[来源与许可](cad/ATTRIBUTION.md) · [CAD 许可](cad/LICENSE) · [SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) · [设计技能许可](sw/sw-designer/LICENSE) · [参与开发](cad/CONTRIBUTING.md)
