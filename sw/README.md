@@ -6,7 +6,7 @@
 
 ## 按问题查手册 / Look up a task
 
-[中英文主题目录](manuals.md)按设计、建模、接口、装配、图纸反建和模具分组。需要某一项时才读取相应小节。用已安装的入口查询，不会启动 SolidWorks。首次使用新命令前，请从包含本页的版本安装。
+[中英文主题目录](manuals.md)按设计、建模、接口、装配、图纸反建和模具分组。需要某一项时才读取相应小节。用已安装的入口查询，不会启动 SolidWorks。如果提示没有 `manual` 命令，说明装的是旧版，重新下载并运行 `Install.cmd` 即可。
 
 ```powershell
 $run = "$HOME\.agents\skills\solidworks-automation\run.cmd"

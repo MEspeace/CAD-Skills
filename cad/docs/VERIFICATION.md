@@ -91,4 +91,4 @@ The stale specimen reopened with a measured value of 150.25 and a visible value 
 & $python cad-draw-2d/scripts/cad.py cad-draw-2d/assets/cn-flange.json --verify artifacts/flange/drawing.dwg
 ~~~
 
-[离线测试清单 / Portable checks](../CONTRIBUTING.md) 包含 27 项基础规则、8 项高级几何、16 项补丁回归及 12 项[地区双语回归](REGIONS.md)，另有端到端冒烟测试。CI 仅运行开源依赖路径。The 63 tests and the extra command-line smoke test run without AutoCAD. The GitHub Actions workflow excludes native CAD tests and publication.
+[离线测试清单 / Portable checks](../CONTRIBUTING.md) 当时包含 27 项基础规则、8 项高级几何、16 项补丁回归及 12 项[地区双语回归](REGIONS.md)，另有端到端冒烟测试。这些测试不需要 AutoCAD。仓库目前没有配置自动 CI，完整测试请按贡献指南在本机运行。The 63 tests in this release and the command-line smoke test run without AutoCAD. The repository has no CI workflow. Run the full suite locally as described in the contributing guide.

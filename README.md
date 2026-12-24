@@ -104,4 +104,4 @@ CAD Skills 装在 Codex 或 Claude Code 里用。你用平常的话说尺寸，�
 
 由 **[mespeace](https://github.com/MEspeace)** 开发，**Claude** 和 **Codex** 协助。
 
-[来源与许可](cad/ATTRIBUTION.md) · [CAD 许可](cad/LICENSE) · [SolidWorks 自动化许可](sw/solidworks-automation/LICENSE) · [设计技能许可](sw/sw-designer/LICENSE) · [参与开发](cad/CONTRIBUTING.md)
+[来源说明](cad/ATTRIBUTION.md) · [MIT 许可证](LICENSE) · [参与开发](cad/CONTRIBUTING.md)

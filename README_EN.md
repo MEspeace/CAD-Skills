@@ -104,4 +104,4 @@ You don't need to remember the names. Just say what you want done.
 
 Developed by **[mespeace](https://github.com/MEspeace)** with assistance from **Claude** and **Codex**.
 
-[Attribution and licensing](cad/ATTRIBUTION.md) · [CAD license](cad/LICENSE) · [SolidWorks automation license](sw/solidworks-automation/LICENSE) · [Design skill license](sw/sw-designer/LICENSE) · [Contributing](cad/CONTRIBUTING.md)
+[Sources](cad/ATTRIBUTION.md) · [MIT license](LICENSE) · [Contributing](cad/CONTRIBUTING.md)

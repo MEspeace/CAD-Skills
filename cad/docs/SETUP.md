@@ -13,9 +13,9 @@ For all six skills, run `Install.cmd` at the repository root. Run the portable c
 | 高级 / Advanced | Python 3.11–3.14, NumPy, Shapely, cadquery-ocp-novtk | cad-draw-2d/scripts/studio.py --base-only |
 | 原生 / Native | Advanced + Windows x64, AutoCAD 2024 Core Console, .NET Framework compiler | cad-draw-2d/native/build.ps1 + studio.py |
 
-1.4.2 本地验证版的 IFC 环境使用 `python tools/setup_env.py --ifc`，核查使用 `python tools/doctor.py ifc`。见[操作和适用范围](../cad-draw-2d/references/repair.md)，[IFC 例子](../examples/ifc-cut.json)和 [STEP 例子](../examples/step-cut.json)。样例坐标只适合对应测试模型。
+需要读取 IFC 建筑模型时，用 `python tools/setup_env.py --ifc` 安装依赖，再用 `python tools/doctor.py ifc` 检查环境。见[操作和适用范围](../cad-draw-2d/references/repair.md)，[IFC 例子](../examples/ifc-cut.json)和 [STEP 例子](../examples/step-cut.json)。样例坐标只适合对应测试模型。
 
-Use `python tools/setup_env.py --ifc` and `python tools/doctor.py ifc` for the local IFC build. See [commands and limits](../cad-draw-2d/references/repair.md). The example coordinates apply only to their test models.
+Use `python tools/setup_env.py --ifc` and `python tools/doctor.py ifc` to set up and check IFC support. See [commands and limits](../cad-draw-2d/references/repair.md). The example coordinates apply only to their test models.
 
 ## 1 · 环境 / Environment
 

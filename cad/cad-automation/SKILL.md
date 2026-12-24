@@ -19,9 +19,9 @@ Check printed sheet size, fonts, diameter symbols and visible rear edges through
 
 出图前声明显隐与相切边策略、原单位及打印比例。分开检查矢量完整性和纸面虚实线间隔，密集处放大。无外部依据时只恢复图中有独立支撑的局部几何。保留主图告警及原稿。 Check both vector coverage and plotted dash gaps. Keep source alerts when issuing detail views.
 
-# AutoCAD 自动化执行与回读
+## 执行与回读 / Run and read back
 
-这是工程套件的本地连接入口。与用户已有的 CAD automation 能力配套使用，保留原安装。执行 [cad-draw-2d](../cad-draw-2d/SKILL.md) 的出图流程。COM、.NET、已有 AutoCAD 接口或离线 DXF 落图后统一提交实际保存文件。原生 DWG 用 `reopen` 重开并回读。保留用户视口、文字、尺寸与外部引用，不向未知图纸发送任意命令。
+出图步骤按 [cad-draw-2d](../cad-draw-2d/SKILL.md) 执行，本技能负责操作 AutoCAD。用户已装的其他 CAD 技能保持不动。COM、.NET、已有 AutoCAD 接口或离线 DXF 画完后，统一提交实际保存文件。原生 DWG 用 `reopen` 重开并回读。保留用户视口、文字、尺寸与外部引用，不向未知图纸发送任意命令。
 
 **默认执行程序校核和 AI 独立复审。人工复核默认关闭。** 出图后检查尺寸、轮廓和打印效果。读取 `visual.json`，先独立查看每个图块和尺寸，再用 `review.py respond` 核对回执。已有本版完整 AI 回执时直接核验。缺少回执标 `PENDING`，保留程序发现的疑点。用户要求人工复核时才附清单。原件只读，外传图纸和写入修复副本分别取得授权。
 

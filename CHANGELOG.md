@@ -4,6 +4,8 @@
 
 - 归档 3 个旧版 SolidWorks 目录及 68 个历史工具，保留原有代码与报告。新增[文档索引](docs/README.md)、[报告目录](reports/README.md)与 [pytest 测试入口](cad/CONTRIBUTING.md)。三个技能入口按任务分流，原规则可从各入口查看。版本仍为 1.8.3 Preview。
 - Archived 123 historical files, added documentation and report indexes, and configured pytest discovery. The three shorter skill guides link to the complete rules. The version remains 1.8.3 Preview.
+- 重写 6 份 SolidWorks 手册，新增[主题目录](sw/manuals.md)和 `manual` 查询命令，一次只读一节。首页改用更直白的说法，根目录增加 [MIT 许可证](LICENSE)。
+- Rewrote the six SolidWorks guides and added a [topic index](sw/manuals.md) with a `manual` command that reads one section at a time. Simplified both home pages and added a root [MIT license](LICENSE).
 
 ## 1.8.3 Preview · 一键安装 / One-click installation
 

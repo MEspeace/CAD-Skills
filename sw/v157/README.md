@@ -1,6 +1,6 @@
 # SOLIDWORKS 1.5.7 本机开发记录
 
-[使用边界与校核策略](../solidworks-automation/references/mechanical/reconstruction157.md) · 实测报告 · 交互图册
+[使用边界与校核策略](../solidworks-automation/references/mechanical/reconstruction157.md) · [实测报告](../../reports/1.5.7.md)
 
 ## 使用
 
