@@ -6,6 +6,8 @@
 - Archived 123 historical files, added documentation and report indexes, and configured pytest discovery. The three shorter skill guides link to the complete rules. The version remains 1.8.3 Preview.
 - 重写 6 份 SolidWorks 手册，新增[主题目录](sw/manuals.md)和 `manual` 查询命令，一次只读一节。首页改用更直白的说法，根目录增加 [MIT 许可证](LICENSE)。
 - Rewrote the six SolidWorks guides and added a [topic index](sw/manuals.md) with a `manual` command that reads one section at a time. Simplified both home pages and added a root [MIT license](LICENSE).
+- 新增[斜齿轮和齿轮副](sw/solidworks-automation/scripts/gear/斜齿轮.md)原生建模，可输出工序记录。直齿轮流程不变。
+- Added native [helical gears and gear pairs](sw/solidworks-automation/scripts/gear/斜齿轮.md) with an operation record for other CAD bridges. The spur gear workflow is unchanged.
 
 ## 1.8.3 Preview · 一键安装 / One-click installation
 

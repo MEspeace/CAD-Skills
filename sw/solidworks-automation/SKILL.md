@@ -21,7 +21,7 @@ Read one section at a time. `manual tree` reads guidance. The separate `tree` ac
 
 ## 任务分流 / Choose a starting point
 
-- **新建零件**　按[零件建模](scripts/five/README.md)、[四孔板](scripts/plate/README.md)或[参数化齿轮](scripts/gear/使用说明.md)选择适用流程。固定齿形样件只作对照。
+- **新建零件**　按[零件建模](scripts/five/README.md)、[四孔板](scripts/plate/README.md)、[参数化直齿轮](scripts/gear/使用说明.md)或[斜齿轮与齿轮副](scripts/gear/斜齿轮.md)选择适用流程。固定齿形样件只作对照。
 - **已有 STEP**　按[特征树重建](scripts/tree190/README.md)使用 `scripts/tree190/RunTree.ps1`。先确认[可重建范围](references/mechanical/reconstruction157.md)，区分恢复的特征与原始设计历史。
 - **装配体或工程图**　核对[约束与配合](scripts/tree190/refine182/README.md)、实例和配置。按[图模核对](references/mechanical/verification156.md)及[局部放大与引线](references/mechanical/detail158.md)处理视图。
 

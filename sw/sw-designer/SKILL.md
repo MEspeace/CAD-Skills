@@ -21,7 +21,7 @@ Read one section at a time. `manual tree` reads guidance. The separate `tree` ac
 
 ## 任务分流 / Choose a starting point
 
-- **尺寸或任务书**　按[零件树说明](references/five.md)规划基体、切除、阵列和倒角。需要修改模数、齿数或压力角时用[参数化齿轮](references/parametric-gear.md)。
+- **尺寸或任务书**　按[零件树说明](references/five.md)规划基体、切除、阵列和倒角。需要修改模数、齿数或压力角时用[参数化齿轮](references/parametric-gear.md)，斜齿轮和齿轮副用[斜齿轮](../solidworks-automation/scripts/gear/斜齿轮.md)。
 - **已有 STEP**　先读[重建与联动](references/mechanical/reconstruction157.md)。写清能恢复的几何、可改范围和未知约束。STEP 无法证明原始设计历史。
 - **装配体或工程图**　核对实例、活动配置、运动自由度和视图引用。先确定剖切范围与深度，再决定是否需要[局部放大](references/mechanical/detail158.md)。放大不能代替剖切。
 

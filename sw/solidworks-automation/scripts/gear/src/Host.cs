@@ -45,8 +45,11 @@ internal partial class Native {
        Check(args.Length>0&&System.Text.RegularExpressions.Regex.IsMatch(args[0],@"^[A-Za-z0-9_-]+$"),"need a fresh test directory");
        outdir=Path.GetFullPath(args[0]);
        links=args.Skip(1).Contains("--links");audit=links||args.Skip(1).Contains("--check");args=args.Where(a=>a!="--check"&&a!="--links").ToArray();
+       ReadHelical(args);
        if(audit)Check(Directory.Exists(outdir),"no audit folder");
        else{Check(!Directory.Exists(outdir),"use new run ID");Directory.CreateDirectory(outdir);}
+       if(mode!=null&&!audit)Records();
+       if(mode=="helical-record")return 0;
        var existing=Process.GetProcessesByName("SLDWORKS").Select(q=>q.Id).ToList();
        Log("Start "+DateTime.Now+" existing="+existing.Count);
        Check(existing.Count==0,"clean COM session required by this batch");
@@ -58,9 +61,9 @@ internal partial class Native {
        own=true;app.CommandInProgress=true;
        if(!audit){scale=app.GetUserPreferenceToggle(86);prev=app.GetUserPreferenceToggle(10);restore=true;
        app.SetUserPreferenceToggle(10,false);app.SetUserPreferenceToggle(86,false);}
-       Execute(args);
+       if(mode!=null)HelicalRun();else Execute(args);
        Log("DONE");return 0;
-    }catch(Exception ex){Log(ex.ToString());return 1;}
+    }catch(Exception ex){Log(app==null&&ex is ArgumentException?ex.Message:ex.ToString());return 1;}
     finally{
        if(own){
            if(restore){app.SetUserPreferenceToggle(10,prev);app.SetUserPreferenceToggle(86,scale);}

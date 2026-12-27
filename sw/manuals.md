@@ -22,7 +22,7 @@ Use `run.cmd manual --find mates` from an installed skill or invoke `python sw/m
 | [brief](sw-designer/references/design-manual.md#brief) | 把任务书拆成可验证的设计条件 | brief, datums, design intent, 基准, 设计意图 |
 | [tree](sw-designer/references/design-manual.md#tree) | 编辑零件树，区分独立尺寸和从属尺寸 | feature tree, sketch, 特征树, 草图, 参数化, 法兰 |
 | [units](sw-designer/references/design-manual.md#units) | 英寸与毫米切换，查二次换算 | inch, mm, units, 英制, 公制, 单位 |
-| [gear](sw-designer/references/design-manual.md#gear) | 改齿数、模数或压力角后核齿形 | gear, tooth, 齿轮, 齿根 |
+| [gear](sw-designer/references/design-manual.md#gear) | 改齿数、模数或压力角后核齿形 | gear, tooth, helical, 齿轮, 齿根, 斜齿轮 |
 | [variants](sw-designer/references/design-manual.md#variants) | 多配置、方程与批量改参 | configurations, equations, 批量, 变型 |
 | [scope](sw-designer/references/design-manual.md#scope) | 判断曲面、钣金、焊件及仿真所需证据 | surface, sheet metal, weldment, simulation, FEA, 展开, 模拟 |
 
