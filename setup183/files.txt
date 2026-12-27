@@ -635,6 +635,10 @@ sw/solidworks-automation/scripts/five/src/Sheets.cs
 sw/solidworks-automation/scripts/gear/build.ps1
 sw/solidworks-automation/scripts/gear/editions.json
 sw/solidworks-automation/scripts/gear/src/Gear.cs
+sw/solidworks-automation/scripts/gear/src/Helical.cs
+sw/solidworks-automation/scripts/gear/src/Helix.cs
+sw/solidworks-automation/scripts/gear/src/HelixCheck.cs
+sw/solidworks-automation/scripts/gear/src/HelixPair.cs
 sw/solidworks-automation/scripts/gear/src/Host.cs
 sw/solidworks-automation/scripts/gear/src/Launch.cs
 sw/solidworks-automation/scripts/gear/src/Ops.cs
@@ -644,6 +648,7 @@ sw/solidworks-automation/scripts/gear/src/Test.cs
 sw/solidworks-automation/scripts/gear/src/Units.cs
 sw/solidworks-automation/scripts/gear/src/Verify.cs
 sw/solidworks-automation/scripts/gear/使用说明.md
+sw/solidworks-automation/scripts/gear/斜齿轮.md
 sw/solidworks-automation/scripts/plate/README.md
 sw/solidworks-automation/scripts/plate/build.ps1
 sw/solidworks-automation/scripts/plate/editions.json
@@ -794,6 +799,7 @@ tests/test_flow180.py
 tests/test_gap160.py
 tests/test_geom190.py
 tests/test_geometry171.py
+tests/test_helical_gear.py
 tests/test_intent170.py
 tests/test_lines170.py
 tests/test_local158.py
