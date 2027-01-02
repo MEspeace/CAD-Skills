@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 
 SCRIPTS = Path(__file__).resolve().parents[1]/'cad/cad-draw-2d/scripts'
@@ -19,6 +20,12 @@ from mcp180 import Server, serve, encode, VERSIONS, MAX_REQUEST_BYTES
 
 def rpc(method, **params):
     return dict(jsonrpc='2.0', id=0, method=method, params=params)
+
+
+async def ask(session, tool, arguments):
+    """Call a tool and keep the wire names, which SDK 1.x and 2.x expose differently."""
+    result = await session.call_tool(tool, arguments)
+    return SimpleNamespace(**result.model_dump(by_alias=True))
 
 
 def start(server, protocol=VERSIONS[0]):
@@ -363,11 +370,11 @@ class Pipe(unittest.TestCase):
                     await s.send_ping()
                     tools=await s.list_tools()
                     self.assertEqual(len(tools.tools),3)
-                    hit=await s.call_tool('search_tools',{'query':'局部截图','limit':1})
+                    hit=await ask(s, 'search_tools', {'query':'局部截图','limit':1})
                     self.assertEqual(hit.structuredContent['matches'][0]['name'],'nearby')
-                    val=await s.call_tool('call_tool',{'name':'nearby','arguments':{'x':4}})
+                    val=await ask(s, 'call_tool', {'name':'nearby','arguments':{'x':4}})
                     self.assertEqual(val.structuredContent,dict(op='nearby',echo={'x':4}))
-                    err=await s.call_tool('call_tool',{'name':'nearby','arguments':{'x':False}})
+                    err=await ask(s, 'call_tool', {'name':'nearby','arguments':{'x':False}})
                     self.assertTrue(err.isError)
         asyncio.run(asyncio.wait_for(check(),timeout=25))
 
@@ -403,20 +410,20 @@ class Live(unittest.TestCase):
                         self.assertNotIn('call_tool', names)
                         self.assertNotIn('repair_apply', names)
                         self.assertNotIn('program_findings', names)
-                        final = await s.call_tool('entity_page', {'cursor':len(expected)-1})
+                        final = await ask(s, 'entity_page', {'cursor':len(expected)-1})
                         self.assertEqual(final.structuredContent['items'][0]['handle'], sentinel)
                         return
                     self.assertEqual(names, {'search_tools','describe_tool','call_tool'})
-                    desc = await s.call_tool('describe_tool', {'name':'program_findings'})
+                    desc = await ask(s, 'describe_tool', {'name':'program_findings'})
                     self.assertEqual(desc.isError,'--blind' in flags)
                     for query,first in [('漏线','review_scope'),('尺寸','dim_observe'),
                                         ('标题栏','text_search'),('剖视图','cut_schedule'),
                                         ('启动配置','plan_contract'),('局部截图','view_crop')]:
-                        found = await s.call_tool('search_tools',{'query':query,'limit':1})
+                        found = await ask(s, 'search_tools', {'query':query,'limit':1})
                         self.assertEqual(found.structuredContent['matches'][0]['name'],first)
 
                     async def call(name, **kwargs):
-                        result = await s.call_tool('call_tool', {'name':name,'arguments':kwargs})
+                        result = await ask(s, 'call_tool', {'name':name,'arguments':kwargs})
                         self.assertFalse(result.isError,(name,kwargs,result.structuredContent))
                         return result.structuredContent
 
@@ -446,7 +453,7 @@ class Live(unittest.TestCase):
                     await pages(expected[sentinel]['layer'])
                     self.assertEqual((await call('entity_detail',handle=sentinel))['native']['id'],sentinel)
                     self.assertEqual((await call('entity_page',cursor=len(expected)))['items'],[])
-                    invalid = await s.call_tool('call_tool',{'name':'entity_page','arguments':{'cursor':len(expected)+1}})
+                    invalid = await ask(s, 'call_tool', {'name':'entity_page','arguments':{'cursor':len(expected)+1}})
                     self.assertTrue(invalid.isError)
                     if '--blind' in flags:
                         return
@@ -458,13 +465,13 @@ class Live(unittest.TestCase):
                     self.assertEqual((await call('review_scope',scope='FRONT'))['scope'],'FRONT')
                     for name,args in [('view_crop',{'view':'SECTION'}),
                                       ('window_crop',dict(x=20,y=4,width=396,height=31))]:
-                        result = await s.call_tool('call_tool',{'name':name,'arguments':args})
+                        result = await ask(s, 'call_tool', {'name':name,'arguments':args})
                         self.assertFalse(result.isError)
                         self.assertEqual(len(result.content),2)
                         self.assertNotIn('_image',result.structuredContent)
                         img = result.content[1]
-                        self.assertEqual(img.mimeType,'image/png')
-                        with Image.open(io.BytesIO(base64.b64decode(img.data,validate=True))) as im:
+                        self.assertEqual(img['mimeType'],'image/png')
+                        with Image.open(io.BytesIO(base64.b64decode(img['data'],validate=True))) as im:
                             im.load()
                             self.assertEqual(im.format,'PNG')
                             lo,hi = im.convert('L').getextrema()
@@ -492,10 +499,10 @@ class LiveDraft(unittest.TestCase):
                 async with mcp.ClientSession(rx,tx) as session:
                     await session.initialize()
                     async def call(name, **args):
-                        out = await session.call_tool('call_tool',{'name':name,'arguments':args})
+                        out = await ask(session, 'call_tool', {'name':name,'arguments':args})
                         self.assertFalse(out.isError,(name,args,out.structuredContent))
                         return out.structuredContent
-                    hits = await session.call_tool('search_tools', {'query':'*','limit':32})
+                    hits = await ask(session, 'search_tools', {'query':'*','limit':32})
                     self.assertTrue(all(x['readOnly'] for x in hits.structuredContent['matches']))
                     if folder.name == 'old':
                         info = await call('draft_inventory')
@@ -522,10 +529,10 @@ class LiveDraft(unittest.TestCase):
                         self.assertEqual(progress['final']['delta']['sha256_before'],progress['draft']['sha256'])
                         images = set()
                         for region in ('sheet','upper-left','lower-left','upper-right','lower-right'):
-                            out = await session.call_tool('call_tool',{'name':'draft_print',
-                                                          'arguments':{'role':role,'region':region}})
+                            out = await ask(session, 'call_tool', {'name':'draft_print',
+                                                       'arguments':{'role':role,'region':region}})
                             self.assertFalse(out.isError)
-                            data = base64.b64decode(out.content[1].data,validate=True)
+                            data = base64.b64decode(out.content[1]['data'],validate=True)
                             with Image.open(io.BytesIO(data)) as im:
                                 im.load()
                                 self.assertEqual(im.format,'PNG')
