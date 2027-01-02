@@ -45,6 +45,7 @@ cad/cad-draw-2d/references/cn-views.md
 cad/cad-draw-2d/references/coord154.md
 cad/cad-draw-2d/references/coverage163.md
 cad/cad-draw-2d/references/detailed152.md
+cad/cad-draw-2d/references/dimtext.md
 cad/cad-draw-2d/references/drafting.md
 cad/cad-draw-2d/references/expression161.md
 cad/cad-draw-2d/references/gap160.md

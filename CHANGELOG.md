@@ -9,6 +9,9 @@
 - 新增[斜齿轮和齿轮副](sw/solidworks-automation/scripts/gear/斜齿轮.md)原生建模，可输出工序记录。直齿轮流程不变。
 - Added native [helical gears and gear pairs](sw/solidworks-automation/scripts/gear/斜齿轮.md) with an operation record for other CAD bridges. The spur gear workflow is unchanged.
 
+- 根据一台两级减速器的建模与出图，手册新增 5 个主题：`bulk-mates`、`gear-mates`、`function`、`stale` 和 `body-pattern`。新增[标注文字与引线排错](cad/cad-draw-2d/references/dimtext.md)。只改文档，程序不变。
+- Added five guide topics and a [dimension text and leader guide](cad/cad-draw-2d/references/dimtext.md), drawn from modeling and drafting a two-stage gearbox. Documentation only.
+
 ## 1.8.3 Preview · 一键安装 / One-click installation
 
 - 支持 Codex 与 Claude Code 同时安装或单独安装。六个技能共享一套 Python、工程 Token 和原生接口。

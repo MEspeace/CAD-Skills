@@ -45,6 +45,8 @@ Use `run.cmd manual --find mates` from an installed skill or invoke `python sw/m
 | [interop](solidworks-automation/references/com-dualinterface-quirks.md#interop) | 区分属性、方法、返回码和空对象 | COM, API, Interop, dispatch, 接口, 类型 |
 | [sketch](solidworks-automation/references/com-dualinterface-quirks.md#sketch) | 自动定义返回成功，重开仍欠约束 | COM, sketch, underdefined, 草图, 智能尺寸, 水平, 垂直 |
 | [extrude](solidworks-automation/references/com-dualinterface-quirks.md#extrude) | 排查拉伸起点、切除方向与圆弧 | COM, extrusion, profile, arc, 深度, 偏移, 基准面 |
+| [stale](solidworks-automation/references/com-dualinterface-quirks.md#stale) | 保存后缓存的面或文档断开 | COM, RPC_E_DISCONNECTED, 0x80010108, 引用失效, 缓存 |
+| [body-pattern](solidworks-automation/references/com-dualinterface-quirks.md#body-pattern) | 实体圆周阵列后数量或体积偏小 | COM, pattern, bodies, bearing, 圆周阵列, 滚子, 多实体 |
 | [selection](solidworks-automation/references/com-dualinterface-quirks.md#selection) | 选择集、轻化零件与装配上下文 | COM, selection, component, 选面, 配合, 零件插入 |
 
 ## 装配调试 / Assembly
@@ -53,6 +55,9 @@ Use `run.cmd manual --find mates` from an installed skill or invoke `python sw/m
 |---|---|---|
 | [placement](solidworks-automation/references/assembly-debugging-lessons.md#placement) | 把局部坐标换到总装坐标 | assembly, transform, pose, 装配, 位姿, 坐标系 |
 | [mates](solidworks-automation/references/assembly-debugging-lessons.md#mates) | 核对底板、销与隔套自由度 | assembly, mates, sleeve, 自由度, 装配配合, 同心 |
+| [bulk-mates](solidworks-automation/references/assembly-debugging-lessons.md#bulk-mates) | 批量加配合后零件翻转或移位 | assembly, mates, align, 批量配合, 移位, 对齐, 轴承 |
+| [gear-mates](solidworks-automation/references/assembly-debugging-lessons.md#gear-mates) | 齿轮配合反转或速比颠倒 | assembly, gear mate, ratio, 齿轮配合, 传动比, 转向 |
+| [function](solidworks-automation/references/assembly-debugging-lessons.md#function) | 干涉为零时检查油路和连带尺寸 | assembly, oil, key, interference, 油路, 键, 圆锥销, 干涉 |
 | [instances](solidworks-automation/references/assembly-debugging-lessons.md#instances) | 配合成功但同规格零件错位 | swap, occurrence, instance, assembly, 配合, 工位, 错位, 实例 |
 | [warnings](solidworks-automation/references/assembly-debugging-lessons.md#warnings) | 首次重开出现警告或丢失引用 | assembly, warning, rebuild, 32, 装配重建, 断链 |
 | [hatch](solidworks-automation/references/assembly-debugging-lessons.md#hatch) | 装配剖面逐件核对与剖面线变向 | hatch, assembly section, 装配剖视, 剖面线 |
